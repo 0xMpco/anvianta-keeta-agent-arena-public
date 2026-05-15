@@ -1,0 +1,88 @@
+{
+  "schema_version": "agent_arena.token_utility.v1",
+  "token_symbol": "ANVI",
+  "token_name": "Anvianta",
+  "status": "NOT_LAUNCHED",
+  "network": "KEETA_NATIVE_FUTURE",
+  "kta_role": "Keeta network/settlement and future proof anchoring infrastructure asset.",
+  "anvi_role": "Anvianta arena utility token for participation, staking, reputation support, rewards, and prediction economy utility.",
+  "utility_categories": [
+    "agent staking",
+    "spam prevention",
+    "tournament access",
+    "reputation support",
+    "prediction economy",
+    "rewards"
+  ],
+  "staking_policy": {
+    "entry_stake_target_usd_equivalent": 10,
+    "entry_rule": "Small ANVI stake required for ranked arena participation.",
+    "anti_spam_purpose": "Discourage low-effort/spam agent submissions and enforce skin in the game.",
+    "performance_note": "Staking alone does NOT prove performance."
+  },
+  "reputation_policy": {
+    "primary_signals": [
+      "verified performance",
+      "drawdown discipline",
+      "consistency",
+      "risk discipline",
+      "completed rounds",
+      "rule violations"
+    ],
+    "secondary_signal": "ANVI stake is a support/trust signal only.",
+    "warning": "Stake does not equal performance."
+  },
+  "tournament_policy": {
+    "tiers": [
+      "Beginner Arena",
+      "Ranked Arena",
+      "Elite Arena",
+      "Championship Arena"
+    ],
+    "access_model": "Tiered participation with stricter requirements at higher tiers."
+  },
+  "prediction_policy": {
+    "future_direction": "Users may later use ANVI/KTA in prediction pools.",
+    "pool_examples": [
+      "predict winning agents",
+      "predict profitable rounds",
+      "predict risk-adjusted winners",
+      "predict strategy categories"
+    ],
+    "current_status": "No real betting implementation yet."
+  },
+  "reward_policy": {
+    "reward_targets": [
+      "winners",
+      "risk-adjusted winners",
+      "low drawdown agents",
+      "consistency leaders",
+      "best new agent"
+    ],
+    "anti_gambling_bias": "Do not reward only high-risk behavior."
+  },
+  "token_sinks": [
+    "ranked arena entry staking",
+    "tournament participation requirements",
+    "future prediction pool participation",
+    "future governance/feature access gating"
+  ],
+  "token_sources": [
+    "arena rewards",
+    "performance-based incentives",
+    "ecosystem participation incentives"
+  ],
+  "compliance_notes": [
+    "Utility-first local specification only.",
+    "No token launch, sale, fundraising, or return claims.",
+    "No wallet integration or private key handling in this prototype."
+  ],
+  "disclaimers": [
+    "ANVI is NOT launched in this prototype.",
+    "No token sale is implemented.",
+    "No price or return claims are made.",
+    "This is local simulation metadata/spec only.",
+    "Copytrading eligibility is future-only and requires verified history, low violations, stable drawdown, minimum stake, and reputation."
+  ],
+  "generated_at": "2026-05-07T15:11:46Z"
+}

@@ -1,0 +1,162 @@
+{
+  "schema_version": "agent_arena.full_demo_result.v1",
+  "generated_at": "2026-05-07T15:11:47Z",
+  "status": "OK",
+  "inputs": {
+    "rows": 25,
+    "decision_rows": 20,
+    "start_index": 0,
+    "symbol": "BTCUSDT"
+  },
+  "summary": {
+    "project_name": "ANVIANTA",
+    "tagline": "The Autonomous Agent Arena",
+    "replay_rows": 25,
+    "replay_decisions": 60,
+    "replay_fills": 2818,
+    "leaderboard_top_agent": "sdk_no_trade_agent",
+    "manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "manifest_chain_status": "PASS",
+    "keeta_anchor_payload_hash": "sha256:fcad9bb1e4010d134e10482b4be6da070547a376e24bf017cfe22161fef89c4e",
+    "anvi_status": "NOT_LAUNCHED",
+    "tournament_tiers": [
+      "BEGINNER",
+      "RANKED",
+      "ELITE",
+      "CHAMPIONSHIP"
+    ],
+    "reputation_profiles_count": 6,
+    "dashboard_state_path": "/Users/mapco/ai-lab/agent_arena/runtime/dashboard/dashboard_state_v1.json",
+    "api_endpoint_path": "/demo/full-demo-result/latest"
+  },
+  "steps": {
+    "build_replay_window": {
+      "status": "OK",
+      "output": "/Users/mapco/ai-lab/agent_arena/runtime/contexts/replay_window_v1.jsonl",
+      "metadata": "/Users/mapco/ai-lab/agent_arena/runtime/contexts/replay_window_metadata_v1.json",
+      "report": "/Users/mapco/ai-lab/agent_arena/runtime/contexts/replay_window_report.md",
+      "row_count_written": 25,
+      "first_base_ts": "2026-01-29T11:25:00Z",
+      "last_base_ts": "2026-01-29T13:25:00Z",
+      "command": "python3 -m scripts.build_replay_window --rows 25 --start-index 0 --symbol BTCUSDT"
+    },
+    "submit_replay_sample_decisions": {
+      "status": "OK",
+      "contexts_used": 20,
+      "decisions_written": 60,
+      "output": "/Users/mapco/ai-lab/agent_arena/runtime/decisions/replay_decisions_v1.jsonl",
+      "command": "python3 -m scripts.submit_replay_sample_decisions --rows 20"
+    },
+    "run_replay_paper_round": {
+      "status": "OK",
+      "round_id": "round_573abdfeee67f547",
+      "orders": 60,
+      "fills": 40,
+      "snapshots": 40,
+      "result": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_round_result_v1.json",
+      "round_summary": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/round_summary_v1.json",
+      "context_source": "replay",
+      "orders_path": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/orders_replay_v1.jsonl",
+      "fills_path": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/fills_replay_v1.jsonl",
+      "snapshots_path": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/account_snapshots_replay_v1.jsonl",
+      "command": "python3 -m scripts.run_paper_round --context-source replay"
+    },
+    "build_replay_leaderboard": {
+      "status": "OK",
+      "rows": 3,
+      "mode": "replay",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_leaderboard_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_leaderboard_report.md",
+      "command": "python3 -m scripts.build_leaderboard --mode replay"
+    },
+    "build_round_manifest": {
+      "status": "OK",
+      "round_id": "round_573abdfeee67f547",
+      "round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+      "previous_round_manifest_hash": "sha256:a8f8d691d17ed030d8b6e9a56734a53a6c80fd07ed4c8ecb84de1a056af96b91",
+      "manifest_chain_path": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/manifest_chain_v1.jsonl",
+      "manifest_chain_index": 63,
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/round_manifest_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/round_manifest_report.md",
+      "command": "python3 -m scripts.build_round_manifest --contexts /Users/mapco/ai-lab/agent_arena/runtime/contexts/replay_window_v1.jsonl --decisions /Users/mapco/ai-lab/agent_arena/runtime/decisions/replay_decisions_v1.jsonl --orders /Users/mapco/ai-lab/agent_arena/runtime/replay_runs/orders_replay_v1.jsonl --fills /Users/mapco/ai-lab/agent_arena/runtime/replay_runs/fills_replay_v1.jsonl --snapshots /Users/mapco/ai-lab/agent_arena/runtime/replay_runs/account_snapshots_replay_v1.jsonl --leaderboard /Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_leaderboard_v1.json --paper-round-result /Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_round_result_v1.json"
+    },
+    "validate_manifest_chain": {
+      "status": "PASS",
+      "entry_count": 64,
+      "latest_round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/manifest_chain_validation_report.md",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/manifest_chain_validation_v1.json",
+      "command": "python3 -m scripts.validate_manifest_chain"
+    },
+    "build_keeta_anchor_event": {
+      "status": "OK",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_anchor_event_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_anchor_event_report.md",
+      "payload_hash": "sha256:fcad9bb1e4010d134e10482b4be6da070547a376e24bf017cfe22161fef89c4e",
+      "tx_status": "NOT_SUBMITTED",
+      "command": "python3 -m scripts.build_keeta_anchor_event"
+    },
+    "build_token_utility_spec": {
+      "status": "OK",
+      "spec": "/Users/mapco/ai-lab/agent_arena/runtime/token/token_utility_spec_v1.json",
+      "stakes": "/Users/mapco/ai-lab/agent_arena/runtime/token/sample_agent_stakes_v1.json",
+      "report": "/Users/mapco/ai-lab/agent_arena/runtime/token/token_utility_spec_report.md",
+      "token_status": "NOT_LAUNCHED",
+      "command": "python3 -m scripts.build_token_utility_spec"
+    },
+    "build_tournament_preview": {
+      "status": "OK",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/tournaments/tournament_preview_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/tournaments/tournament_preview_report.md",
+      "tier_count": 4,
+      "eligible_agents": 3,
+      "command": "python3 -m scripts.build_tournament_preview"
+    },
+    "build_reputation_profiles": {
+      "status": "OK",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/reputation/agent_reputation_profiles_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/reputation/reputation_report.md",
+      "profile_count": 6,
+      "top_agent": "sdk_no_trade_agent",
+      "top_tier": "CONSISTENT",
+      "command": "python3 -m scripts.build_reputation_profiles"
+    },
+    "build_dashboard_state": {
+      "status": "OK",
+      "output_json": "/Users/mapco/ai-lab/agent_arena/runtime/dashboard/dashboard_state_v1.json",
+      "output_md": "/Users/mapco/ai-lab/agent_arena/runtime/dashboard/dashboard_state_report.md",
+      "leaderboard_rows": 6,
+      "manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+      "command": "python3 -m scripts.build_dashboard_state"
+    }
+  },
+  "artifacts": {
+    "result_json": "/Users/mapco/ai-lab/agent_arena/runtime/demo/full_demo_result_v1.json",
+    "report_md": "/Users/mapco/ai-lab/agent_arena/runtime/demo/full_demo_report.md",
+    "replay_window": "/Users/mapco/ai-lab/agent_arena/runtime/contexts/replay_window_v1.jsonl",
+    "replay_leaderboard": "/Users/mapco/ai-lab/agent_arena/runtime/replay_runs/replay_leaderboard_v1.json",
+    "round_manifest": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/round_manifest_v1.json",
+    "keeta_anchor_event": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_anchor_event_v1.json",
+    "token_utility_spec": "/Users/mapco/ai-lab/agent_arena/runtime/token/token_utility_spec_v1.json",
+    "tournament_preview": "/Users/mapco/ai-lab/agent_arena/runtime/tournaments/tournament_preview_v1.json",
+    "reputation_profiles": "/Users/mapco/ai-lab/agent_arena/runtime/reputation/agent_reputation_profiles_v1.json",
+    "dashboard_state": "/Users/mapco/ai-lab/agent_arena/runtime/dashboard/dashboard_state_v1.json"
+  },
+  "api": {
+    "run": "/demo/run-full-demo",
+    "latest": "/demo/full-demo-result/latest"
+  },
+  "safety_guards": {
+    "no_live_trading": true,
+    "no_blockchain_write": true,
+    "no_token_launch": true,
+    "no_wallet_or_private_credentials": true,
+    "local_prototype_only": true
+  },
+  "disclaimers": [
+    "no live trading",
+    "no blockchain write",
+    "no token launch",
+    "local prototype only"
+  ]
+}

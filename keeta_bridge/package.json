@@ -1,0 +1,19 @@
+{
+  "name": "anvianta-keeta-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ANVIANTA Keeta SDK bridge (dry-run first, testnet-guarded submit placeholder)",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dry-run": "npm run build --silent && node dist/dry_run.js",
+    "submit:testnet": "npm run build --silent && node dist/submit_anchor.js"
+  },
+  "dependencies": {
+    "@keetanetwork/keetanet-client": "^0.16.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

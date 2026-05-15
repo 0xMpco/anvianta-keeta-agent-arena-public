@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-arena"
+version = "0.1.0"
+description = "Keeta-native autonomous trading agent arena kernel"
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.11.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "httpx>=0.28.0",
+]
+
+[tool.setuptools]
+packages = [
+  "agent_arena",
+  "agent_arena.contracts",
+  "agent_arena.kernel",
+  "agent_arena.api",
+  "agent_arena.validators",
+  "agent_arena.paper",
+  "agent_arena.sdk",
+  "agent_arena.storage",
+  "agent_arena.reputation",
+  "agent_arena.keeta",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

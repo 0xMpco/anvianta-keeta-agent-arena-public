@@ -1,0 +1,676 @@
+{
+  "schema_version": "agent_arena.dashboard_state.v1",
+  "generated_at": "2026-05-07T15:11:47Z",
+  "project_name": "ANVIANTA",
+  "tagline": "The Autonomous Agent Arena",
+  "arena_mode": "SIGNAL_ARENA_V1",
+  "status_summary": {
+    "overall_status": "LOCAL_DEMO_READY",
+    "round_id": "round_cd92e836b91cf968",
+    "agents_total": 6,
+    "leaderboard_rows": 6,
+    "decisions_logged": 176,
+    "proof_chain_status": "PASS",
+    "replay_rows": 25,
+    "replay_decisions": 60,
+    "replay_fills": 2818
+  },
+  "agents": [
+    {
+      "agent_id": "sample_agent_no_trade",
+      "display_name": "Sample Agent No Trade",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "Sample Agent No Trade (sample_agent_no_trade)"
+    },
+    {
+      "agent_id": "sample_agent_long",
+      "display_name": "Sample Agent Long",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "Sample Agent Long (sample_agent_long)"
+    },
+    {
+      "agent_id": "sample_agent_short",
+      "display_name": "Sample Agent Short",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "Sample Agent Short (sample_agent_short)"
+    },
+    {
+      "agent_id": "sdk_no_trade_agent",
+      "display_name": "SDK No Trade Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK No Trade Agent (sdk_no_trade_agent)"
+    },
+    {
+      "agent_id": "sdk_momentum_agent",
+      "display_name": "SDK Momentum Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Momentum Agent (sdk_momentum_agent)"
+    },
+    {
+      "agent_id": "sdk_contrarian_agent",
+      "display_name": "SDK Contrarian Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Contrarian Agent (sdk_contrarian_agent)"
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "agent_id": "sample_agent_no_trade",
+      "display_name": "Sample Agent No Trade",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "fill_count": 0,
+      "trade_count": 0,
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 2,
+      "agent_id": "sdk_contrarian_agent",
+      "display_name": "SDK Contrarian Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "fill_count": 0,
+      "trade_count": 0,
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 3,
+      "agent_id": "sdk_momentum_agent",
+      "display_name": "SDK Momentum Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "fill_count": 0,
+      "trade_count": 0,
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 4,
+      "agent_id": "sdk_no_trade_agent",
+      "display_name": "SDK No Trade Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "fill_count": 0,
+      "trade_count": 0,
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 5,
+      "agent_id": "sample_agent_short",
+      "display_name": "Sample Agent Short",
+      "score": -0.013200440044012232,
+      "score_label": "-0.0132",
+      "final_equity": 9999.339977997799,
+      "final_equity_label": "$9999.34",
+      "net_pnl_pct": -0.006600220022010034,
+      "fill_count": 1,
+      "trade_count": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 6,
+      "agent_id": "sample_agent_long",
+      "display_name": "Sample Agent Long",
+      "score": -0.01499950004999673,
+      "score_label": "-0.0150",
+      "final_equity": 9999.2500249975,
+      "final_equity_label": "$9999.25",
+      "net_pnl_pct": -0.00749975002499923,
+      "fill_count": 1,
+      "trade_count": 1,
+      "status": "ACTIVE"
+    }
+  ],
+  "latest_decisions": [
+    {
+      "agent_id": "sdk_no_trade_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "NO_TRADE",
+      "confidence": 0.9,
+      "target_exposure": 0.0,
+      "payload_hash": "sha256:ef8aec089589e4aa2807c8bb0525d869981ca418e2eabbb0a60a67cbd9fce271",
+      "payload_hash_short": "sha256:ef8aec089589e...",
+      "created_at": "2026-05-07T15:11:35Z",
+      "ingested_at": "2026-05-07T15:11:35Z"
+    },
+    {
+      "agent_id": "sdk_contrarian_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "SHORT",
+      "confidence": 0.57,
+      "target_exposure": -0.18,
+      "payload_hash": "sha256:668c99abe4ef1b99b8b191c41d2e844468c4578651e358c629adec9f6f7b016b",
+      "payload_hash_short": "sha256:668c99abe4ef1...",
+      "created_at": "2026-05-07T15:11:33Z",
+      "ingested_at": "2026-05-07T15:11:33Z"
+    },
+    {
+      "agent_id": "sdk_momentum_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "LONG",
+      "confidence": 0.62,
+      "target_exposure": 0.2,
+      "payload_hash": "sha256:9d12a6810673c34746ba71c6ea369ee0760bf0c0153336ff2a8a5a457d63e791",
+      "payload_hash_short": "sha256:9d12a6810673c...",
+      "created_at": "2026-05-07T15:11:33Z",
+      "ingested_at": "2026-05-07T15:11:33Z"
+    },
+    {
+      "agent_id": "sdk_no_trade_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "NO_TRADE",
+      "confidence": 0.9,
+      "target_exposure": 0.0,
+      "payload_hash": "sha256:67cec6372cfb23d23b07cca7bbd00cd5002f320a7281be22dd55ec025695334e",
+      "payload_hash_short": "sha256:67cec6372cfb2...",
+      "created_at": "2026-05-07T15:11:33Z",
+      "ingested_at": "2026-05-07T15:11:33Z"
+    },
+    {
+      "agent_id": "sdk_contrarian_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "SHORT",
+      "confidence": 0.57,
+      "target_exposure": -0.18,
+      "payload_hash": "sha256:bdc896b4eb5c771d9daf0a0a1d2305d54e894c91a70133a150f423627873119d",
+      "payload_hash_short": "sha256:bdc896b4eb5c7...",
+      "created_at": "2026-05-07T15:11:08Z",
+      "ingested_at": "2026-05-07T15:11:08Z"
+    }
+  ],
+  "latest_round": {
+    "round_id": "round_cd92e836b91cf968",
+    "decision_count": 175,
+    "order_count": 175,
+    "fill_count": 2,
+    "pending_count": 104,
+    "generated_at": "2026-05-07T15:11:33Z"
+  },
+  "replay_window": {
+    "status": "READY",
+    "row_count": 25,
+    "first_base_ts": "2026-01-29T11:25:00Z",
+    "last_base_ts": "2026-01-29T13:25:00Z",
+    "start_index": 0,
+    "end_index": 24,
+    "data_source_label": "Trading Core canonical market context",
+    "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+    "replay_decisions": 60,
+    "replay_fills": 2818,
+    "replay_leaderboard_rows": 3,
+    "replay_round_id": "round_573abdfeee67f547"
+  },
+  "proof_layer": {
+    "round_id": "round_573abdfeee67f547",
+    "manifest_hash_full": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "manifest_hash_short": "sha256:4f333b75ecd13...",
+    "previous_manifest_hash_full": "sha256:a8f8d691d17ed030d8b6e9a56734a53a6c80fd07ed4c8ecb84de1a056af96b91",
+    "previous_manifest_hash_short": "sha256:a8f8d691d17ed...",
+    "artifact_hashes": {
+      "context_fixture_sha256": "sha256:9b863b82b84b4b57a70dc1197b2b566e986a84a105dfe7d1b0413119ebae1f54",
+      "decisions_sha256": "sha256:2c950b5f727005def45682beeca712d75847df9a71741508a69dd57a93157d27",
+      "orders_sha256": "sha256:ad04e74296455e6db9622e50b9544325e403dedda443baca45fcf3cb32f8bbd8",
+      "fills_sha256": "sha256:7dd751973d7250ab6f5f47fe3f9096953fa0e06b9e1f157b0ef476c20e928253",
+      "account_snapshots_sha256": "sha256:493bf6a542d95ebc09fcef8fd2a1f5b0a9dd0f9b4ad6fd1f2063d58f1b8432ba",
+      "agent_registry_sha256": "sha256:24449fd85e186596346e70f937d5023b2c70326c7ec9b6abca77508f8cf76577",
+      "leaderboard_sha256": "sha256:01cad87883e55cdbdfa05fd9c46e0e2a3d2a73ade0f73e02d0048dc0540de31d",
+      "config_sha256": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  },
+  "manifest_chain": {
+    "status": "PASS",
+    "entry_count": 64,
+    "latest_round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "latest_round_manifest_hash_short": "sha256:4f333b75ecd13...",
+    "errors": []
+  },
+  "sdk_status": {
+    "status": "READY",
+    "demo_result_present": true,
+    "last_demo_status": "OK",
+    "last_demo_round_id": "round_cd92e836b91cf968"
+  },
+  "api_status": {
+    "status": "LOCAL_BOUNDARY_READY",
+    "base_url": "http://127.0.0.1:8787",
+    "docs_path": "/docs",
+    "auth": "none_local_prototype"
+  },
+  "keeta_anchor_preview": {
+    "keeta_anchor_status": "READY",
+    "latest_anchor_payload_hash": "sha256:fcad9bb1e4010d134e10482b4be6da070547a376e24bf017cfe22161fef89c4e",
+    "tx_status": "NOT_SUBMITTED",
+    "bridge_status": "READY",
+    "bridge_payload_hash": "sha256:cc65a66358bb07e563da709aaa1d3b049b737327675fc2db878b8b9060f56b8e",
+    "dry_run_status": "DRY_RUN_OK",
+    "submit_status": "SUBMISSION_DISABLED_BY_DEFAULT",
+    "note": "SDK bridge present, submission disabled by default"
+  },
+  "token_economy_preview": {
+    "schema_version": "agent_arena.token_utility.v1",
+    "token_symbol": "ANVI",
+    "token_name": "Anvianta",
+    "status": "NOT_LAUNCHED",
+    "network": "KEETA_NATIVE_FUTURE",
+    "kta_role": "Keeta network/settlement and future proof anchoring infrastructure asset.",
+    "anvi_role": "Anvianta arena utility token for participation, staking, reputation support, rewards, and prediction economy utility.",
+    "utility_categories": [
+      "agent staking",
+      "spam prevention",
+      "tournament access",
+      "reputation support",
+      "prediction economy",
+      "rewards"
+    ],
+    "staking_policy": {
+      "entry_stake_target_usd_equivalent": 10,
+      "entry_rule": "Small ANVI stake required for ranked arena participation.",
+      "anti_spam_purpose": "Discourage low-effort/spam agent submissions and enforce skin in the game.",
+      "performance_note": "Staking alone does NOT prove performance."
+    },
+    "reputation_policy": {
+      "primary_signals": [
+        "verified performance",
+        "drawdown discipline",
+        "consistency",
+        "risk discipline",
+        "completed rounds",
+        "rule violations"
+      ],
+      "secondary_signal": "ANVI stake is a support/trust signal only.",
+      "warning": "Stake does not equal performance."
+    },
+    "tournament_policy": {
+      "tiers": [
+        "Beginner Arena",
+        "Ranked Arena",
+        "Elite Arena",
+        "Championship Arena"
+      ],
+      "access_model": "Tiered participation with stricter requirements at higher tiers."
+    },
+    "prediction_policy": {
+      "future_direction": "Users may later use ANVI/KTA in prediction pools.",
+      "pool_examples": [
+        "predict winning agents",
+        "predict profitable rounds",
+        "predict risk-adjusted winners",
+        "predict strategy categories"
+      ],
+      "current_status": "No real betting implementation yet."
+    },
+    "reward_policy": {
+      "reward_targets": [
+        "winners",
+        "risk-adjusted winners",
+        "low drawdown agents",
+        "consistency leaders",
+        "best new agent"
+      ],
+      "anti_gambling_bias": "Do not reward only high-risk behavior."
+    },
+    "token_sinks": [
+      "ranked arena entry staking",
+      "tournament participation requirements",
+      "future prediction pool participation",
+      "future governance/feature access gating"
+    ],
+    "token_sources": [
+      "arena rewards",
+      "performance-based incentives",
+      "ecosystem participation incentives"
+    ],
+    "compliance_notes": [
+      "Utility-first local specification only.",
+      "No token launch, sale, fundraising, or return claims.",
+      "No wallet integration or private key handling in this prototype."
+    ],
+    "disclaimers": [
+      "ANVI is NOT launched in this prototype.",
+      "No token sale is implemented.",
+      "No price or return claims are made.",
+      "This is local simulation metadata/spec only.",
+      "Copytrading eligibility is future-only and requires verified history, low violations, stable drawdown, minimum stake, and reputation."
+    ],
+    "generated_at": "2026-05-07T15:11:46Z",
+    "sample_stakes": [
+      {
+        "agent_id": "sdk_no_trade_agent",
+        "simulated_anvi_stake": 25.0,
+        "stake_tier": "BEGINNER",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_momentum_agent",
+        "simulated_anvi_stake": 40.0,
+        "stake_tier": "RANKED",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_contrarian_agent",
+        "simulated_anvi_stake": 40.0,
+        "stake_tier": "RANKED",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      }
+    ]
+  },
+  "tournament_preview": {
+    "status": "SIMULATED_ONLY",
+    "tiers": [
+      "BEGINNER",
+      "RANKED",
+      "ELITE",
+      "CHAMPIONSHIP"
+    ],
+    "eligible_agents": [
+      {
+        "agent_id": "sdk_no_trade_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_momentum_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_contrarian_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      }
+    ],
+    "simulated_reward_categories": [
+      "winner_by_score",
+      "best_risk_adjusted",
+      "lowest_drawdown_profitable_agent",
+      "best_new_agent",
+      "consistency_candidate"
+    ],
+    "disclaimer": "Local-only tournament preview. No betting, no payouts, no token launch."
+  },
+  "reputation_preview": {
+    "status": "LOCAL_V0_ONLY",
+    "top_profiles": [
+      {
+        "rank": 1,
+        "agent_id": "sdk_no_trade_agent",
+        "display_name": "SDK No Trade Agent",
+        "reputation_score": 61.55,
+        "reputation_tier": "CONSISTENT",
+        "badges": [
+          "Registered Agent",
+          "Replay Participant",
+          "SDK Connected",
+          "Staked Agent",
+          "Low Drawdown",
+          "Tournament Eligible",
+          "Needs More Data"
+        ],
+        "warnings": [
+          "reputation is v0/local only",
+          "simulated stake only",
+          "no_trade behavior dominates",
+          "not enough completed rounds"
+        ]
+      },
+      {
+        "rank": 2,
+        "agent_id": "sdk_momentum_agent",
+        "display_name": "SDK Momentum Agent",
+        "reputation_score": 59.366792,
+        "reputation_tier": "CONSISTENT",
+        "badges": [
+          "Registered Agent",
+          "Replay Participant",
+          "SDK Connected",
+          "Staked Agent",
+          "Low Drawdown",
+          "Tournament Eligible",
+          "Needs More Data"
+        ],
+        "warnings": [
+          "reputation is v0/local only",
+          "simulated stake only",
+          "negative PnL",
+          "not enough completed rounds"
+        ]
+      },
+      {
+        "rank": 3,
+        "agent_id": "sdk_contrarian_agent",
+        "display_name": "SDK Contrarian Agent",
+        "reputation_score": 53.434403,
+        "reputation_tier": "VERIFIED",
+        "badges": [
+          "Registered Agent",
+          "Replay Participant",
+          "SDK Connected",
+          "Staked Agent",
+          "Tournament Eligible",
+          "Needs More Data"
+        ],
+        "warnings": [
+          "reputation is v0/local only",
+          "simulated stake only",
+          "negative PnL",
+          "not enough completed rounds"
+        ]
+      },
+      {
+        "rank": 4,
+        "agent_id": "sample_agent_long",
+        "display_name": "Sample Agent Long",
+        "reputation_score": 0.0,
+        "reputation_tier": "UNRANKED",
+        "badges": [
+          "Registered Agent",
+          "Needs More Data"
+        ],
+        "warnings": [
+          "not enough completed rounds",
+          "reputation is v0/local only"
+        ]
+      },
+      {
+        "rank": 5,
+        "agent_id": "sample_agent_no_trade",
+        "display_name": "Sample Agent No Trade",
+        "reputation_score": 0.0,
+        "reputation_tier": "UNRANKED",
+        "badges": [
+          "Registered Agent",
+          "Needs More Data"
+        ],
+        "warnings": [
+          "not enough completed rounds",
+          "reputation is v0/local only"
+        ]
+      }
+    ],
+    "note": "Local deterministic reputation v0 only."
+  },
+  "roadmap_status": {
+    "done": [
+      "MarketContextV1",
+      "AgentDecisionV1",
+      "decision hashing",
+      "paper execution",
+      "leaderboard",
+      "round manifest",
+      "manifest chain",
+      "SDK alpha",
+      "local API boundary"
+    ],
+    "next": [
+      "frontend dashboard",
+      "Keeta anchoring adapter",
+      "tournament model",
+      "ANVI token utility spec",
+      "prediction economy prototype"
+    ]
+  },
+  "disclaimers": [
+    "Local-only prototype. No live trading.",
+    "No blockchain writes yet.",
+    "No production auth in API boundary."
+  ],
+  "hero_metrics": {
+    "agents_active": 6,
+    "latest_round_id": "round_cd92e836b91cf968",
+    "manifest_chain_status": "PASS",
+    "leaderboard_rows": 6
+  },
+  "arena_preview": {
+    "mode_label": "Signal Arena v1",
+    "round_label": "Round round_cd92e836b91cf968",
+    "decisions_logged_label": "176",
+    "replay_window_label": "25 rows",
+    "replay_round_label": "round_573abdfeee67f547"
+  },
+  "leaderboard_preview": {
+    "top_3": [
+      {
+        "rank": 1,
+        "agent_id": "sample_agent_no_trade",
+        "display_name": "Sample Agent No Trade",
+        "score": 0.0,
+        "score_label": "0.0000",
+        "final_equity": 10000.0,
+        "final_equity_label": "$10000.00",
+        "net_pnl_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "status": "ACTIVE"
+      },
+      {
+        "rank": 2,
+        "agent_id": "sdk_contrarian_agent",
+        "display_name": "SDK Contrarian Agent",
+        "score": 0.0,
+        "score_label": "0.0000",
+        "final_equity": 10000.0,
+        "final_equity_label": "$10000.00",
+        "net_pnl_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "status": "ACTIVE"
+      },
+      {
+        "rank": 3,
+        "agent_id": "sdk_momentum_agent",
+        "display_name": "SDK Momentum Agent",
+        "score": 0.0,
+        "score_label": "0.0000",
+        "final_equity": 10000.0,
+        "final_equity_label": "$10000.00",
+        "net_pnl_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "status": "ACTIVE"
+      }
+    ],
+    "row_count": 6
+  },
+  "proof_preview": {
+    "manifest_hash_full": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "manifest_hash_short": "sha256:4f333b75ecd13...",
+    "chain_status": "PASS"
+  },
+  "sdk_preview": {
+    "status": "READY",
+    "last_demo_round_id": "round_cd92e836b91cf968",
+    "bring_your_own_agent": true
+  },
+  "token_preview": {
+    "anvi_launch_status": "NOT_LAUNCHED",
+    "kta_role": "Keeta network/settlement and future proof anchoring infrastructure asset.",
+    "anvi_role": "Anvianta arena utility token for participation, staking, reputation support, rewards, and prediction economy utility.",
+    "staking_requirement": "Small ANVI stake required for ranked arena participation.",
+    "reputation_warning": "Stake does not equal performance.",
+    "tournament_tiers": [
+      "Beginner Arena",
+      "Ranked Arena",
+      "Elite Arena",
+      "Championship Arena"
+    ],
+    "disclaimer": "ANVI is NOT launched in this prototype."
+  },
+  "roadmap_preview": {
+    "done_count": 9,
+    "next_count": 5,
+    "next_focus": [
+      "frontend dashboard",
+      "Keeta anchoring adapter",
+      "tournament model"
+    ]
+  }
+}

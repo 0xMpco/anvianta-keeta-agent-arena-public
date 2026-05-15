@@ -1,0 +1,33 @@
+{
+  "schema_version": "agent_arena.keeta_anchor.v1",
+  "network": "KEETA",
+  "environment": "local_spec",
+  "anchor_type": "ROUND_MANIFEST",
+  "round_id": "round_573abdfeee67f547",
+  "round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+  "manifest_chain_latest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+  "manifest_chain_index": 63,
+  "source_manifest_path": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/round_manifest_v1.json",
+  "source_manifest_sha256": "sha256:5b581d86822f31d5237f8411fd3e8b419c9e99503678acce0098fe5e04adf101",
+  "source_chain_path": "/Users/mapco/ai-lab/agent_arena/runtime/arena_rounds/manifest_chain_v1.jsonl",
+  "source_chain_sha256": "sha256:3c88f9a099c54b170476cbbe240c159d5b8bbdff38f292ca4e96b2a8b1682893",
+  "payload": {
+    "project": "ANVIANTA",
+    "arena_mode": "SIGNAL_ARENA_V1",
+    "round_id": "round_573abdfeee67f547",
+    "round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "manifest_chain_latest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
+    "manifest_chain_index": 63,
+    "chain_validation_status": "PASS",
+    "timestamp": "2026-05-07T15:11:46Z",
+    "proof_version": "v1"
+  },
+  "payload_hash": "sha256:fcad9bb1e4010d134e10482b4be6da070547a376e24bf017cfe22161fef89c4e",
+  "created_at": "2026-05-07T15:11:46Z",
+  "tx_status": "NOT_SUBMITTED",
+  "tx_hash": null,
+  "notes": [
+    "Local off-chain anchor event only. No blockchain submission performed.",
+    "Anchor includes hashes only; no private trading data is published on-chain."
+  ]
+}
