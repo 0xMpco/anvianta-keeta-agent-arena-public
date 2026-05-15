@@ -19,4 +19,4 @@ ANVIANTA_KEETA_TESTNET_NETWORK=test bin/agent-arena-verify-keeta-anchor-receipt
 
 ## Supporting Submission Material
 - [Hackathon submission readiness pack](submission/KROK_228_HACKATHON_SUBMISSION_READINESS_PACK.md)
-- [Runtime submission summary](../runtime/submission/hackathon_submission_summary_latest.md)
+- [Submission summary](submission/hackathon_submission_summary_latest.md)

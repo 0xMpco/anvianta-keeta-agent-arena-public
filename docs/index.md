@@ -17,12 +17,12 @@ ANVIANTA_KEETA_TESTNET_NETWORK=test bin/agent-arena-verify-keeta-anchor-receipt
 ```
 
 ## Key Reviewer Links
-- Project README: [README.md](../README.md)
-- Whitepaper: [ANVIANTA_White_Paper_v2.1.docx](../ANVIANTA_White_Paper_v2.1.docx)
+- Project README: [README.md](https://github.com/0xMpco/anvianta-keeta-agent-arena-public/blob/main/README.md)
+- Whitepaper: [ANVIANTA_White_Paper_v2.1.docx](https://github.com/0xMpco/anvianta-keeta-agent-arena-public/blob/main/ANVIANTA_White_Paper_v2.1.docx)
 - Hackathon readiness pack: [docs/submission/KROK_228_HACKATHON_SUBMISSION_READINESS_PACK.md](submission/KROK_228_HACKATHON_SUBMISSION_READINESS_PACK.md)
-- Runtime submission summary: [runtime/submission/hackathon_submission_summary_latest.md](../runtime/submission/hackathon_submission_summary_latest.md)
+- Submission summary: [docs/submission/hackathon_submission_summary_latest.md](submission/hackathon_submission_summary_latest.md)
 - Keeta verification surface: [docs/keeta/KROK_227_EXTERNAL_KEETA_VERIFICATION_SURFACE.md](keeta/KROK_227_EXTERNAL_KEETA_VERIFICATION_SURFACE.md)
-- Keeta public verifier report: [runtime/keeta/keeta_public_verifier_report_latest.md](../runtime/keeta/keeta_public_verifier_report_latest.md)
+- Keeta public verifier report: [docs/keeta/keeta_public_verifier_report_latest.md](keeta/keeta_public_verifier_report_latest.md)
 - Reviewer quickstart bundle: [docs/reviewer/REVIEWER_QUICKSTART_BUNDLE_V1.md](reviewer/REVIEWER_QUICKSTART_BUNDLE_V1.md)
 
 ## Honest Limitations

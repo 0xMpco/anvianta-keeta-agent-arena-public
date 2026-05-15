@@ -4,7 +4,7 @@ ANVIANTA Keeta evidence in this release is testnet SDK-state confirmation only.
 
 ## Keeta References
 - [KROK 227 external Keeta verification surface](keeta/KROK_227_EXTERNAL_KEETA_VERIFICATION_SURFACE.md)
-- [Keeta public verifier report (runtime)](../runtime/keeta/keeta_public_verifier_report_latest.md)
+- [Keeta public verifier report](keeta/keeta_public_verifier_report_latest.md)
 
 ## Reviewer Command
 ```bash
