@@ -1,0 +1,138 @@
+{
+  "schema_version": "agent_arena.external_verifier_reproduction_kit.v1",
+  "generated_at": "2026-05-17T16:58:06Z",
+  "status": "PASS",
+  "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
+  "evidence_pack_dir": "/Users/mapco/ai-lab/agent_arena/runtime/evidence_packs/latest",
+  "python_verifier": {
+    "status": "PASS",
+    "checked_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
+    },
+    "expected_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
+    },
+    "manifest_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408,
+      "public_keys": 10
+    },
+    "source_record_counts": {
+      "commitments_total": 408,
+      "reveals_total": 408,
+      "audit_files_total": 408,
+      "commitment_rounds_total": 1
+    },
+    "integrity_checks": {
+      "bundle_empty": false,
+      "round_id_requested": "demo_round_v1",
+      "available_commitment_round_counts": {
+        "demo_round_v1": 408
+      },
+      "commitment_reveal_parity": true,
+      "commitment_audit_parity": true,
+      "missing_reveal_commitment_ids": [],
+      "missing_audit_commitment_ids": [],
+      "duplicate_commitment_ids": [],
+      "expected_vs_actual_counts": {
+        "expected": {
+          "commitments": 408,
+          "reveals": 408,
+          "audits": 408
+        },
+        "actual": {
+          "commitments": 408,
+          "reveals": 408,
+          "audits": 408
+        }
+      }
+    },
+    "failures": [],
+    "warnings": [],
+    "limitations": [
+      "Operator chooses source data.",
+      "No immutable anchor in bundle.",
+      "No independent verifier federation.",
+      "Holdout dataset attestations are not independently fetched in verifier v1."
+    ]
+  },
+  "typescript_verifier": {
+    "status": "PASS",
+    "checked_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
+    },
+    "expected_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
+    },
+    "manifest_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408,
+      "public_keys": 10
+    },
+    "failures": [],
+    "warnings": []
+  },
+  "verifier_parity": {
+    "status": "PASS",
+    "mismatches": []
+  },
+  "signature_layer": {
+    "schema_version": "agent_arena.signature_second_verifier.v1",
+    "generated_at": "2026-05-17T16:58:06Z",
+    "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
+    "status": "WARN",
+    "signatures_checked": 0,
+    "signatures_valid": 0,
+    "signatures_invalid": 0,
+    "unsigned_legacy_demo_count": 408,
+    "public_keys_checked": 10,
+    "canonicalization_method": "canonical_json_sorted_keys_decision_payload_only",
+    "failures": [],
+    "warnings": [
+      "All 408 records are legacy unsigned demo records. Independent authorship verification is NOT possible for this bundle."
+    ],
+    "limitations": [
+      "Demo bundle contains legacy unsigned records; independent authorship verification is not possible.",
+      "Signature scheme assumed: Ed25519 with canonical JSON of decision_payload.",
+      "Public keys are operator-provided; no independent key distribution.",
+      "WARN status on unsigned records is not equivalent to PASS.",
+      "A future signed bundle would enable full independent authorship verification."
+    ]
+  },
+  "evidence_pack_integrity": {
+    "schema_version": "agent_arena.reviewer_evidence_pack_verification.v1",
+    "status": "PASS",
+    "failures": [],
+    "warnings": [],
+    "checked_manifest_path": "/Users/mapco/ai-lab/agent_arena/runtime/evidence_packs/latest/evidence_pack_manifest.json",
+    "aggregate_evidence_pack_hash": "sha256:a15a28a539d593a5d3ab9f9d42eadd2f4ae6377bf13c7b25c8e66f799a291e97"
+  },
+  "keeta_receipt_check": {
+    "status": "PASS",
+    "verification_result": "PASS",
+    "confidence": "sdk_state_payload_hash_confirmed",
+    "explorer_confirmed": false,
+    "reasons": [
+      "PASS receipt with SDK-state payload-hash confirmation and a recoverable SET_INFO block hash; explorer confirmation not claimed."
+    ]
+  },
+  "public_export_integrity_check": {
+    "status": "SKIPPED"
+  },
+  "limitations": [
+    "This reproduction kit checks artifact consistency and reproducibility only.",
+    "This does not provide decentralized verification or federation.",
+    "explorer_confirmed remains false unless independently verified outside this kit.",
+    "No production trading or performance claim is implied."
+  ]
+}

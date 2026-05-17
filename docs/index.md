@@ -138,6 +138,10 @@ Any zero-count bundle is **FAIL**, not PASS.
 - [End-to-end demo](demo/KROK_248_END_TO_END_PUBLIC_DEMO_V1.md)
 - [Builder onboarding](builders/KROK_249_EXTERNAL_AGENT_ONBOARDING_V1.md)
 - [Keeta verification surface](keeta/KROK_227_EXTERNAL_KEETA_VERIFICATION_SURFACE.md)
+- [External verifier kit v1](verifier/KROK_261_EXTERNAL_VERIFIER_REPRODUCTION_KIT_V1.md)
+- [External reviewer statement artifact v1](reviewer/KROK_262_EXTERNAL_REVIEWER_STATEMENT_ARTIFACT_V1.md)
+- [OpenClaw real-agent spike](openclaw/KROK_263_OPENCLAW_REAL_AGENT_CONNECTION_SPIKE.md)
+- [Live tournament smoke test](tournaments/KROK_264_LIVE_TOURNAMENT_SMOKE_TEST.md)
 
 ---
 

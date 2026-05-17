@@ -170,3 +170,7 @@ Review the following before drawing conclusions:
 - [Second verifier implementation](verifier/KROK_245_SECOND_VERIFIER_IMPLEMENTATION.md)
 - [Signature verifier docs](verifier/KROK_254_INDEPENDENT_SIGNATURE_VERIFICATION_LAYER.md)
 - [Reviewer quickstart bundle](reviewer/REVIEWER_QUICKSTART_BUNDLE_V1.md)
+- [KROK 261 external verifier kit](verifier/KROK_261_EXTERNAL_VERIFIER_REPRODUCTION_KIT_V1.md)
+- [KROK 262 reviewer statement artifact](reviewer/KROK_262_EXTERNAL_REVIEWER_STATEMENT_ARTIFACT_V1.md)
+- [KROK 263 OpenClaw spike](openclaw/KROK_263_OPENCLAW_REAL_AGENT_CONNECTION_SPIKE.md)
+- [KROK 264 live tournament smoke test](tournaments/KROK_264_LIVE_TOURNAMENT_SMOKE_TEST.md)

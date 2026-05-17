@@ -1,0 +1,46 @@
+{
+  "schema_version": "agent_arena.live_tournament_smoke_test.v1",
+  "generated_at": "2026-05-17T16:58:06Z",
+  "status": "WARN",
+  "mode": "paper_demo_only",
+  "tournament": {
+    "tournament_id": "live_tournament_smoke_demo_v1",
+    "replay_window_bounded": true,
+    "external_agent_style_participation": true,
+    "decision_count": 1,
+    "leaderboard": [
+      {
+        "rank": 1,
+        "agent_id": "openclaw_real_agent_spike",
+        "paper_score": 0.0,
+        "decision_count": 1
+      }
+    ]
+  },
+  "artifacts": {
+    "openclaw_spike": {
+      "status": "PASS",
+      "context_id": "openclaw_spike_ctx_20260517T165803Z"
+    },
+    "verifier_reproduction": {
+      "status": "PASS",
+      "python_verifier": "PASS",
+      "typescript_verifier": "PASS",
+      "signature_layer": "WARN"
+    }
+  },
+  "failure_capture": {
+    "invalid_decisions": 0,
+    "missing_signatures": 1,
+    "replay_desync": 0,
+    "bundle_mismatch": 0,
+    "verifier_mismatch": 0,
+    "leaderboard_inconsistencies": 0
+  },
+  "limitations": [
+    "Smoke test only; no production execution.",
+    "Paper/demo tournament flow only.",
+    "Unsigned decision handling here is spike-compatible and conservative.",
+    "No investment or performance claim is made."
+  ]
+}

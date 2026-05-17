@@ -1,0 +1,38 @@
+{
+  "schema_version": "agent_arena.external_reviewer_statement_template.v1",
+  "generated_at": "2026-05-17T16:57:54Z",
+  "statement_status": "NOT_COMPLETED",
+  "signed": false,
+  "attestation_warning": "This template does not represent a completed third-party attestation unless signed by an actual external reviewer.",
+  "reviewer": {
+    "name": "",
+    "organization": ""
+  },
+  "review_scope": {
+    "repo_commit_checked": "",
+    "verifier_versions": {
+      "python_public_bundle_verifier": "",
+      "typescript_public_bundle_verifier": "",
+      "signature_second_verifier": ""
+    },
+    "commands_executed": [],
+    "bundle_counts": {
+      "commitments": null,
+      "reveals": null,
+      "audits": null
+    },
+    "result_hashes": [],
+    "keeta_receipt_status": "NOT_REVIEWED",
+    "explorer_confirmed": false
+  },
+  "limitations_acknowledged": [
+    "No decentralized or federated verification claim.",
+    "No production trading readiness claim.",
+    "No external attestation is implied unless an actual reviewer signs."
+  ],
+  "optional_signature": {
+    "reviewer_signature": "",
+    "signature_algorithm": "",
+    "signed_at": ""
+  }
+}
