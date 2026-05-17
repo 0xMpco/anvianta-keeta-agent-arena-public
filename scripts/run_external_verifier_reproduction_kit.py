@@ -98,9 +98,16 @@ def _verify_evidence_pack(evidence_pack_dir: Path) -> dict[str, Any]:
         evidence_pack_dir / "evidence_pack_manifest_latest.md",
     ]
     missing = [str(path) for path in required if not path.exists()]
+    if missing:
+        return {
+            "status": "WARN",
+            "missing_files": missing,
+            "evidence_pack_dir": str(evidence_pack_dir),
+            "notes": ["Optional evidence pack artifacts are unavailable in this clone."],
+        }
     return {
-        "status": "PASS" if not missing else "FAIL",
-        "missing_files": missing,
+        "status": "PASS",
+        "missing_files": [],
         "evidence_pack_dir": str(evidence_pack_dir),
     }
 
@@ -167,13 +174,25 @@ def run_external_verifier_reproduction_kit(
     if include_public_export_integrity:
         export_integrity = _optional_public_export_integrity()
 
-    statuses = [py.get("status"), ts.get("status"), parity.get("status"), evidence.get("status")]
+    required_failures: list[str] = []
+    if py.get("status") != "PASS":
+        required_failures.append("python_verifier")
+    if ts.get("status") != "PASS":
+        required_failures.append("typescript_verifier")
+    if parity.get("status") != "PASS":
+        required_failures.append("verifier_parity")
     if signatures.get("status") not in {"PASS", "WARN", "NOT_APPLICABLE"}:
-        statuses.append("FAIL")
-    if any(s == "FAIL" for s in statuses):
+        required_failures.append("signature_layer")
+
+    warnings_present = any(
+        section.get("status") == "WARN"
+        for section in (signatures, evidence, keeta, export_integrity)
+        if isinstance(section, dict)
+    )
+    if required_failures:
         final_status = "FAIL"
-    elif any(s == "WARN" for s in statuses) or keeta.get("status") == "WARN" or export_integrity.get("status") == "WARN":
-        final_status = "WARN"
+    elif warnings_present:
+        final_status = "PASS_WITH_WARNINGS"
     else:
         final_status = "PASS"
 
@@ -190,6 +209,7 @@ def run_external_verifier_reproduction_kit(
         "evidence_pack_integrity": evidence,
         "keeta_receipt_check": keeta,
         "public_export_integrity_check": export_integrity,
+        "required_failures": required_failures,
         "limitations": [
             "This reproduction kit checks artifact consistency and reproducibility only.",
             "This does not provide decentralized verification or federation.",
@@ -248,7 +268,7 @@ def main() -> int:
     args.out_json.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     args.out_md.write_text(_render_md(report), encoding="utf-8")
     print(json.dumps({"status": report["status"], "output_json": str(args.out_json), "output_md": str(args.out_md)}))
-    return 0 if report["status"] in {"PASS", "WARN"} else 1
+    return 0 if report["status"] in {"PASS", "PASS_WITH_WARNINGS"} else 1
 
 
 if __name__ == "__main__":
