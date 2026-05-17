@@ -1,0 +1,61 @@
+{
+  "status": "BUNDLE_EXPORTED",
+  "checked_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408,
+    "public_keys": 10
+  },
+  "source_record_counts": {
+    "commitments_total": 408,
+    "reveals_total": 408,
+    "audit_files_total": 408,
+    "commitment_rounds_total": 1
+  },
+  "expected_record_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408
+  },
+  "integrity_checks": {
+    "bundle_empty": false,
+    "round_id_requested": "demo_round_v1",
+    "available_commitment_round_counts": {
+      "demo_round_v1": 408
+    },
+    "commitment_reveal_parity": true,
+    "commitment_audit_parity": true,
+    "missing_reveal_commitment_ids": [],
+    "missing_audit_commitment_ids": [],
+    "duplicate_commitment_ids": [],
+    "expected_vs_actual_counts": {
+      "expected": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      },
+      "actual": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      }
+    }
+  },
+  "warnings": [
+    "Bundle is locally produced; verify provenance separately.",
+    "Reward semantics: DEMO_POINTS_ONLY (points-only, non-monetary).",
+    "Holdout split enforcement is operator-provided in v1."
+  ],
+  "limitations": [
+    "Operator chooses source data.",
+    "No immutable anchor in bundle.",
+    "No independent verifier federation.",
+    "Holdout dataset attestations are not independently fetched in verifier v1."
+  ],
+  "admission_eligibility_snapshot": {
+    "included": true,
+    "total_profiles": 0,
+    "verified_eligible_profiles": 0,
+    "public_eligible_profiles": 0
+  }
+}

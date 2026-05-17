@@ -1,0 +1,193 @@
+{
+  "schema_version": "agent_arena.public_export_integrity.v1",
+  "generated_at": "2026-05-17T15:55:43Z",
+  "status": "PASS",
+  "private_head_sha": "777907bb410d6c53dc37d7c97bdf3b3252f4b78f",
+  "public_head_sha": "dc9c801a9a51602f53d78a248f48ca58e0c0c175",
+  "public_remote_url": "https://github.com/0xMpco/anvianta-keeta-agent-arena-public.git",
+  "checks": {
+    "repo": {
+      "public_repo_exists": true,
+      "public_repo_is_git": true,
+      "remote_url": "https://github.com/0xMpco/anvianta-keeta-agent-arena-public.git",
+      "remote_url_matches": true,
+      "public_head_sha": "dc9c801a9a51602f53d78a248f48ca58e0c0c175"
+    },
+    "required_files": {
+      "present": [
+        "artifacts/public_verifier_bundle/bundle_manifest.json",
+        "artifacts/public_verifier_bundle/commitments.jsonl",
+        "artifacts/public_verifier_bundle/reveals.jsonl",
+        "artifacts/public_verifier_bundle/commit_reveal_audits.jsonl",
+        "artifacts/public_verifier_bundle/public_keys.json",
+        "runtime/trust/public_bundle_cross_verifier_latest.json",
+        "runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+        "runtime/keeta/keeta_public_verifier_report_latest.json",
+        "runtime/keeta/keeta_public_verifier_report_latest.md",
+        "keeta_bridge/src/second_public_bundle_verifier.ts",
+        "docs/index.md",
+        "docs/reviewer.md",
+        "PUBLIC_EXPORT_MANIFEST.md"
+      ],
+      "missing": []
+    },
+    "hash_parity": {
+      "file_results": {
+        "artifacts/public_verifier_bundle/bundle_manifest.json": {
+          "local_hash": "sha256:6803b2b857f514ae1859502170805cce15dda9d700edd3278c5ed580e905f0e6",
+          "public_hash": "sha256:6803b2b857f514ae1859502170805cce15dda9d700edd3278c5ed580e905f0e6",
+          "match": true
+        },
+        "artifacts/public_verifier_bundle/commitments.jsonl": {
+          "local_hash": "sha256:16647d54eb75190446a3b82fd8717d2cfaf316be91abac0e38c82cdb86e7fa99",
+          "public_hash": "sha256:16647d54eb75190446a3b82fd8717d2cfaf316be91abac0e38c82cdb86e7fa99",
+          "match": true
+        },
+        "artifacts/public_verifier_bundle/reveals.jsonl": {
+          "local_hash": "sha256:daf9035c7bb80a98cf3831b832f83668456b9d66d1c98d4a6237e99931128ab7",
+          "public_hash": "sha256:daf9035c7bb80a98cf3831b832f83668456b9d66d1c98d4a6237e99931128ab7",
+          "match": true
+        },
+        "artifacts/public_verifier_bundle/commit_reveal_audits.jsonl": {
+          "local_hash": "sha256:44f103db211935d929139858aa32cf9313ac5a7526ea7c0fcc42975192752866",
+          "public_hash": "sha256:44f103db211935d929139858aa32cf9313ac5a7526ea7c0fcc42975192752866",
+          "match": true
+        }
+      },
+      "mismatches": []
+    },
+    "bundle_counts": {
+      "local_counts": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408,
+        "public_keys": 10
+      },
+      "public_counts": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408,
+        "public_keys": 10
+      },
+      "counts_match": true,
+      "public_bundle_empty": false
+    },
+    "export_manifest": {
+      "exists": true,
+      "bundle_hash_present": true,
+      "stale": false
+    },
+    "keeta_receipt": {
+      "exists": true,
+      "verification_result": "PASS",
+      "confidence": "sdk_state_payload_hash_confirmed",
+      "status": "PASS"
+    },
+    "second_verifier_ts": {
+      "exists": true,
+      "path": "/Users/mapco/ai-lab/anvianta-keeta-agent-arena-public/keeta_bridge/src/second_public_bundle_verifier.ts"
+    },
+    "cross_verifier_report": {
+      "local_status": "PASS",
+      "public_status": "PASS",
+      "public_exists": true,
+      "status_match": true
+    },
+    "private_uncommitted": {
+      "dirty_files_total": 444,
+      "critical_dirty_files": [
+        "M docs/AGENT_DECISION_SUBMISSION_API_V1.md",
+        "M docs/index.md",
+        "M docs/keeta.md",
+        "M docs/reviewer.md",
+        "M docs/submission.md",
+        "M runtime/keeta/keeta_anchor_event_report.md",
+        "M runtime/keeta/keeta_anchor_event_v1.json",
+        "?? artifacts/public_verifier_bundle/",
+        "?? docs/.DS_Store",
+        "?? docs/ADMISSION_GOVERNANCE_WORKFLOW_V1.md",
+        "?? docs/AGENT_DECISION_CONTEXT_ARCHITECTURE_V1.md",
+        "?? docs/AGENT_DECISION_CONTEXT_REVIEWER_GUIDE_V1.md",
+        "?? docs/AGENT_DECISION_CONTEXT_SCHEMA_V1.md",
+        "?? docs/AGENT_ID_AND_API_INTAKE_HARDENING_V1.md",
+        "?? docs/ANVIANTA_INSTITUTIONAL_REMEDIATION_ROADMAP_V1.md",
+        "?? docs/API_AUTH_RATE_LIMIT_DEMO_GUARD_V1.md",
+        "?? docs/API_RUNTIME_SUBPROCESS_REMOVAL_V1.md",
+        "?? docs/ARTIFACT_PROVENANCE_GRAPH_V1.md",
+        "?? docs/CI_DEPENDENCY_LOCKING_AND_VALIDATION.md",
+        "?? docs/COMMIT_REVEAL_AUDIT_AND_VERIFIER_V1.md",
+        "?? docs/COMMIT_REVEAL_DESIGN_SPEC_V1.md",
+        "?? docs/COMMIT_REVEAL_RUNTIME_V1.md",
+        "?? docs/DECISION_LEDGER_AND_KEY_AUDIT_STORAGE_V1.md",
+        "?? docs/DIRECT_SERVICE_API_RUNTIME_MIGRATION_V1.md",
+        "?? docs/DUPLICATE_STRATEGY_AND_CLONE_DETECTION_RESEARCH_V1.md",
+        "?? docs/EXTERNAL_AGENT_CONNECTORS_V1.md",
+        "?? docs/EXTERNAL_VERIFIER_SDK_V1.md",
+        "?? docs/HOLDOUT_DATASET_ENFORCEMENT_V1.md",
+        "?? docs/HOLDOUT_MANIFEST_PRECOMMIT_V1.md",
+        "?? docs/IDENTITY_AND_SIGNED_DECISIONS_V1.md",
+        "?? docs/INSTITUTIONAL_TRUST_GATES_CI_V1.md",
+        "?? docs/KEY_REGISTRY_ROOT_PUBLICATION_V1.md",
+        "?? docs/LEADERBOARD_SPLIT_ARTIFACTS_V1.md",
+        "?? docs/OPENCLAW_ANVIANTA_AGENT_PROMPT_V1.md",
+        "?? docs/OPERATIONAL_ADMISSION_TIERS_V1.md",
+        "?? docs/PERSISTENT_ADMISSION_REGISTRY_V1.md",
+        "?? docs/PROOF_AND_ANCHOR_TERMINOLOGY_POLICY_V1.md",
+        "?? docs/PUBLIC_LEADERBOARD_HOLDOUT_PIPELINE_V1.md",
+        "?? docs/PUBLIC_MESSAGING_TRUTH_BOUNDARY_V1.md",
+        "?? docs/PUBLIC_ROOT_HASH_MIRROR_V1.md",
+        "?? docs/PUBLIC_VERIFIER_BUNDLE_V1.md",
+        "?? docs/RELEASE_ARTIFACT_GENERATION_SURFACE_V1.md",
+        "?? docs/SIGNED_DECISION_CANONICALIZATION_NOTES_V1.md",
+        "?? docs/SIGNED_DECISION_INTAKE_V1.md",
+        "?? docs/SIMILARITY_REVIEW_QUEUE_V1.md",
+        "?? docs/STORAGE_BACKEND_ADAPTER_SQLITE_V1.md",
+        "?? docs/STORAGE_INTERFACE_V1.md",
+        "?? docs/STRATEGY_SIMILARITY_ANALYZER_V1.md",
+        "?? docs/SYBIL_RESISTANCE_STRATEGY_V1.md",
+        "?? docs/TOKEN_DEFERRAL_AND_POINTS_ONLY_POLICY_V1.md",
+        "?? docs/VERIFIED_LEADERBOARD_AND_MINIMUM_SAMPLE_POLICY_V1.md",
+        "?? docs/WEB_POSITIONING_ALIGNMENT_V1.md",
+        "?? docs/WEB_POSITIONING_AUDIT_V1.md",
+        "?? docs/api/",
+        "?? docs/builders/",
+        "?? docs/checkpoints/",
+        "?? docs/demo/",
+        "?? docs/deployment/",
+        "?? docs/frontend/",
+        "?? docs/keeta/KEETA_INTEGRATION_PROOF_V1.md",
+        "?? docs/keeta/KEETA_TESTNET_MANUAL_ANCHOR_EXPERIMENT.md",
+        "?? docs/keeta/KEETA_TESTNET_STRICT_ANCHOR_PAYLOAD_VERIFIER.md",
+        "?? docs/keeta/KEETA_TESTNET_VERIFICATION_RESEARCH.md",
+        "?? docs/keeta/KROK_225_KEETA_TESTNET_PUBLIC_VERIFICATION_ENDPOINT_DISCOVERY.md",
+        "?? docs/keeta/KROK_226_KEETA_PUBLIC_CLAIM_POLICY.md",
+        "?? docs/leaderboard/",
+        "?? docs/reviewer/EXTERNAL_REPRODUCIBILITY_STATEMENT_TEMPLATE_V1.md",
+        "?? docs/reviewer/INDEPENDENT_REPRODUCIBILITY_CHECKLIST_V1.md",
+        "?? docs/submission/KROK_235_FINAL_SUBMISSION_CHECKLIST.md",
+        "?? docs/submission/KROK_250_FINAL_HACKATHON_SUBMISSION_FREEZE.md",
+        "?? docs/verifier/",
+        "?? keeta_bridge/src/second_public_bundle_verifier.ts",
+        "?? runtime/keeta/anchor_payload_latest.json",
+        "?? runtime/keeta/anchor_payload_latest.sha256",
+        "?? runtime/keeta/anchor_receipts/",
+        "?? runtime/keeta/anchor_submissions/",
+        "?? runtime/keeta/keeta_integration_proof_summary_latest.json",
+        "?? runtime/keeta/keeta_public_claim_policy_latest.json",
+        "?? runtime/keeta/keeta_public_verifier_report_latest.json",
+        "?? runtime/keeta/keeta_public_verifier_report_latest.md",
+        "?? runtime/keeta_testnet/",
+        "?? runtime/trust/"
+      ],
+      "critical_uncommitted": true
+    }
+  },
+  "failures": [],
+  "warnings": [],
+  "limitations": [
+    "Hash parity checks compare file content byte-for-byte; minor formatting differences will cause FAIL.",
+    "Git status check reflects working-tree dirty files, not untracked files.",
+    "Stale export manifest is detected by bundle hash absence from manifest text.",
+    "Public repo remote URL match uses substring pattern, not exact URL."
+  ]
+}

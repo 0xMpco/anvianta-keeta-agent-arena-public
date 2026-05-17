@@ -1,0 +1,35 @@
+{
+  "schema_version": "anvianta.keeta_public_claim_policy.v1",
+  "project": "ANVIANTA",
+  "environment": "keeta_testnet",
+  "receipt_path": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+  "receipt_qualifies_as_positive_evidence": true,
+  "receipt_verification_result": "PASS",
+  "receipt_confidence": "sdk_state_payload_hash_confirmed",
+  "payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47",
+  "set_info_block_hash": "4C4163F1E696E0AA0CECCA59766E54E42BF5EBECB6017899CFC6F76229A78B04",
+  "explorer_confirmed": false,
+  "allowed_claims": [
+    "ANVIANTA has SDK-state payload-hash confirmation on Keeta testnet for its proof-bundle anchor payload.",
+    "The receipt includes a recoverable SET_INFO block hash.",
+    "The Keeta receipt is included as optional evidence in the reviewer evidence pack."
+  ],
+  "forbidden_claims": [
+    "explorer-confirmed",
+    "independently explorer-verified",
+    "mainnet-ready",
+    "production settlement",
+    "immutable proof",
+    "trustless blockchain proof",
+    "investment performance verification"
+  ],
+  "approved_public_statement": "ANVIANTA has SDK-state payload-hash confirmation on Keeta testnet for its proof-bundle anchor payload (payload_hash sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47); the receipt includes a recoverable SET_INFO block hash (4C4163F1E696E0AA0CECCA59766E54E42BF5EBECB6017899CFC6F76229A78B04) and is included as optional evidence in the reviewer evidence pack. Explorer confirmation is pending and is not claimed.",
+  "limitations": [
+    "SDK-state confirmation only: verified via official Keeta read-only SDK calls, not an independent explorer.",
+    "Keeta testnet only; no mainnet or production settlement is claimed.",
+    "Point-in-time: network state may change after the receipt timestamp.",
+    "Not independently third-party verified.",
+    "Not an immutable-anchor or trustless-blockchain-proof claim."
+  ],
+  "remaining_external_dependency": "Independent explorer / external REST or RPC endpoint confirmation (non-SDK) for the SET_INFO block / metadata, or successful external endpoint discovery, is still pending."
+}

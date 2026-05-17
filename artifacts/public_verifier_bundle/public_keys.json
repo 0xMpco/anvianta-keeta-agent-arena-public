@@ -1,0 +1,76 @@
+{
+  "keys": [
+    {
+      "agent_id": "sample_agent_no_trade",
+      "created_at": "2026-05-14T12:21:51Z",
+      "public_key": "KYCrhKCd9bYpPC1SbPvyGNyeaHiblQTwv510oRrtLtg=",
+      "public_key_id": "pk-demo-4b5c54203450",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_contrarian_agent",
+      "created_at": "2026-05-14T12:22:34Z",
+      "public_key": "cDfJm+sM/w6DfUO0+3mbRQgKD9ZfH7NOcvrOq+tcnPk=",
+      "public_key_id": "pk-demo-7c6f2d9d9761",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_momentum_agent",
+      "created_at": "2026-05-14T12:22:34Z",
+      "public_key": "8yLuE0/safiRLvHsB3BsZnVqj7NfMOz4CSykwiVjhnk=",
+      "public_key_id": "pk-demo-9fc2f179e839",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_no_trade_agent",
+      "created_at": "2026-05-14T12:22:34Z",
+      "public_key": "B7/8/RP5yr3+Oc8HKdPEC4mNQhLbexUsUN1rZ+j8zqI=",
+      "public_key_id": "pk-demo-f138154a1ae4",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_range_fade_agent",
+      "created_at": "2026-05-14T12:22:35Z",
+      "public_key": "wwQFWvN0jTwWvYgYSBMsHUW9ItNvs0PO5udiA2LS1qY=",
+      "public_key_id": "pk-demo-d5801c6ab437",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_risk_monk_agent",
+      "created_at": "2026-05-14T12:22:35Z",
+      "public_key": "71r/qsaP7mICE2FisfyjXQSZHFyyUKXZsJIbDcqc/14=",
+      "public_key_id": "pk-demo-56eabde2f0bc",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_trend_rider_agent",
+      "created_at": "2026-05-14T12:22:35Z",
+      "public_key": "+uulJ3uyrymfGfGUxAACbh5/lS4twORwT1wTVmf7TPA=",
+      "public_key_id": "pk-demo-65ecef8995d3",
+      "status": "active"
+    },
+    {
+      "agent_id": "sdk_volatility_guard_agent",
+      "created_at": "2026-05-14T12:22:35Z",
+      "public_key": "TY1rekvQLIicwjsoDAioPJ8tFHcwNetThyZOnOylUPg=",
+      "public_key_id": "pk-demo-801b9f9b53e9",
+      "status": "active"
+    },
+    {
+      "agent_id": "sample_agent_short",
+      "created_at": "2026-05-14T12:22:37Z",
+      "public_key": "Mu+VCdjsh545pweVUK6/wwwf/b7h8yYMPW68J5H0YVI=",
+      "public_key_id": "pk-demo-b6d1a2a8dcd6",
+      "status": "active"
+    },
+    {
+      "agent_id": "sample_agent_long",
+      "created_at": "2026-05-14T12:22:37Z",
+      "public_key": "2bs4iy5mT2MBv4EaJS+EyThAuNcBc6GbweBbOuScaEE=",
+      "public_key_id": "pk-demo-a3cb76b88b01",
+      "status": "active"
+    }
+  ],
+  "schema_version": "agent_arena.public_key_registry.v1",
+  "updated_at": "2026-05-14T12:22:37Z"
+}

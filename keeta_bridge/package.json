@@ -6,7 +6,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dry-run": "npm run build --silent && node dist/dry_run.js",
-    "submit:testnet": "npm run build --silent && node dist/submit_anchor.js"
+    "submit:testnet": "npm run build --silent && node dist/submit_anchor.js",
+    "recover:testnet": "npm run build --silent && node dist/recover_vote_staple.js",
+    "introspect": "npm run build --silent && node dist/introspect_sdk.js",
+    "manual-anchor-experiment": "npm run build --silent && node dist/manual_anchor_experiment.js",
+    "anchor-verification-research": "npm run build --silent && node dist/anchor_verification_research.js",
+    "strict-anchor-payload-verifier": "npm run build --silent && node dist/strict_anchor_payload_verifier.js",
+    "verify-public-bundle-ts": "npm run build --silent && node dist/second_public_bundle_verifier.js",
+    "verify-signatures-ts": "npm run build --silent && node dist/second_signature_verifier.js"
   },
   "dependencies": {
     "@keetanetwork/keetanet-client": "^0.16.1"

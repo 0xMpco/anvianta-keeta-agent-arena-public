@@ -1,0 +1,50 @@
+{
+  "schema_version": "anvianta.keeta_anchor_receipt.v1",
+  "project": "ANVIANTA",
+  "brand": "ANVIANTA",
+  "system": "ANVIANTA Proof Bundle Anchor Pipeline",
+  "account": "keeta_aab7zr2jncyh7fdbbu3yszg7552h5lbtf6xa7w4vmm3y2v3cplccdmyujlligry",
+  "network": "test",
+  "payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47",
+  "expected_payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47",
+  "computed_payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47",
+  "payload_hash_match": true,
+  "metadata_found": true,
+  "set_info_block_found": true,
+  "set_info_block_hash": "4C4163F1E696E0AA0CECCA59766E54E42BF5EBECB6017899CFC6F76229A78B04",
+  "matching_block_candidates": [
+    {
+      "block_hash": "4C4163F1E696E0AA0CECCA59766E54E42BF5EBECB6017899CFC6F76229A78B04",
+      "operation_index": 0,
+      "computed_payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47"
+    }
+  ],
+  "checked_chain_blocks_count": 2,
+  "chain_length": 8,
+  "chain_walk_limit": 200,
+  "sdk_methods_used": [
+    "Client.fromNetwork",
+    "Client.getAccountInfo",
+    "Client.getChain"
+  ],
+  "verification_result": "PASS",
+  "confidence": "sdk_state_payload_hash_confirmed",
+  "failure_reasons": [],
+  "warnings": [],
+  "explorer_confirmed": false,
+  "created_at": "2026-05-17T08:55:32.164Z",
+  "source_payload_path": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/anchor_payload_latest.json",
+  "source_submit_path": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/anchor_submissions/2026-05-15T06-59-55-695Z_submit.json",
+  "methods": [
+    {
+      "method": "Client.getAccountInfo",
+      "outcome": "success",
+      "error": null
+    },
+    {
+      "method": "Client.getChain",
+      "outcome": "success",
+      "error": null
+    }
+  ]
+}

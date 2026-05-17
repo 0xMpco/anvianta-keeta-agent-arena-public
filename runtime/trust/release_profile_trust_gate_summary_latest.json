@@ -1,0 +1,54 @@
+{
+  "schema_version": "agent_arena.release_profile_trust_gate_summary.v1",
+  "generated_at": "2026-05-17T09:58:14Z",
+  "profile": "release",
+  "status": "PASS",
+  "required_artifacts": {
+    "public_verifier_bundle_manifest": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle/bundle_manifest.json",
+    "commit_reveal_commitments": "/Users/mapco/ai-lab/agent_arena/runtime/commit_reveal/commitments_v1.jsonl",
+    "commit_reveal_reveals": "/Users/mapco/ai-lab/agent_arena/runtime/commit_reveal/reveals_v1.jsonl",
+    "provenance_graph": "/Users/mapco/ai-lab/agent_arena/runtime/provenance/artifact_provenance_latest.json",
+    "leaderboard_split_artifact": "/Users/mapco/ai-lab/agent_arena/runtime/dashboard/leaderboard_split_latest.json",
+    "holdout_manifest": "/Users/mapco/ai-lab/agent_arena/runtime/holdout/holdout_manifest_v1.json",
+    "holdout_manifest_precommit": "/Users/mapco/ai-lab/agent_arena/runtime/trust/holdout_manifest_precommit_latest.json",
+    "public_root_hash_mirror": "/Users/mapco/ai-lab/agent_arena/runtime/trust/public_root_hash_mirror_latest.json",
+    "key_registry_root_publication": "/Users/mapco/ai-lab/agent_arena/runtime/trust/key_registry_root_publication_latest.json",
+    "public_leaderboard": "/Users/mapco/ai-lab/agent_arena/artifacts/public_leaderboard/public_leaderboard.json",
+    "institutional_checkpoint": "/Users/mapco/ai-lab/agent_arena/runtime/checkpoints/institutional_trust_checkpoint_2026_05_14.json"
+  },
+  "missing_required_artifacts": [],
+  "failures": [],
+  "warnings": [],
+  "public_verifier_bundle_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408,
+    "public_keys": 10
+  },
+  "public_verifier_bundle_integrity": {
+    "bundle_empty": false,
+    "round_id_requested": "demo_round_v1",
+    "available_commitment_round_counts": {
+      "demo_round_v1": 408
+    },
+    "commitment_reveal_parity": true,
+    "commitment_audit_parity": true,
+    "missing_reveal_commitment_ids": [],
+    "missing_audit_commitment_ids": [],
+    "duplicate_commitment_ids": [],
+    "expected_vs_actual_counts": {
+      "expected": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      },
+      "actual": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      }
+    }
+  },
+  "safe_interpretation": "Release profile PASS means required release artifacts are present and current checks passed.",
+  "unsafe_interpretation": "Release profile PASS is not immutable proof, not trustless verification, and not decentralized consensus."
+}

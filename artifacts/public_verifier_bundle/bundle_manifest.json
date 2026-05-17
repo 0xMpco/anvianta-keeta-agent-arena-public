@@ -1,0 +1,67 @@
+{
+  "schema_version": "agent_arena.public_verifier_bundle_manifest.v1",
+  "bundle_id": "public_bundle_d52f2f917606",
+  "created_at": "2026-01-01T00:00:00Z",
+  "round_id": "demo_round_v1",
+  "context_window_id": null,
+  "source_record_counts": {
+    "commitments_total": 408,
+    "reveals_total": 408,
+    "audit_files_total": 408,
+    "commitment_rounds_total": 1
+  },
+  "included_record_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408,
+    "public_keys": 10
+  },
+  "expected_record_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408
+  },
+  "integrity_checks": {
+    "bundle_empty": false,
+    "round_id_requested": "demo_round_v1",
+    "available_commitment_round_counts": {
+      "demo_round_v1": 408
+    },
+    "commitment_reveal_parity": true,
+    "commitment_audit_parity": true,
+    "missing_reveal_commitment_ids": [],
+    "missing_audit_commitment_ids": [],
+    "duplicate_commitment_ids": [],
+    "expected_vs_actual_counts": {
+      "expected": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      },
+      "actual": {
+        "commitments": 408,
+        "reveals": 408,
+        "audits": 408
+      }
+    }
+  },
+  "source_artifact_hashes": {
+    "commitments": "sha256:2e6f17f38b5e4d612e886816a105fa7d16a948955fdaca65b940484e26f345f2",
+    "reveals": "sha256:89c0c7a2131d41006ed9217ef391f31f5b34c2e093bbe1edfbe81789661a95b6",
+    "audits": "sha256:2d0a123d4093f92fee9b90abbd96f53912c504eb86e55e4164be716dfd2d3ce0",
+    "public_keys": "sha256:f5e5644e88dd9d56863d01f230d431690758cf79aaea85d6ce730b2f1634394c"
+  },
+  "bundle_hash": "sha256:2f88ca0e56dea63628172d4967f37e11d32188471d1abf9c2ea378798f59ce0e",
+  "verifier_version": "v1",
+  "warnings": [
+    "Bundle is locally produced; verify provenance separately.",
+    "Reward semantics: DEMO_POINTS_ONLY (points-only, non-monetary).",
+    "Holdout split enforcement is operator-provided in v1."
+  ],
+  "limitations": [
+    "Operator chooses source data.",
+    "No immutable anchor in bundle.",
+    "No independent verifier federation.",
+    "Holdout dataset attestations are not independently fetched in verifier v1."
+  ]
+}

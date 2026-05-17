@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""KROK 254 — bin wrapper: TypeScript Ed25519 signature verifier."""
+from scripts.build_signature_second_verifier import main
+import sys
+
+if __name__ == "__main__":
+    sys.exit(main())

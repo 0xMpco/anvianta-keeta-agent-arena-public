@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""KROK 255 — bin wrapper: build public reviewer reproducibility freeze."""
+from scripts.build_public_reviewer_reproducibility_freeze import main
+import json, sys
+
+if __name__ == "__main__":
+    result = main()
+    print(json.dumps(result, indent=2))
+    sys.exit(0 if result["ready_for_external_review"] else 1)

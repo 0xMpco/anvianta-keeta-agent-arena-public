@@ -1,0 +1,23 @@
+{
+  "schema_version": "agent_arena.signature_second_verifier.v1",
+  "generated_at": "2026-05-17T15:52:19Z",
+  "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
+  "status": "WARN",
+  "signatures_checked": 0,
+  "signatures_valid": 0,
+  "signatures_invalid": 0,
+  "unsigned_legacy_demo_count": 408,
+  "public_keys_checked": 10,
+  "canonicalization_method": "canonical_json_sorted_keys_decision_payload_only",
+  "failures": [],
+  "warnings": [
+    "All 408 records are legacy unsigned demo records. Independent authorship verification is NOT possible for this bundle."
+  ],
+  "limitations": [
+    "Demo bundle contains legacy unsigned records; independent authorship verification is not possible.",
+    "Signature scheme assumed: Ed25519 with canonical JSON of decision_payload.",
+    "Public keys are operator-provided; no independent key distribution.",
+    "WARN status on unsigned records is not equivalent to PASS.",
+    "A future signed bundle would enable full independent authorship verification."
+  ]
+}

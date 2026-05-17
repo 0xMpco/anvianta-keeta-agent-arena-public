@@ -1,0 +1,342 @@
+{
+  "schema_version": "agent_arena.reviewer_evidence_pack_manifest.v1",
+  "generated_at": "2026-05-17T09:58:22Z",
+  "evidence_pack_id": "anvianta-reviewer-evidence-pack-v1",
+  "source_artifacts": [
+    {
+      "logical_name": "public_verifier_bundle_manifest",
+      "source_relative_path": "artifacts/public_verifier_bundle/bundle_manifest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_verifier_bundle_audits",
+      "source_relative_path": "artifacts/public_verifier_bundle/commit_reveal_audits.jsonl",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_verifier_bundle_commitments",
+      "source_relative_path": "artifacts/public_verifier_bundle/commitments.jsonl",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_verifier_bundle_keys",
+      "source_relative_path": "artifacts/public_verifier_bundle/public_keys.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_verifier_bundle_reveals",
+      "source_relative_path": "artifacts/public_verifier_bundle/reveals.jsonl",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_verifier_bundle_summary",
+      "source_relative_path": "artifacts/public_verifier_bundle/verification_summary.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "commitments_runtime",
+      "source_relative_path": "runtime/commit_reveal/commitments_v1.jsonl",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "reveals_runtime",
+      "source_relative_path": "runtime/commit_reveal/reveals_v1.jsonl",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "leaderboard_split",
+      "source_relative_path": "runtime/dashboard/leaderboard_split_latest.json",
+      "required": false,
+      "exists": true
+    },
+    {
+      "logical_name": "holdout_manifest",
+      "source_relative_path": "runtime/holdout/holdout_manifest_v1.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "keeta_anchor_receipt_latest",
+      "source_relative_path": "runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+      "required": false,
+      "exists": true
+    },
+    {
+      "logical_name": "provenance_graph",
+      "source_relative_path": "runtime/provenance/artifact_provenance_latest.json",
+      "required": false,
+      "exists": true
+    },
+    {
+      "logical_name": "external_statement_template",
+      "source_relative_path": "runtime/reviewer/external_reproducibility_statement_template_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "reproducibility_checklist_template",
+      "source_relative_path": "runtime/reviewer/independent_reproducibility_checklist_template_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "reviewer_quickstart_manifest",
+      "source_relative_path": "runtime/reviewer/reviewer_quickstart_manifest_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "holdout_manifest_precommit",
+      "source_relative_path": "runtime/trust/holdout_manifest_precommit_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "key_registry_root_publication",
+      "source_relative_path": "runtime/trust/key_registry_root_publication_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "public_root_hash_mirror",
+      "source_relative_path": "runtime/trust/public_root_hash_mirror_latest.json",
+      "required": true,
+      "exists": true
+    },
+    {
+      "logical_name": "release_profile_trust_gate_summary",
+      "source_relative_path": "runtime/trust/release_profile_trust_gate_summary_latest.json",
+      "required": true,
+      "exists": true
+    }
+  ],
+  "included_files": [
+    {
+      "logical_name": "public_verifier_bundle_manifest",
+      "source_relative_path": "artifacts/public_verifier_bundle/bundle_manifest.json",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/bundle_manifest.json",
+      "sha256": "sha256:6803b2b857f514ae1859502170805cce15dda9d700edd3278c5ed580e905f0e6",
+      "size_bytes": 2160
+    },
+    {
+      "logical_name": "public_verifier_bundle_audits",
+      "source_relative_path": "artifacts/public_verifier_bundle/commit_reveal_audits.jsonl",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/commit_reveal_audits.jsonl",
+      "sha256": "sha256:44f103db211935d929139858aa32cf9313ac5a7526ea7c0fcc42975192752866",
+      "size_bytes": 322742
+    },
+    {
+      "logical_name": "public_verifier_bundle_commitments",
+      "source_relative_path": "artifacts/public_verifier_bundle/commitments.jsonl",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/commitments.jsonl",
+      "sha256": "sha256:16647d54eb75190446a3b82fd8717d2cfaf316be91abac0e38c82cdb86e7fa99",
+      "size_bytes": 249302
+    },
+    {
+      "logical_name": "public_verifier_bundle_keys",
+      "source_relative_path": "artifacts/public_verifier_bundle/public_keys.json",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/public_keys.json",
+      "sha256": "sha256:22118fedaf6f60fa65cd3ed2f47e671e75256df478ac0245540785d1b0b74c95",
+      "size_bytes": 2505
+    },
+    {
+      "logical_name": "public_verifier_bundle_reveals",
+      "source_relative_path": "artifacts/public_verifier_bundle/reveals.jsonl",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/reveals.jsonl",
+      "sha256": "sha256:daf9035c7bb80a98cf3831b832f83668456b9d66d1c98d4a6237e99931128ab7",
+      "size_bytes": 464119
+    },
+    {
+      "logical_name": "public_verifier_bundle_summary",
+      "source_relative_path": "artifacts/public_verifier_bundle/verification_summary.json",
+      "pack_relative_path": "artifacts/artifacts/public_verifier_bundle/verification_summary.json",
+      "sha256": "sha256:defcc0fdc46a68f704b13f4b61a5d932b79d02bf30e215fa1c97fd8ff8fd9656",
+      "size_bytes": 1608
+    },
+    {
+      "logical_name": "commitments_runtime",
+      "source_relative_path": "runtime/commit_reveal/commitments_v1.jsonl",
+      "pack_relative_path": "artifacts/runtime/commit_reveal/commitments_v1.jsonl",
+      "sha256": "sha256:16647d54eb75190446a3b82fd8717d2cfaf316be91abac0e38c82cdb86e7fa99",
+      "size_bytes": 249302
+    },
+    {
+      "logical_name": "reveals_runtime",
+      "source_relative_path": "runtime/commit_reveal/reveals_v1.jsonl",
+      "pack_relative_path": "artifacts/runtime/commit_reveal/reveals_v1.jsonl",
+      "sha256": "sha256:daf9035c7bb80a98cf3831b832f83668456b9d66d1c98d4a6237e99931128ab7",
+      "size_bytes": 464119
+    },
+    {
+      "logical_name": "leaderboard_split",
+      "source_relative_path": "runtime/dashboard/leaderboard_split_latest.json",
+      "pack_relative_path": "artifacts/runtime/dashboard/leaderboard_split_latest.json",
+      "sha256": "sha256:65c40be307bf54b6e287fb35d97111bb9a5c4c746cabe83ffbb8d51641f87b35",
+      "size_bytes": 2999
+    },
+    {
+      "logical_name": "holdout_manifest",
+      "source_relative_path": "runtime/holdout/holdout_manifest_v1.json",
+      "pack_relative_path": "artifacts/runtime/holdout/holdout_manifest_v1.json",
+      "sha256": "sha256:cd0fe9d5024d71f8a1d5636acdf3a1e2a79fba5a38414a001d2784214c64090d",
+      "size_bytes": 1047
+    },
+    {
+      "logical_name": "keeta_anchor_receipt_latest",
+      "source_relative_path": "runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+      "pack_relative_path": "artifacts/runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+      "sha256": "sha256:8714a70d0006add03fbe418cf93624eba0724ec73d4c863aa6be408581a93258",
+      "size_bytes": 1855
+    },
+    {
+      "logical_name": "provenance_graph",
+      "source_relative_path": "runtime/provenance/artifact_provenance_latest.json",
+      "pack_relative_path": "artifacts/runtime/provenance/artifact_provenance_latest.json",
+      "sha256": "sha256:08cbb4df1bf05ea187c6e77274b19762f62b27346014e954cc1faa4a1feeb5bb",
+      "size_bytes": 5521
+    },
+    {
+      "logical_name": "external_statement_template",
+      "source_relative_path": "runtime/reviewer/external_reproducibility_statement_template_latest.json",
+      "pack_relative_path": "artifacts/runtime/reviewer/external_reproducibility_statement_template_latest.json",
+      "sha256": "sha256:2a062afcb02f243b00fe65275a85b08b4ab10054b1546a7a0674d6a1bf3df334",
+      "size_bytes": 1695
+    },
+    {
+      "logical_name": "reproducibility_checklist_template",
+      "source_relative_path": "runtime/reviewer/independent_reproducibility_checklist_template_latest.json",
+      "pack_relative_path": "artifacts/runtime/reviewer/independent_reproducibility_checklist_template_latest.json",
+      "sha256": "sha256:bda9401b951d8ffcd8a6ffb42dfd5b60277beae2058a1b6e8b857ec889798138",
+      "size_bytes": 3314
+    },
+    {
+      "logical_name": "reviewer_quickstart_manifest",
+      "source_relative_path": "runtime/reviewer/reviewer_quickstart_manifest_latest.json",
+      "pack_relative_path": "artifacts/runtime/reviewer/reviewer_quickstart_manifest_latest.json",
+      "sha256": "sha256:e1da409decba720187f13b94653812e8c1b098f6ab1a655f0de9961fe10bc1fd",
+      "size_bytes": 4326
+    },
+    {
+      "logical_name": "holdout_manifest_precommit",
+      "source_relative_path": "runtime/trust/holdout_manifest_precommit_latest.json",
+      "pack_relative_path": "artifacts/runtime/trust/holdout_manifest_precommit_latest.json",
+      "sha256": "sha256:c5316568c078a42ce97f7afbc9fd06710e8e4cb77348f68aeb6ed8b22b35bc1f",
+      "size_bytes": 1170
+    },
+    {
+      "logical_name": "key_registry_root_publication",
+      "source_relative_path": "runtime/trust/key_registry_root_publication_latest.json",
+      "pack_relative_path": "artifacts/runtime/trust/key_registry_root_publication_latest.json",
+      "sha256": "sha256:1268a7a53bd69993626be8265e1e510862a2a961aed9c068626d4c1753b1154b",
+      "size_bytes": 1406
+    },
+    {
+      "logical_name": "public_root_hash_mirror",
+      "source_relative_path": "runtime/trust/public_root_hash_mirror_latest.json",
+      "pack_relative_path": "artifacts/runtime/trust/public_root_hash_mirror_latest.json",
+      "sha256": "sha256:2d8fefac8291dcdbc4dea0196b4d1f8224dc0c9e417d9365f04a3fd6f857541c",
+      "size_bytes": 6803
+    },
+    {
+      "logical_name": "release_profile_trust_gate_summary",
+      "source_relative_path": "runtime/trust/release_profile_trust_gate_summary_latest.json",
+      "pack_relative_path": "artifacts/runtime/trust/release_profile_trust_gate_summary_latest.json",
+      "sha256": "sha256:63ddcdf5897aebf145edc40681b9ef13f1c934afefb4053f0e1323b516324eef",
+      "size_bytes": 2559
+    }
+  ],
+  "missing_files": [],
+  "aggregate_evidence_pack_hash": "sha256:a15a28a539d593a5d3ab9f9d42eadd2f4ae6377bf13c7b25c8e66f799a291e97",
+  "evidence_counts": {
+    "commitments_checked": 408,
+    "reveals_checked": 408,
+    "audits_checked": 408,
+    "runtime_commitments_total": 408,
+    "runtime_reveals_total": 408,
+    "rounds": 1,
+    "agents": 10,
+    "verified_entries": 0,
+    "experimental_entries": 3,
+    "evidence_pack_files": 19,
+    "public_verifier_bundle_hash": "sha256:2f88ca0e56dea63628172d4967f37e11d32188471d1abf9c2ea378798f59ce0e"
+  },
+  "verification_commands": [
+    "python3 -m scripts.verify_public_bundle artifacts/public_verifier_bundle",
+    "python3 -m scripts.verify_holdout_manifest_precommit",
+    "python3 -m scripts.verify_key_registry_root_publication",
+    "python3 -m scripts.build_public_root_hash_mirror",
+    "python3 -m scripts.validate_institutional_trust_gates --policy-profile release",
+    "python3 -m scripts.build_release_profile_trust_gate_summary"
+  ],
+  "expected_outputs": {
+    "verify_public_bundle": "JSON with status=PASS/FAIL",
+    "verify_holdout_manifest_precommit": "JSON with status=PASS/FAIL/WARN",
+    "verify_key_registry_root_publication": "JSON with status=PASS/FAIL",
+    "build_public_root_hash_mirror": "JSON with status=OK and aggregate_root_hash",
+    "validate_institutional_trust_gates_release": "JSON with status=PASS/WARN/FAIL and per-check statuses",
+    "build_release_profile_trust_gate_summary": "JSON with release_status matching release trust gate status"
+  },
+  "limitations": [
+    "Internal consistency verification does not prove dataset completeness.",
+    "Root hash mirror is not immutable anchoring.",
+    "Operator trust remains for generation and publication processes.",
+    "No external verifier network is provided.",
+    "No independent second implementation is provided in this sprint.",
+    "This evidence pack is not a production trading certification."
+  ],
+  "safe_claims": [
+    "Independent reviewers can reproduce verifier outputs for included artifacts.",
+    "Evidence pack hash verification can detect file drift within the packaged set.",
+    "Release profile trust gate status can be independently re-run from documented commands."
+  ],
+  "forbidden_claims": [
+    "formal audit certification",
+    "trustless verification",
+    "decentralized verification",
+    "immutable proof",
+    "blockchain proof",
+    "investment performance verification",
+    "production-grade trading verification"
+  ],
+  "keeta_anchor_evidence": {
+    "schema": "anvianta.keeta_receipt_evidence_summary.v1",
+    "receipt_path": "/Users/mapco/ai-lab/agent_arena/runtime/keeta/anchor_receipts/anchor_receipt_latest.json",
+    "present": true,
+    "parsed": true,
+    "qualifies_as_positive_evidence": true,
+    "schema_version": "anvianta.keeta_anchor_receipt.v1",
+    "verification_result": "PASS",
+    "confidence": "sdk_state_payload_hash_confirmed",
+    "payload_hash": "sha256:c1e278215d2174768784aa65a97f87761dd977c68713ff0917b2f763d3060e47",
+    "set_info_block_hash": "4C4163F1E696E0AA0CECCA59766E54E42BF5EBECB6017899CFC6F76229A78B04",
+    "temporal_metadata": {
+      "chain_index": null,
+      "block_height": null,
+      "timestamp": null,
+      "chain_position": null,
+      "ordering_metadata_available": false,
+      "limitation": "Temporal ordering metadata is unavailable unless exposed by the Keeta SDK receipt."
+    },
+    "temporal_evidence_statement": "Payload inclusion is distinct from temporal ordering proof.",
+    "explorer_confirmed": false,
+    "limitations": [
+      "SDK-state confirmation only: verified via official Keeta read-only SDK calls, not an independent explorer.",
+      "Keeta testnet only; no mainnet or production settlement is claimed.",
+      "Point-in-time: network state may change after the receipt timestamp.",
+      "Not independently third-party verified.",
+      "Not an immutable-anchor or trustless-blockchain-proof claim."
+    ],
+    "reasons": [
+      "PASS receipt with SDK-state payload-hash confirmation and a recoverable SET_INFO block hash; explorer confirmation not claimed."
+    ]
+  },
+  "status": "PASS"
+}

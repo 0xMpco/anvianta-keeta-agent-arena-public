@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""KROK 251 — validate public export integrity (public repo self-check)."""
+from scripts.validate_public_export_integrity import main
+import json, sys
+from pathlib import Path
+
+if __name__ == "__main__":
+    # When run from the public repo, validate the repo itself
+    result = main(public_repo=Path(__file__).resolve().parents[1])
+    print(json.dumps(result, indent=2))
+    sys.exit(0 if result["status"] == "PASS" else 1)
