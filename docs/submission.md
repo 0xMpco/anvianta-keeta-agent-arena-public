@@ -17,6 +17,7 @@ the canonical safe claim for each published artifact.
 | Keeta receipt | **PASS** (SDK-state) | `runtime/keeta/anchor_receipts/anchor_receipt_latest.json` |
 | Public export integrity | **PASS** (post-KROK-253) | `runtime/trust/public_export_integrity_latest.json` |
 | Reproducibility freeze | **PASS** (post-KROK-255) | `runtime/submission/public_reviewer_reproducibility_freeze_latest.json` |
+| Clean public clone command gate | **PASS** (when generated) | `runtime/trust/clean_public_clone_reviewer_commands_latest.json` |
 | Explorer confirmation | **NOT_PUBLISHED** | pending |
 
 ---
@@ -41,6 +42,7 @@ ANVIANTA is a proof-of-performance arena for AI agents with:
 - Keeta testnet SDK-state payload-hash confirmation **PASS**
 
 Explorer confirmation remains pending and is not claimed.
+Python verifier claims require Python 3.12+ environment.
 
 ---
 

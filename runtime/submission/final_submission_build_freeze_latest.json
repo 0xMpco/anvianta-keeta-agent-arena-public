@@ -1,0 +1,52 @@
+{
+  "schema_version": "agent_arena.final_submission_build_freeze.v1",
+  "generated_at": "2026-05-17T17:47:55Z",
+  "status": "FAIL",
+  "ready_for_submission": false,
+  "private_repo_head_sha": "777907bb410d6c53dc37d7c97bdf3b3252f4b78f",
+  "public_repo_head_sha": "20f87664a261cc9be2b7321c7f0f70429fd4f986",
+  "public_github_pages_url": "https://0xmpco.github.io/anvianta-keeta-agent-arena-public/",
+  "public_repo_url": "https://github.com/0xMpco/anvianta-keeta-agent-arena-public",
+  "frontend_url": "https://0xmpco.github.io/anvianta-keeta-agent-arena-public/",
+  "backend_url_or_status": "deployment_ready_not_live",
+  "public_bundle_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408,
+    "public_keys": 10
+  },
+  "explorer_confirmed": false,
+  "canonical_claim": "ANVIANTA is a reviewer-auditable proof-of-performance arena for AI agents. The public repo contains a non-empty verifier bundle that can be independently re-verified with both a Python verifier and an independent TypeScript verifier, plus Keeta testnet SDK-state payload-hash confirmation. Explorer confirmation is pending and is not claimed. External reviewer statements are templates unless actually completed. OpenClaw and tournament flows are paper/demo only. Backend is either live read-only or explicitly marked deployment-ready/not-live. No mainnet, production settlement, trustless/decentralized verification, or investment-performance claim is made.",
+  "gates": {
+    "public_export_integrity": false,
+    "public_reviewer_link_check": true,
+    "public_bundle_non_empty": true,
+    "python_verifier": true,
+    "typescript_verifier": true,
+    "cross_verifier": true,
+    "signature_verifier": true,
+    "keeta_receipt": true,
+    "explorer_confirmed_false": true,
+    "evidence_pack": true,
+    "frontend_usable": true,
+    "backend_honest": true,
+    "external_verifier_kit": true,
+    "external_reviewer_template_not_executed": true,
+    "openclaw_honest": true,
+    "tournament_honest": true,
+    "live_e2e_rehearsal": false,
+    "forbidden_claims_scan": true,
+    "public_repo_pushed": true,
+    "whitepaper_present": true
+  },
+  "blockers": [
+    "public_export_integrity",
+    "live_e2e_rehearsal"
+  ],
+  "final_limitations": [
+    "Explorer confirmation pending and not claimed.",
+    "No mainnet or production settlement claim.",
+    "External reviewer statement remains template by default.",
+    "OpenClaw and tournament are paper/demo evidence flows."
+  ]
+}

@@ -12,6 +12,7 @@ dependencies = [
   "fastapi>=0.115.0",
   "uvicorn>=0.30.0",
   "httpx>=0.28.0",
+  "cryptography>=43.0.0",
 ]
 
 [tool.setuptools]
@@ -26,6 +27,7 @@ packages = [
   "agent_arena.storage",
   "agent_arena.reputation",
   "agent_arena.keeta",
+  "agent_arena.verifier",
 ]
 
 [tool.pytest.ini_options]

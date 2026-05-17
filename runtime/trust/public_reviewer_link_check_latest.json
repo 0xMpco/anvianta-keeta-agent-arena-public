@@ -1,0 +1,12 @@
+{
+  "schema_version": "agent_arena.public_reviewer_link_check.v1",
+  "generated_at": "2026-05-17T17:47:31Z",
+  "status": "PASS",
+  "public_hub_url": "https://0xmpco.github.io/anvianta-keeta-agent-arena-public/",
+  "public_repo_url": "https://github.com/0xMpco/anvianta-keeta-agent-arena-public",
+  "critical_failures": [],
+  "artifact_presence": {
+    "checked": 13,
+    "missing": []
+  }
+}

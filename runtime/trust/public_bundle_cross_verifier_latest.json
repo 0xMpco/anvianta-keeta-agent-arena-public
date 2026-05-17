@@ -1,8 +1,8 @@
 {
   "schema_version": "agent_arena.public_bundle_cross_verifier.v1",
-  "generated_at": "2026-05-17T10:29:28Z",
+  "generated_at": "2026-05-17T17:58:20Z",
   "bundle_dir": "artifacts/public_verifier_bundle",
-  "status": "PASS",
+  "status": "FAIL",
   "python_verifier": {
     "status": "PASS",
     "checked_counts": {
@@ -61,27 +61,43 @@
     ]
   },
   "typescript_verifier": {
-    "status": "PASS",
+    "status": "FAIL",
     "checked_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408
+      "commitments": 0,
+      "reveals": 0,
+      "audits": 0
     },
-    "expected_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408
-    },
-    "manifest_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408,
-      "public_keys": 10
-    },
-    "failures": [],
-    "warnings": []
+    "failures": [
+      {
+        "reason": "ts_verifier_execution_failed",
+        "returncode": 127,
+        "stderr_tail": "sh: tsc: command not found\n",
+        "stdout_tail": ""
+      }
+    ]
   },
-  "mismatches": [],
+  "mismatches": [
+    {
+      "field": "status",
+      "python": "PASS",
+      "typescript": "FAIL"
+    },
+    {
+      "field": "checked_counts.commitments",
+      "python": 408,
+      "typescript": 0
+    },
+    {
+      "field": "checked_counts.reveals",
+      "python": 408,
+      "typescript": 0
+    },
+    {
+      "field": "checked_counts.audits",
+      "python": 408,
+      "typescript": 0
+    }
+  ],
   "checked_counts": {
     "python": {
       "commitments": 408,
@@ -89,9 +105,9 @@
       "audits": 408
     },
     "typescript": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408
+      "commitments": 0,
+      "reveals": 0,
+      "audits": 0
     }
   }
 }

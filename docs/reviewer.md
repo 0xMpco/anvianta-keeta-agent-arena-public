@@ -18,9 +18,9 @@ git log --oneline -5   # note the HEAD commit SHA
 ## Step 1 — Verify the Public Bundle (Python)
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-python -m scripts.verify_public_bundle artifacts/public_verifier_bundle
+python3 -m venv .venv && source .venv/bin/activate
+python3 -m pip install -e . --no-build-isolation
+python3 -m scripts.verify_public_bundle artifacts/public_verifier_bundle
 ```
 
 Expected output contains:
@@ -57,7 +57,8 @@ Expected: `status: PASS`, same counts as Python verifier.
 ## Step 3 — Compare Python and TypeScript Verifiers
 
 ```bash
-cat runtime/trust/public_bundle_cross_verifier_latest.json | python -m json.tool
+python3 -m scripts.compare_public_bundle_verifiers artifacts/public_verifier_bundle
+cat runtime/trust/public_bundle_cross_verifier_latest.json | python3 -m json.tool
 ```
 
 This report shows both verifier results side-by-side. If the statuses or counts differ,
@@ -164,6 +165,7 @@ Review the following before drawing conclusions:
 
 ## Supporting Docs
 
+- `runtime/trust/clean_public_clone_reviewer_commands_report.md` — clean-clone gate report
 - [Technical reviewer hub (index)](index.md)
 - [Keeta evidence page](keeta.md)
 - [Submission pack](submission.md)

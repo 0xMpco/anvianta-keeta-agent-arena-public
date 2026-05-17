@@ -1,9 +1,9 @@
 {
   "schema_version": "agent_arena.external_verifier_reproduction_kit.v1",
-  "generated_at": "2026-05-17T16:58:06Z",
-  "status": "PASS",
-  "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
-  "evidence_pack_dir": "/Users/mapco/ai-lab/agent_arena/runtime/evidence_packs/latest",
+  "generated_at": "2026-05-17T17:53:00Z",
+  "status": "FAIL",
+  "bundle_dir": "artifacts/public_verifier_bundle",
+  "evidence_pack_dir": "runtime/evidence_packs/latest",
   "python_verifier": {
     "status": "PASS",
     "checked_counts": {
@@ -62,68 +62,71 @@
     ]
   },
   "typescript_verifier": {
-    "status": "PASS",
+    "status": "FAIL",
     "checked_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408
+      "commitments": 0,
+      "reveals": 0,
+      "audits": 0
     },
-    "expected_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408
-    },
-    "manifest_counts": {
-      "commitments": 408,
-      "reveals": 408,
-      "audits": 408,
-      "public_keys": 10
-    },
-    "failures": [],
-    "warnings": []
+    "failures": [
+      {
+        "reason": "ts_verifier_execution_failed",
+        "returncode": 127
+      }
+    ]
   },
   "verifier_parity": {
-    "status": "PASS",
-    "mismatches": []
+    "status": "FAIL",
+    "mismatches": [
+      {
+        "field": "status",
+        "python": "PASS",
+        "typescript": "FAIL"
+      },
+      {
+        "field": "checked_counts.commitments",
+        "python": 408,
+        "typescript": 0
+      },
+      {
+        "field": "checked_counts.reveals",
+        "python": 408,
+        "typescript": 0
+      },
+      {
+        "field": "checked_counts.audits",
+        "python": 408,
+        "typescript": 0
+      }
+    ]
   },
   "signature_layer": {
     "schema_version": "agent_arena.signature_second_verifier.v1",
-    "generated_at": "2026-05-17T16:58:06Z",
-    "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
-    "status": "WARN",
+    "status": "FAIL",
     "signatures_checked": 0,
-    "signatures_valid": 0,
-    "signatures_invalid": 0,
-    "unsigned_legacy_demo_count": 408,
-    "public_keys_checked": 10,
-    "canonicalization_method": "canonical_json_sorted_keys_decision_payload_only",
-    "failures": [],
-    "warnings": [
-      "All 408 records are legacy unsigned demo records. Independent authorship verification is NOT possible for this bundle."
+    "failures": [
+      {
+        "reason": "ts_verifier_execution_failed",
+        "returncode": 127,
+        "stderr_tail": "sh: tsc: command not found\n"
+      }
     ],
-    "limitations": [
-      "Demo bundle contains legacy unsigned records; independent authorship verification is not possible.",
-      "Signature scheme assumed: Ed25519 with canonical JSON of decision_payload.",
-      "Public keys are operator-provided; no independent key distribution.",
-      "WARN status on unsigned records is not equivalent to PASS.",
-      "A future signed bundle would enable full independent authorship verification."
-    ]
+    "warnings": [],
+    "limitations": []
   },
   "evidence_pack_integrity": {
-    "schema_version": "agent_arena.reviewer_evidence_pack_verification.v1",
-    "status": "PASS",
-    "failures": [],
-    "warnings": [],
-    "checked_manifest_path": "/Users/mapco/ai-lab/agent_arena/runtime/evidence_packs/latest/evidence_pack_manifest.json",
-    "aggregate_evidence_pack_hash": "sha256:a15a28a539d593a5d3ab9f9d42eadd2f4ae6377bf13c7b25c8e66f799a291e97"
+    "status": "FAIL",
+    "missing_files": [
+      "runtime/evidence_packs/latest/evidence_pack_manifest_latest.json",
+      "runtime/evidence_packs/latest/evidence_pack_manifest_latest.md"
+    ],
+    "evidence_pack_dir": "runtime/evidence_packs/latest"
   },
   "keeta_receipt_check": {
-    "status": "PASS",
-    "verification_result": "PASS",
-    "confidence": "sdk_state_payload_hash_confirmed",
+    "status": "SKIPPED",
     "explorer_confirmed": false,
-    "reasons": [
-      "PASS receipt with SDK-state payload-hash confirmation and a recoverable SET_INFO block hash; explorer confirmation not claimed."
+    "notes": [
+      "Optional Keeta receipt check was not requested."
     ]
   },
   "public_export_integrity_check": {

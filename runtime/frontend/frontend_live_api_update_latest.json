@@ -1,0 +1,8 @@
+{
+  "schema_version": "agent_arena.frontend_live_api_update.v1",
+  "generated_at": "2026-05-17T17:47:40Z",
+  "status": "WARN",
+  "frontend_mode": "Deployment-ready, backend not live",
+  "backend_status": "deployment_ready_not_live",
+  "build_ok": true
+}

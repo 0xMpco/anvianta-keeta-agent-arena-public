@@ -1,0 +1,17 @@
+{
+  "schema_version": "agent_arena.backend_live_deployment.v1",
+  "generated_at": "2026-05-17T17:47:31Z",
+  "status": "WARN",
+  "backend_status": "deployment_ready_not_live",
+  "backend_url": null,
+  "endpoint_checks": [],
+  "safety": {
+    "no_secret_leak_detected": true,
+    "explorer_confirmed_false": true
+  },
+  "manual_deploy_start_command": "python3 -m scripts.run_api --host 0.0.0.0 --port ${PORT:-8787}",
+  "limitations": [
+    "deployment_ready_not_live: in-process readiness only.",
+    "No mainnet / production / explorer claim."
+  ]
+}

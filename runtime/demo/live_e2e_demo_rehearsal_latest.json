@@ -1,0 +1,31 @@
+{
+  "schema_version": "agent_arena.live_e2e_demo_rehearsal.v1",
+  "generated_at": "2026-05-17T17:47:36Z",
+  "status": "FAIL",
+  "checks": {
+    "public_reviewer_link_check": "PASS",
+    "public_export_integrity": "FAIL",
+    "python_verifier": "PASS",
+    "typescript_verifier": "PASS",
+    "cross_verifier": "PASS",
+    "signature_verifier": "WARN",
+    "keeta_receipt": "PASS",
+    "explorer_confirmed": false,
+    "evidence_pack": "PASS",
+    "frontend": "FAIL",
+    "backend": "WARN"
+  },
+  "failures": [
+    "public_export_integrity",
+    "frontend"
+  ],
+  "failure_simulation_expectations": {
+    "backend_unavailable": "WARN/FAIL, never fake PASS",
+    "missing_public_bundle": "FAIL",
+    "stale_export": "FAIL",
+    "missing_keeta_receipt": "FAIL",
+    "broken_hub_link": "FAIL/WARN",
+    "verifier_mismatch": "FAIL",
+    "unsigned_demo_bundle": "WARN"
+  }
+}

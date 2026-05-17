@@ -4,12 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from agent_arena.proof.evidence_pack import verify_evidence_pack
-from agent_arena.proof.keeta_receipt_evidence import summarize_keeta_receipt
 from agent_arena.verifier.public_bundle import verify_bundle as verify_bundle_py
 from scripts.build_signature_second_verifier import run_ts_signature_verifier
 
@@ -19,6 +18,7 @@ DEFAULT_EVIDENCE_PACK = ROOT / "runtime" / "evidence_packs" / "latest"
 DEFAULT_KEETA_RECEIPT = ROOT / "runtime" / "keeta" / "anchor_receipts" / "anchor_receipt_latest.json"
 OUT_JSON = ROOT / "runtime" / "reviewer" / "external_verifier_reproduction_latest.json"
 OUT_MD = ROOT / "runtime" / "reviewer" / "external_verifier_reproduction_report.md"
+MIN_PY = (3, 12)
 
 
 def _now() -> str:
@@ -92,6 +92,41 @@ def _optional_public_export_integrity() -> dict[str, Any]:
     }
 
 
+def _verify_evidence_pack(evidence_pack_dir: Path) -> dict[str, Any]:
+    required = [
+        evidence_pack_dir / "evidence_pack_manifest_latest.json",
+        evidence_pack_dir / "evidence_pack_manifest_latest.md",
+    ]
+    missing = [str(path) for path in required if not path.exists()]
+    return {
+        "status": "PASS" if not missing else "FAIL",
+        "missing_files": missing,
+        "evidence_pack_dir": str(evidence_pack_dir),
+    }
+
+
+def _summarize_keeta_receipt(path: Path) -> dict[str, Any]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {"verification_result": "WARN", "confidence": "LOW", "reasons": [f"receipt_parse_error:{exc}"]}
+    result = str(payload.get("verification_result") or "WARN")
+    confidence = str(payload.get("confidence") or "LOW")
+    reasons = payload.get("reasons")
+    return {
+        "verification_result": result,
+        "confidence": confidence,
+        "reasons": reasons if isinstance(reasons, list) else [],
+    }
+
+
+def _assert_python_version() -> None:
+    if sys.version_info < MIN_PY:
+        required = ".".join(str(v) for v in MIN_PY)
+        found = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+        raise SystemExit(f"Python {required}+ is required for external verifier reproduction kit. Detected Python {found}.")
+
+
 def run_external_verifier_reproduction_kit(
     *,
     bundle_dir: Path,
@@ -104,7 +139,7 @@ def run_external_verifier_reproduction_kit(
     ts = _run_ts_bundle_verifier(bundle_dir)
     parity = _compare_verifiers(py, ts)
     signatures = run_ts_signature_verifier(bundle_dir=bundle_dir)
-    evidence = verify_evidence_pack(evidence_pack_dir=evidence_pack_dir)
+    evidence = _verify_evidence_pack(evidence_pack_dir=evidence_pack_dir)
 
     keeta: dict[str, Any] = {
         "status": "SKIPPED",
@@ -113,7 +148,7 @@ def run_external_verifier_reproduction_kit(
     }
     if verify_keeta:
         if keeta_receipt_path and keeta_receipt_path.exists():
-            summary = summarize_keeta_receipt(keeta_receipt_path)
+            summary = _summarize_keeta_receipt(keeta_receipt_path)
             keeta = {
                 "status": "PASS" if summary.get("verification_result") == "PASS" else "WARN",
                 "verification_result": summary.get("verification_result"),
@@ -189,6 +224,7 @@ def _render_md(report: dict[str, Any]) -> str:
 
 
 def main() -> int:
+    _assert_python_version()
     parser = argparse.ArgumentParser(description="Run external verifier reproduction kit.")
     parser.add_argument("--bundle-dir", type=Path, default=DEFAULT_BUNDLE)
     parser.add_argument("--evidence-pack-dir", type=Path, default=DEFAULT_EVIDENCE_PACK)

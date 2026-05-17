@@ -33,6 +33,7 @@ If the artifact is missing from the public repo, the status must be treated as N
 - Public repo: <https://github.com/0xMpco/anvianta-keeta-agent-arena-public>
 - GitHub Pages: <https://0xmpco.github.io/anvianta-keeta-agent-arena-public/>
 - Public export integrity report: `runtime/trust/public_export_integrity_report.md`
+- Clean-clone reviewer command gate report: `runtime/trust/clean_public_clone_reviewer_commands_report.md`
 - explorer_confirmed: **false** (not claimed, not implied)
 
 ---
@@ -101,7 +102,7 @@ cd anvianta-keeta-agent-arena-public
 
 # Python verifier (requires Python 3.12+)
 python -m venv .venv && source .venv/bin/activate
-pip install -e .
+python3 -m pip install -e . --no-build-isolation
 python -m scripts.verify_public_bundle artifacts/public_verifier_bundle
 
 # TypeScript second verifier (requires Node 18+)
@@ -109,6 +110,7 @@ cd keeta_bridge && npm ci && npm run verify-public-bundle-ts -- ../artifacts/pub
 cd ..
 
 # Cross-verifier comparison
+python3 -m scripts.compare_public_bundle_verifiers artifacts/public_verifier_bundle
 cat runtime/trust/public_bundle_cross_verifier_latest.json | python -m json.tool
 
 # Keeta receipt check
