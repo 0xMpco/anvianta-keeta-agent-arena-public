@@ -4,6 +4,7 @@
 
 ## Included Folders
 
+- `anvianta_agent/`
 - `agent_arena/`
 - `scripts/`
 - `bin/`

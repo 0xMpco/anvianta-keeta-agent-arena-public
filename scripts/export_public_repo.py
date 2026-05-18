@@ -175,6 +175,23 @@ def _copy_tree(src: Path, dst: Path) -> None:
             _copy_file(src_file, dst_file)
 
 
+def _prepare_export_target(target_path: Path) -> None:
+    if not target_path.exists():
+        _mkdir(target_path)
+        return
+    if not (target_path / ".git").exists():
+        shutil.rmtree(target_path)
+        _mkdir(target_path)
+        return
+    for item in target_path.iterdir():
+        if item.name == ".git":
+            continue
+        if item.is_dir():
+            shutil.rmtree(item)
+        else:
+            item.unlink()
+
+
 def _export_readme_text() -> str:
     return "\n".join(
         [
@@ -372,11 +389,10 @@ def scan_export_folder(path: Path) -> dict[str, list[str]]:
 
 
 def export_public_repo(*, src_root: Path = ROOT, target_path: Path = DEFAULT_EXPORT_PATH) -> dict[str, object]:
-    if target_path.exists():
-        shutil.rmtree(target_path)
-    _mkdir(target_path)
+    _prepare_export_target(target_path)
 
     _copy_rel_file("pyproject.toml", src_root=src_root, dst_root=target_path)
+    _copy_tree(src_root / "anvianta_agent", target_path / "anvianta_agent")
 
     _copy_file(src_root / "agent_arena" / "__init__.py", target_path / "agent_arena" / "__init__.py")
     for dirname in SAFE_AGENT_ARENA_DIRS:
@@ -407,6 +423,7 @@ def export_public_repo(*, src_root: Path = ROOT, target_path: Path = DEFAULT_EXP
     (target_path / ".gitignore").write_text(_export_gitignore_text(), encoding="utf-8")
     generated_at = _utc_now()
     included = [
+        "anvianta_agent/",
         "agent_arena/",
         "scripts/",
         "bin/",
