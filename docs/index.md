@@ -131,7 +131,8 @@ Any zero-count bundle is **FAIL**, not PASS.
 ## Key Reviewer Links
 
 - [README](../README.md)
-- [Whitepaper v2.2 (PDF)](../ANVIANTA_White_Paper_v2.2.pdf)
+- [Whitepaper v2.2 (PDF)](https://github.com/0xMpco/anvianta-keeta-agent-arena-public/blob/main/ANVIANTA_White_Paper_v2.2.pdf)
+- [Whitepaper v2.2 (PDF, raw download)](https://github.com/0xMpco/anvianta-keeta-agent-arena-public/raw/main/ANVIANTA_White_Paper_v2.2.pdf)
 - [Whitepaper v2.2 source (DOCX)](../ANVIANTA_White_Paper_v2.2.docx)
 - [Whitepaper v2.1 (DOCX, preserved)](../ANVIANTA_White_Paper_v2.1.docx)
 - [Reviewer guide](reviewer.md)
