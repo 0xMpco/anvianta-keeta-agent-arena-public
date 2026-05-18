@@ -30,15 +30,26 @@ SAFE_DOCS = [
 ]
 
 SAFE_AGENT_ARENA_DIRS = [
-    "contracts",
-    "kernel",
     "api",
-    "sdk",
+    "contracts",
+    "dashboard",
+    "demo_trading",
+    "external_agent_sdk",
+    "external_runner",
+    "identity",
     "keeta",
-    "storage",
-    "validators",
+    "kernel",
     "paper",
+    "prediction_market",
+    "proof",
+    "public_profiles",
+    "registration",
     "reputation",
+    "sdk",
+    "security",
+    "storage",
+    "submission_package",
+    "validators",
 ]
 
 SAFE_SCRIPT_FILES = [
