@@ -69,6 +69,7 @@ SAFE_SCRIPT_FILES = [
     "run_keeta_bridge_dry_run.py",
     "export_public_repo.py",
     "run_external_verifier_reproduction_kit.py",
+    "verify_public_bundle.mjs",
     "build_external_reviewer_statement.py",
     "openclaw_real_agent_spike.py",
     "run_live_tournament_smoke_test.py",
@@ -122,6 +123,8 @@ SAFE_KEETA_BRIDGE_FILES = [
     "package-lock.json",
     "tsconfig.json",
     "README.md",
+    "dist/second_public_bundle_verifier.js",
+    "dist/second_signature_verifier.js",
 ]
 
 FORBIDDEN_PATH_SEGMENTS = {".env", ".venv", "node_modules", "trading_core.db"}

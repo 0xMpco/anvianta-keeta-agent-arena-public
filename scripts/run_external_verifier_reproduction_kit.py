@@ -4,16 +4,20 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from agent_arena.proof.evidence_pack import verify_evidence_pack
 from agent_arena.proof.keeta_receipt_evidence import summarize_keeta_receipt
 from agent_arena.verifier.public_bundle import verify_bundle as verify_bundle_py
 from scripts.build_signature_second_verifier import run_ts_signature_verifier
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BUNDLE = ROOT / "artifacts" / "public_verifier_bundle"
 DEFAULT_EVIDENCE_PACK = ROOT / "runtime" / "evidence_packs" / "latest"
 DEFAULT_KEETA_RECEIPT = ROOT / "runtime" / "keeta" / "anchor_receipts" / "anchor_receipt_latest.json"
@@ -26,6 +30,21 @@ def _now() -> str:
 
 
 def _run_ts_bundle_verifier(bundle_dir: Path) -> dict[str, Any]:
+    dist_verifier = ROOT / "keeta_bridge" / "dist" / "second_public_bundle_verifier.js"
+    if dist_verifier.exists():
+        done = subprocess.run(
+            ["node", str(dist_verifier), str(bundle_dir)],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=180,
+        )
+        lines = (done.stdout or "").strip().splitlines()
+        if done.returncode in {0, 1} and lines:
+            try:
+                return json.loads(lines[-1])
+            except json.JSONDecodeError:
+                pass
     cmd = [
         "npm",
         "--prefix",

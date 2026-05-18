@@ -21,6 +21,21 @@ def _now() -> str:
 
 
 def _ts_verify(bundle_dir: Path) -> dict[str, Any]:
+    dist_verifier = ROOT / "keeta_bridge" / "dist" / "second_public_bundle_verifier.js"
+    if dist_verifier.exists():
+        done = subprocess.run(
+            ["node", str(dist_verifier), str(bundle_dir)],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=180,
+        )
+        stdout = (done.stdout or "").strip().splitlines()
+        if done.returncode in {0, 1} and stdout:
+            try:
+                return json.loads(stdout[-1])
+            except json.JSONDecodeError:
+                pass
     cmd = [
         "npm",
         "--prefix",
