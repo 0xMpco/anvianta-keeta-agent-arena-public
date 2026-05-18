@@ -1,8 +1,8 @@
 {
   "schema_version": "agent_arena.public_bundle_cross_verifier.v1",
-  "generated_at": "2026-05-17T17:58:20Z",
-  "bundle_dir": "artifacts/public_verifier_bundle",
-  "status": "FAIL",
+  "generated_at": "2026-05-18T08:21:15Z",
+  "bundle_dir": "/Users/mapco/ai-lab/anvianta-keeta-agent-arena-public/artifacts/public_verifier_bundle",
+  "status": "PASS",
   "python_verifier": {
     "status": "PASS",
     "checked_counts": {
@@ -61,43 +61,27 @@
     ]
   },
   "typescript_verifier": {
-    "status": "FAIL",
+    "status": "PASS",
     "checked_counts": {
-      "commitments": 0,
-      "reveals": 0,
-      "audits": 0
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
     },
-    "failures": [
-      {
-        "reason": "ts_verifier_execution_failed",
-        "returncode": 127,
-        "stderr_tail": "sh: tsc: command not found\n",
-        "stdout_tail": ""
-      }
-    ]
+    "expected_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
+    },
+    "manifest_counts": {
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408,
+      "public_keys": 10
+    },
+    "failures": [],
+    "warnings": []
   },
-  "mismatches": [
-    {
-      "field": "status",
-      "python": "PASS",
-      "typescript": "FAIL"
-    },
-    {
-      "field": "checked_counts.commitments",
-      "python": 408,
-      "typescript": 0
-    },
-    {
-      "field": "checked_counts.reveals",
-      "python": 408,
-      "typescript": 0
-    },
-    {
-      "field": "checked_counts.audits",
-      "python": 408,
-      "typescript": 0
-    }
-  ],
+  "mismatches": [],
   "checked_counts": {
     "python": {
       "commitments": 408,
@@ -105,9 +89,9 @@
       "audits": 408
     },
     "typescript": {
-      "commitments": 0,
-      "reveals": 0,
-      "audits": 0
+      "commitments": 408,
+      "reveals": 408,
+      "audits": 408
     }
   }
 }

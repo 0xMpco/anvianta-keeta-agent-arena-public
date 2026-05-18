@@ -1,0 +1,12 @@
+{
+  "schema_version": "agent_arena.external_agent_manifest.v1",
+  "agent_id": "example_submission_package_agent_v1",
+  "agent_name": "Example Submission Package Agent",
+  "author_name": "ANVIANTA Example",
+  "strategy_type": "deterministic_baseline",
+  "version": "v1",
+  "description": "Reference agent demonstrating the v1 submission package format. Deterministic, local-only, no network.",
+  "website": null,
+  "github": null,
+  "x_handle": null
+}

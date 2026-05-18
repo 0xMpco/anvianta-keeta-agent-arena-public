@@ -15,7 +15,14 @@ def test_token_utility_builder_policies() -> None:
 def test_sample_stakes_preview() -> None:
     stakes = build_sample_stakes_preview()
     ids = {row["agent_id"] for row in stakes["records"]}
-    assert {"sdk_no_trade_agent", "sdk_momentum_agent", "sdk_contrarian_agent"} <= ids
+    assert {
+        "sdk_no_trade_agent",
+        "sdk_momentum_agent",
+        "sdk_contrarian_agent",
+        "sdk_risk_monk_agent",
+        "sdk_trend_rider_agent",
+        "sdk_volatility_guard_agent",
+        "sdk_range_fade_agent",
+    } <= ids
     assert all(row["stake_status"] == "SIMULATED_ONLY" for row in stakes["records"])
     assert all(row["not_real_token"] is True for row in stakes["records"])
-

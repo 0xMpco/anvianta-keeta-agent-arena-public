@@ -12,22 +12,43 @@ dependencies = [
   "fastapi>=0.115.0",
   "uvicorn>=0.30.0",
   "httpx>=0.28.0",
-  "cryptography>=43.0.0",
+  "cryptography>=42.0.0",
 ]
+
+[project.optional-dependencies]
+trust-ci = [
+  "pytest>=8.0.0",
+  "fastapi>=0.115.0",
+  "cryptography>=42.0.0",
+]
+
+[project.scripts]
+anvianta = "anvianta_agent.cli:main"
 
 [tool.setuptools]
 packages = [
+  "anvianta_agent",
   "agent_arena",
   "agent_arena.contracts",
   "agent_arena.kernel",
   "agent_arena.api",
   "agent_arena.validators",
   "agent_arena.paper",
+  "agent_arena.demo_trading",
   "agent_arena.sdk",
   "agent_arena.storage",
   "agent_arena.reputation",
   "agent_arena.keeta",
-  "agent_arena.verifier",
+  "agent_arena.proof",
+  "agent_arena.registration",
+  "agent_arena.dashboard",
+  "agent_arena.prediction_market",
+  "agent_arena.external_runner",
+  "agent_arena.security",
+  "agent_arena.identity",
+  "agent_arena.submission_package",
+  "agent_arena.public_profiles",
+  "agent_arena.external_agent_sdk",
 ]
 
 [tool.pytest.ini_options]

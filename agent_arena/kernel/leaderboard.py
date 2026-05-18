@@ -6,7 +6,11 @@ from pathlib import Path
 from typing import Any
 
 from agent_arena.kernel.agent_registry import active_agents_by_id, load_agent_registry
-from agent_arena.reputation.metrics import LeaderboardScoreConfigV0, leaderboard_score_v0
+from agent_arena.reputation.metrics import (
+    LeaderboardScoreConfigV0,
+    activity_adjusted_score_v0,
+    leaderboard_score_v0,
+)
 from agent_arena.storage.jsonl_store import read_jsonl
 
 
@@ -109,8 +113,11 @@ def build_leaderboard(
         risk_violations = sum(1 for row in order_rows if str(row.get("status", "")).startswith("REJECTED"))
         trade_count = sum(1 for row in order_rows if str(row.get("status")) in {"FILLED", "CLAMPED_AND_FILLED"})
         fill_count = len(fill_rows)
+        decision_count = len(order_rows)
         win_count = sum(1 for row in fill_rows if _safe_float(row.get("realized_pnl_delta")) > 0.0)
         loss_count = sum(1 for row in fill_rows if _safe_float(row.get("realized_pnl_delta")) < 0.0)
+        trade_activity_rate = (trade_count / decision_count) if decision_count else 0.0
+        no_trade_rate = (no_action_count / decision_count) if decision_count else 1.0
 
         score = leaderboard_score_v0(
             net_pnl_pct=net_pnl_pct,
@@ -118,15 +125,40 @@ def build_leaderboard(
             risk_violations=risk_violations,
             cfg=score_cfg,
         )
+        activity_adjusted_score = activity_adjusted_score_v0(
+            raw_score=score,
+            trade_activity_rate=trade_activity_rate,
+            no_trade_rate=no_trade_rate,
+            fill_count=fill_count,
+            cfg=score_cfg,
+        )
+        cfg = score_cfg or LeaderboardScoreConfigV0()
+        insufficient_activity = fill_count < cfg.minimum_fill_count or trade_activity_rate < cfg.minimum_trade_activity_rate
+        activity_labels = []
+        if fill_count == 0:
+            activity_labels.append("CAPITAL_PRESERVATION")
+        if insufficient_activity:
+            activity_labels.append("INSUFFICIENT_ACTIVITY")
+            activity_labels.append("NOT_A_TRADING_WINNER")
+        is_trading_activity_eligible = not insufficient_activity
+        minimum_activity_warning = (
+            f"insufficient trading activity: fill_count={fill_count}, trade_activity_rate={trade_activity_rate:.3f}"
+            if insufficient_activity
+            else ""
+        )
         rows.append(
             {
                 "agent_id": agent.agent_id,
                 "display_name": agent.display_name,
+                "strategy_label": str(agent.metadata.get("strategy_label") or agent.metadata.get("strategy_hint") or "UNKNOWN"),
                 "final_equity": final_eq,
                 "net_pnl": net_pnl,
                 "net_pnl_pct": net_pnl_pct,
+                "decision_count": decision_count,
                 "trade_count": trade_count,
                 "fill_count": fill_count,
+                "trade_activity_rate": trade_activity_rate,
+                "no_trade_rate": no_trade_rate,
                 "win_count": win_count,
                 "loss_count": loss_count,
                 "max_drawdown_pct": max_drawdown_pct,
@@ -134,20 +166,34 @@ def build_leaderboard(
                 "pending_orders": pending_orders,
                 "no_action_count": no_action_count,
                 "score": score,
+                "activity_adjusted_score": activity_adjusted_score,
+                "minimum_activity_warning": minimum_activity_warning,
+                "activity_labels": activity_labels,
+                "is_trading_activity_eligible": is_trading_activity_eligible,
                 "snapshot_count": len(snapshot_rows),
             }
         )
 
-    rows.sort(key=lambda row: (-float(row["score"]), -float(row["final_equity"]), row["agent_id"]))
+    rows.sort(
+        key=lambda row: (
+            not bool(row["is_trading_activity_eligible"]),
+            -float(row["activity_adjusted_score"]),
+            -float(row["score"]),
+            -float(row["final_equity"]),
+            row["agent_id"],
+        )
+    )
     for rank, row in enumerate(rows, start=1):
         row["rank"] = rank
 
     return {
         "schema_version": "agent_arena.leaderboard.v1",
         "generated_at": _utc_now(),
-        "scoring_version": "leaderboard_v0",
-        "scoring_formula": "score = net_pnl_pct - max_drawdown_pct - risk_violation_penalty",
+        "scoring_version": "leaderboard_v0_activity_aware",
+        "scoring_formula": "score = net_pnl_pct - max_drawdown_pct - risk_violation_penalty; rank uses activity_adjusted_score with minimum activity gate",
         "risk_violation_penalty_per_count": (score_cfg or LeaderboardScoreConfigV0()).risk_violation_penalty_per_count,
+        "minimum_fill_count": (score_cfg or LeaderboardScoreConfigV0()).minimum_fill_count,
+        "minimum_trade_activity_rate": (score_cfg or LeaderboardScoreConfigV0()).minimum_trade_activity_rate,
         "round_id": round_id,
         "rows": rows,
         "registry_summary": {

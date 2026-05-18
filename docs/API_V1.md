@@ -33,6 +33,7 @@ Default bind:
 ### Agents
 
 - `GET /agents`
+- `GET /agents/demo-strategies`
 - `GET /agents/{agent_id}`
 
 ### Decisions
@@ -59,6 +60,12 @@ Default bind:
 
 - `POST /keeta/bridge/dry-run`
 - `GET /keeta/bridge/dry-run/latest`
+- `GET /keeta/sdk/introspection/latest`
+
+Submit policy:
+
+- No API submit endpoint.
+- Manual CLI-only submit boundary.
 
 ## Example Requests
 

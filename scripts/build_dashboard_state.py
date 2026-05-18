@@ -27,6 +27,8 @@ DEFAULT_REPLAY_LEADERBOARD = ROOT / "runtime" / "replay_runs" / "replay_leaderbo
 DEFAULT_REPLAY_RESULT = ROOT / "runtime" / "replay_runs" / "replay_round_result_v1.json"
 DEFAULT_KEETA_ANCHOR = ROOT / "runtime" / "keeta" / "keeta_anchor_event_v1.json"
 DEFAULT_KEETA_BRIDGE_DRY_RUN = ROOT / "runtime" / "keeta" / "keeta_bridge_dry_run_v1.json"
+DEFAULT_KEETA_SDK_INTROSPECTION = ROOT / "runtime" / "keeta" / "keeta_sdk_introspection_v1.json"
+DEFAULT_KEETA_TESTNET_SUBMIT = ROOT / "runtime" / "keeta" / "keeta_testnet_submit_result_v1.json"
 DEFAULT_TOKEN_SPEC = ROOT / "runtime" / "token" / "token_utility_spec_v1.json"
 DEFAULT_TOKEN_STAKES = ROOT / "runtime" / "token" / "sample_agent_stakes_v1.json"
 DEFAULT_TOURNAMENT_PREVIEW = ROOT / "runtime" / "tournaments" / "tournament_preview_v1.json"
@@ -52,6 +54,8 @@ def main() -> int:
     parser.add_argument("--replay-result", default=str(DEFAULT_REPLAY_RESULT))
     parser.add_argument("--keeta-anchor", default=str(DEFAULT_KEETA_ANCHOR))
     parser.add_argument("--keeta-bridge-dry-run", default=str(DEFAULT_KEETA_BRIDGE_DRY_RUN))
+    parser.add_argument("--keeta-sdk-introspection", default=str(DEFAULT_KEETA_SDK_INTROSPECTION))
+    parser.add_argument("--keeta-testnet-submit", default=str(DEFAULT_KEETA_TESTNET_SUBMIT))
     parser.add_argument("--token-spec", default=str(DEFAULT_TOKEN_SPEC))
     parser.add_argument("--token-stakes", default=str(DEFAULT_TOKEN_STAKES))
     parser.add_argument("--tournament-preview", default=str(DEFAULT_TOURNAMENT_PREVIEW))
@@ -76,6 +80,8 @@ def main() -> int:
         replay_round_result_path=Path(args.replay_result),
         keeta_anchor_event_path=Path(args.keeta_anchor),
         keeta_bridge_dry_run_path=Path(args.keeta_bridge_dry_run),
+        keeta_sdk_introspection_path=Path(args.keeta_sdk_introspection),
+        keeta_testnet_submit_path=Path(args.keeta_testnet_submit),
         token_utility_spec_path=Path(args.token_spec),
         token_stakes_preview_path=Path(args.token_stakes),
         tournament_preview_path=Path(args.tournament_preview),

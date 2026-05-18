@@ -1,6 +1,6 @@
 {
   "schema_version": "agent_arena.signature_second_verifier.v1",
-  "generated_at": "2026-05-17T15:52:19Z",
+  "generated_at": "2026-05-18T08:21:17Z",
   "bundle_dir": "/Users/mapco/ai-lab/agent_arena/artifacts/public_verifier_bundle",
   "status": "WARN",
   "signatures_checked": 0,

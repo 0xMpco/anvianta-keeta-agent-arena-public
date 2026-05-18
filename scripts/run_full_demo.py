@@ -111,7 +111,7 @@ def run_full_demo(*, rows: int = 100, start_index: int = 0, symbol: str = "BTCUS
     steps: dict[str, dict[str, Any]] = {}
     steps["build_replay_window"] = _run_cmd(
         [
-            "python3",
+            sys.executable,
             "-m",
             "scripts.build_replay_window",
             "--rows",
@@ -124,20 +124,20 @@ def run_full_demo(*, rows: int = 100, start_index: int = 0, symbol: str = "BTCUS
         cwd=ROOT,
     )
     steps["submit_replay_sample_decisions"] = _run_cmd(
-        ["python3", "-m", "scripts.submit_replay_sample_decisions", "--rows", str(decision_rows)],
+        [sys.executable, "-m", "scripts.submit_replay_sample_decisions", "--rows", str(decision_rows)],
         cwd=ROOT,
     )
     steps["run_replay_paper_round"] = _run_cmd(
-        ["python3", "-m", "scripts.run_paper_round", "--context-source", "replay"],
+        [sys.executable, "-m", "scripts.run_paper_round", "--context-source", "replay"],
         cwd=ROOT,
     )
     steps["build_replay_leaderboard"] = _run_cmd(
-        ["python3", "-m", "scripts.build_leaderboard", "--mode", "replay"],
+        [sys.executable, "-m", "scripts.build_leaderboard", "--mode", "replay"],
         cwd=ROOT,
     )
     steps["build_round_manifest"] = _run_cmd(
         [
-            "python3",
+            sys.executable,
             "-m",
             "scripts.build_round_manifest",
             "--contexts",
@@ -157,12 +157,12 @@ def run_full_demo(*, rows: int = 100, start_index: int = 0, symbol: str = "BTCUS
         ],
         cwd=ROOT,
     )
-    steps["validate_manifest_chain"] = _run_cmd(["python3", "-m", "scripts.validate_manifest_chain"], cwd=ROOT)
-    steps["build_keeta_anchor_event"] = _run_cmd(["python3", "-m", "scripts.build_keeta_anchor_event"], cwd=ROOT)
-    steps["build_token_utility_spec"] = _run_cmd(["python3", "-m", "scripts.build_token_utility_spec"], cwd=ROOT)
-    steps["build_tournament_preview"] = _run_cmd(["python3", "-m", "scripts.build_tournament_preview"], cwd=ROOT)
-    steps["build_reputation_profiles"] = _run_cmd(["python3", "-m", "scripts.build_reputation_profiles"], cwd=ROOT)
-    steps["build_dashboard_state"] = _run_cmd(["python3", "-m", "scripts.build_dashboard_state"], cwd=ROOT)
+    steps["validate_manifest_chain"] = _run_cmd([sys.executable, "-m", "scripts.validate_manifest_chain"], cwd=ROOT)
+    steps["build_keeta_anchor_event"] = _run_cmd([sys.executable, "-m", "scripts.build_keeta_anchor_event"], cwd=ROOT)
+    steps["build_token_utility_spec"] = _run_cmd([sys.executable, "-m", "scripts.build_token_utility_spec"], cwd=ROOT)
+    steps["build_tournament_preview"] = _run_cmd([sys.executable, "-m", "scripts.build_tournament_preview"], cwd=ROOT)
+    steps["build_reputation_profiles"] = _run_cmd([sys.executable, "-m", "scripts.build_reputation_profiles"], cwd=ROOT)
+    steps["build_dashboard_state"] = _run_cmd([sys.executable, "-m", "scripts.build_dashboard_state"], cwd=ROOT)
 
     replay_meta = _read_json(REPLAY_METADATA_PATH)
     replay_lb = _read_json(REPLAY_LEADERBOARD_PATH)

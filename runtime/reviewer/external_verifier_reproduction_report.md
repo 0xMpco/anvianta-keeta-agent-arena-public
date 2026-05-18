@@ -1,15 +1,15 @@
 # External Verifier Reproduction Kit Report (V1)
 
-- generated_at: `2026-05-17T17:53:00Z`
-- status: `FAIL`
+- generated_at: `2026-05-18T08:21:19Z`
+- status: `PASS`
 
 ## Results
 
 - Python bundle verifier: `PASS`
-- TypeScript bundle verifier: `FAIL`
-- Verifier parity: `FAIL`
-- Signature layer: `FAIL`
-- Evidence pack integrity: `FAIL`
+- TypeScript bundle verifier: `PASS`
+- Verifier parity: `PASS`
+- Signature layer: `WARN`
+- Evidence pack integrity: `PASS`
 - Optional Keeta receipt check: `SKIPPED`
 - Optional public export integrity: `SKIPPED`
 

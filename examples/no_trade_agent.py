@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+from agent_arena.kernel.demo_agent_policies import policy_for_agent
 from agent_arena.sdk.client import ArenaClient
 
 
@@ -9,14 +10,15 @@ def run() -> dict:
     client = ArenaClient()
     client.validate_local_setup()
     context = client.get_latest_context()
+    spec = policy_for_agent("sdk_no_trade_agent", context)
     decision = client.build_decision(
         agent_id="sdk_no_trade_agent",
         context_id=context.context_id,
-        action="NO_TRADE",
-        confidence=0.9,
-        target_exposure=0.0,
-        reasoning="SDK alpha no-trade example: no directional edge.",
-        feature_refs_used=["canonical_primary_regime", "mtf_context_quality"],
+        action=spec.action,
+        confidence=spec.confidence,
+        target_exposure=spec.target_exposure,
+        reasoning=spec.reasoning,
+        feature_refs_used=spec.feature_refs_used,
     )
     result = client.submit_decision(decision)
     return {
@@ -35,4 +37,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

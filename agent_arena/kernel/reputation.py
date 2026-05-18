@@ -82,17 +82,22 @@ def build_reputation_profiles(
 
         net_pnl_pct = float(row.get("net_pnl_pct", 0.0))
         score = float(row.get("score", 0.0))
+        activity_adjusted_score = float(row.get("activity_adjusted_score", score))
         max_dd = float(row.get("max_drawdown_pct", 0.0))
         violations = int(row.get("risk_violations", 0))
         pending = int(row.get("pending_orders", 0))
         no_action = int(row.get("no_action_count", 0))
         fill_count = int(row.get("fill_count", 0))
         trade_count = int(row.get("trade_count", 0))
+        decision_count = int(row.get("decision_count", max(trade_count + no_action + pending, 1)))
+        trade_activity_rate = float(row.get("trade_activity_rate", (trade_count / decision_count) if decision_count else 0.0))
+        no_trade_rate = float(row.get("no_trade_rate", (no_action / decision_count) if decision_count else 1.0))
+        insufficient_activity = bool(row.get("minimum_activity_warning")) or (fill_count == 0 or trade_activity_rate < 0.05)
         completed_rounds = 1 if row else 0
 
-        performance_score = _clamp(50.0 + (net_pnl_pct * 40.0) + (score * 20.0), 0.0, 100.0)
+        performance_score = _clamp(50.0 + (net_pnl_pct * 40.0) + (activity_adjusted_score * 20.0), 0.0, 100.0)
         risk_score = _clamp(80.0 - (max_dd * 120.0) - (violations * 10.0), 0.0, 100.0)
-        consistency_score = _clamp(55.0 + (fill_count * 0.8) - (pending * 1.5), 0.0, 100.0)
+        consistency_score = _clamp(45.0 + (fill_count * 0.8) - (pending * 1.5) - (10.0 if insufficient_activity else 0.0), 0.0, 100.0)
 
         stake_rec = stakes_by_agent.get(agent_id, {})
         simulated_stake = float(stake_rec.get("simulated_anvi_stake", 0.0))
@@ -113,10 +118,14 @@ def build_reputation_profiles(
             0.0,
             100.0,
         )
+        if insufficient_activity:
+            reputation_score = min(reputation_score, 52.0)
 
         badges = ["Registered Agent", "Replay Participant", "SDK Connected"]
         if simulated_stake > 0:
             badges.append("Staked Agent")
+        if fill_count == 0:
+            badges.append("Capital Preservation")
         if max_dd <= 0.15:
             badges.append("Low Drawdown")
         if eligible:
@@ -127,6 +136,8 @@ def build_reputation_profiles(
         warnings = ["reputation is v0/local only", "simulated stake only"]
         if no_action >= max(1, trade_count):
             warnings.append("no_trade behavior dominates")
+        if insufficient_activity:
+            warnings.append("insufficient trading activity")
         if net_pnl_pct < 0:
             warnings.append("negative PnL")
         if completed_rounds < 2:
@@ -150,8 +161,14 @@ def build_reputation_profiles(
                 "max_drawdown_pct": max_dd,
                 "fill_count": fill_count,
                 "trade_count": trade_count,
+                "decision_count": decision_count,
+                "trade_activity_rate": trade_activity_rate,
+                "no_trade_rate": no_trade_rate,
+                "activity_adjusted_score": activity_adjusted_score,
                 "pending_orders": pending,
                 "no_action_count": no_action,
+                "minimum_activity_warning": row.get("minimum_activity_warning"),
+                "activity_labels": row.get("activity_labels", []),
             },
             badges=badges,
             warnings=warnings,
@@ -198,4 +215,3 @@ def render_reputation_report(payload: dict[str, Any]) -> str:
         ]
     )
     return "\n".join(lines) + "\n"
-

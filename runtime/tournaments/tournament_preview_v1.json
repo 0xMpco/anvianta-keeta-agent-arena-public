@@ -1,6 +1,6 @@
 {
   "schema_version": "agent_arena.tournament_preview.v1",
-  "generated_at": "2026-05-07T15:11:46Z",
+  "generated_at": "2026-05-18T09:08:09Z",
   "status": "SIMULATED_ONLY",
   "arena_mode": "SIGNAL_ARENA_V1",
   "tiers": [
@@ -81,9 +81,69 @@
             "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
           ],
           "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_risk_monk_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_trend_rider_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_volatility_guard_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_range_fade_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
         }
       ],
-      "generated_at": "2026-05-07T15:11:46Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "SIMULATED_ONLY preview.",
         "No real payouts, no betting, no token launch.",
@@ -168,9 +228,69 @@
             "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
           ],
           "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_risk_monk_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_trend_rider_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_volatility_guard_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_range_fade_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
         }
       ],
-      "generated_at": "2026-05-07T15:11:46Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "SIMULATED_ONLY preview.",
         "No real payouts, no betting, no token launch.",
@@ -254,9 +374,69 @@
             "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
           ],
           "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_risk_monk_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_trend_rider_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_volatility_guard_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_range_fade_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
         }
       ],
-      "generated_at": "2026-05-07T15:11:46Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "SIMULATED_ONLY preview.",
         "No real payouts, no betting, no token launch.",
@@ -341,9 +521,69 @@
             "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
           ],
           "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_risk_monk_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_trend_rider_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_volatility_guard_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
+        },
+        {
+          "agent_id": "sdk_range_fade_agent",
+          "eligible_tournaments": [
+            "BEGINNER",
+            "RANKED",
+            "ELITE"
+          ],
+          "reasons": [
+            "eligible BEGINNER: simulated stake >= small entry concept",
+            "eligible RANKED: active + simulated stake + replay leaderboard presence",
+            "eligible ELITE: low drawdown discipline in replay preview",
+            "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+          ],
+          "simulated_only": true
         }
       ],
-      "generated_at": "2026-05-07T15:11:46Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "SIMULATED_ONLY preview.",
         "No real payouts, no betting, no token launch.",
@@ -384,6 +624,66 @@
     },
     {
       "agent_id": "sdk_contrarian_agent",
+      "eligible_tournaments": [
+        "BEGINNER",
+        "RANKED",
+        "ELITE"
+      ],
+      "reasons": [
+        "eligible BEGINNER: simulated stake >= small entry concept",
+        "eligible RANKED: active + simulated stake + replay leaderboard presence",
+        "eligible ELITE: low drawdown discipline in replay preview",
+        "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+      ],
+      "simulated_only": true
+    },
+    {
+      "agent_id": "sdk_risk_monk_agent",
+      "eligible_tournaments": [
+        "BEGINNER",
+        "RANKED",
+        "ELITE"
+      ],
+      "reasons": [
+        "eligible BEGINNER: simulated stake >= small entry concept",
+        "eligible RANKED: active + simulated stake + replay leaderboard presence",
+        "eligible ELITE: low drawdown discipline in replay preview",
+        "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+      ],
+      "simulated_only": true
+    },
+    {
+      "agent_id": "sdk_trend_rider_agent",
+      "eligible_tournaments": [
+        "BEGINNER",
+        "RANKED",
+        "ELITE"
+      ],
+      "reasons": [
+        "eligible BEGINNER: simulated stake >= small entry concept",
+        "eligible RANKED: active + simulated stake + replay leaderboard presence",
+        "eligible ELITE: low drawdown discipline in replay preview",
+        "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+      ],
+      "simulated_only": true
+    },
+    {
+      "agent_id": "sdk_volatility_guard_agent",
+      "eligible_tournaments": [
+        "BEGINNER",
+        "RANKED",
+        "ELITE"
+      ],
+      "reasons": [
+        "eligible BEGINNER: simulated stake >= small entry concept",
+        "eligible RANKED: active + simulated stake + replay leaderboard presence",
+        "eligible ELITE: low drawdown discipline in replay preview",
+        "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+      ],
+      "simulated_only": true
+    },
+    {
+      "agent_id": "sdk_range_fade_agent",
       "eligible_tournaments": [
         "BEGINNER",
         "RANKED",

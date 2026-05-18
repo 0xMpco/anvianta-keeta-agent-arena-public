@@ -20,6 +20,13 @@ SAFE_DOCS = [
     "ANVI_TOKEN_UTILITY_SPEC.md",
     "TOURNAMENT_MODEL_SPEC.md",
     "REPUTATION_ENGINE_V0.md",
+    "verifier/KROK_261_EXTERNAL_VERIFIER_REPRODUCTION_KIT_V1.md",
+    "verifier/EXTERNAL_VERIFIER_QUICKSTART_V1.md",
+    "verifier/EXTERNAL_VERIFIER_LIMITATIONS_V1.md",
+    "reviewer/KROK_262_EXTERNAL_REVIEWER_STATEMENT_ARTIFACT_V1.md",
+    "openclaw/KROK_263_OPENCLAW_REAL_AGENT_CONNECTION_SPIKE.md",
+    "openclaw/OPENCLAW_DECISION_PAYLOAD_EXAMPLES_V1.md",
+    "tournaments/KROK_264_LIVE_TOURNAMENT_SMOKE_TEST.md",
 ]
 
 SAFE_AGENT_ARENA_DIRS = [
@@ -50,6 +57,10 @@ SAFE_SCRIPT_FILES = [
     "run_api.py",
     "run_keeta_bridge_dry_run.py",
     "export_public_repo.py",
+    "run_external_verifier_reproduction_kit.py",
+    "build_external_reviewer_statement.py",
+    "openclaw_real_agent_spike.py",
+    "run_live_tournament_smoke_test.py",
 ]
 
 SAFE_BIN_FILES = [
@@ -68,6 +79,9 @@ SAFE_BIN_FILES = [
     "agent-arena-run-api",
     "agent-arena-run-keeta-bridge-dry-run",
     "agent-arena-export-public-repo",
+    "agent-arena-run-external-verifier-kit",
+    "agent-arena-build-external-reviewer-statement",
+    "agent-arena-run-live-tournament-smoke-test",
 ]
 
 SAFE_RUNTIME_FILES = [
@@ -82,6 +96,14 @@ SAFE_RUNTIME_FILES = [
     "runtime/reputation/agent_reputation_profiles_v1.json",
     "runtime/contexts/replay_window_metadata_v1.json",
     "tests/fixtures/market_context_fixture_v1.jsonl",
+    "runtime/reviewer/external_verifier_reproduction_latest.json",
+    "runtime/reviewer/external_verifier_reproduction_report.md",
+    "runtime/reviewer/external_reviewer_statement_template_latest.json",
+    "runtime/reviewer/external_reviewer_statement_template_latest.md",
+    "runtime/openclaw/openclaw_connection_spike_latest.json",
+    "runtime/openclaw/openclaw_connection_spike_report.md",
+    "runtime/tournaments/live_tournament_smoke_test_latest.json",
+    "runtime/tournaments/live_tournament_smoke_test_report.md",
 ]
 
 SAFE_KEETA_BRIDGE_FILES = [

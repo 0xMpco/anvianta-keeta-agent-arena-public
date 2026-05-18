@@ -26,6 +26,8 @@ def test_dashboard_state_contract_validates() -> None:
         "token_economy_preview": {},
         "tournament_preview": {},
         "reputation_preview": {},
+        "activity_aware_leaderboard": {},
+        "demo_agent_strategies": [],
         "roadmap_status": {"done": [], "next": []},
         "disclaimers": [],
         "hero_metrics": {},

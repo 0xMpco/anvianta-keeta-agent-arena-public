@@ -1,19 +1,20 @@
 {
   "schema_version": "agent_arena.dashboard_state.v1",
-  "generated_at": "2026-05-07T15:11:47Z",
+  "generated_at": "2026-05-18T09:08:09Z",
   "project_name": "ANVIANTA",
   "tagline": "The Autonomous Agent Arena",
   "arena_mode": "SIGNAL_ARENA_V1",
   "status_summary": {
     "overall_status": "LOCAL_DEMO_READY",
-    "round_id": "round_cd92e836b91cf968",
-    "agents_total": 6,
+    "round_id": "round_9bd19d17b4a4ed8d",
+    "agents_total": 10,
     "leaderboard_rows": 6,
-    "decisions_logged": 176,
+    "decisions_logged": 380,
     "proof_chain_status": "PASS",
     "replay_rows": 25,
-    "replay_decisions": 60,
-    "replay_fills": 2818
+    "replay_decisions": 140,
+    "replay_fills": 10338,
+    "activity_aware_scoring": true
   },
   "agents": [
     {
@@ -21,6 +22,8 @@
       "display_name": "Sample Agent No Trade",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "abstain",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
@@ -31,6 +34,8 @@
       "display_name": "Sample Agent Long",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "long_bias",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
@@ -41,6 +46,8 @@
       "display_name": "Sample Agent Short",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "short_bias",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
@@ -51,6 +58,8 @@
       "display_name": "SDK No Trade Agent",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "sdk_no_trade_example",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
@@ -61,6 +70,8 @@
       "display_name": "SDK Momentum Agent",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "sdk_momentum_example",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
@@ -71,114 +82,395 @@
       "display_name": "SDK Contrarian Agent",
       "status": "ACTIVE",
       "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "sdk_contrarian_example",
+      "strategy_description": "",
       "starting_equity": 10000.0,
       "max_exposure": 0.5,
       "max_drawdown": 0.3,
       "label": "SDK Contrarian Agent (sdk_contrarian_agent)"
+    },
+    {
+      "agent_id": "sdk_risk_monk_agent",
+      "display_name": "SDK Risk Monk Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "Risk Monk",
+      "strategy_description": "Rare trader that prioritizes cleaner and lower-volatility contexts.",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Risk Monk Agent (sdk_risk_monk_agent)"
+    },
+    {
+      "agent_id": "sdk_trend_rider_agent",
+      "display_name": "SDK Trend Rider Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "Trend Rider",
+      "strategy_description": "Trend-follow demo agent with directional bias under alignment.",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Trend Rider Agent (sdk_trend_rider_agent)"
+    },
+    {
+      "agent_id": "sdk_volatility_guard_agent",
+      "display_name": "SDK Volatility Guard Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "Volatility Guard",
+      "strategy_description": "Volatility-aware trend participant that abstains in high-volatility regimes.",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Volatility Guard Agent (sdk_volatility_guard_agent)"
+    },
+    {
+      "agent_id": "sdk_range_fade_agent",
+      "display_name": "SDK Range Fade Agent",
+      "status": "ACTIVE",
+      "mode": "SIGNAL_ARENA_V1",
+      "strategy_label": "Range Fade",
+      "strategy_description": "Range context mean-reversion demo agent with abstain fallback.",
+      "starting_equity": 10000.0,
+      "max_exposure": 0.5,
+      "max_drawdown": 0.3,
+      "label": "SDK Range Fade Agent (sdk_range_fade_agent)"
     }
   ],
   "leaderboard": [
     {
       "rank": 1,
-      "agent_id": "sample_agent_no_trade",
-      "display_name": "Sample Agent No Trade",
-      "score": 0.0,
-      "score_label": "0.0000",
-      "final_equity": 10000.0,
-      "final_equity_label": "$10000.00",
-      "net_pnl_pct": 0.0,
-      "fill_count": 0,
-      "trade_count": 0,
-      "status": "ACTIVE"
-    },
-    {
-      "rank": 2,
-      "agent_id": "sdk_contrarian_agent",
-      "display_name": "SDK Contrarian Agent",
-      "score": 0.0,
-      "score_label": "0.0000",
-      "final_equity": 10000.0,
-      "final_equity_label": "$10000.00",
-      "net_pnl_pct": 0.0,
-      "fill_count": 0,
-      "trade_count": 0,
-      "status": "ACTIVE"
-    },
-    {
-      "rank": 3,
-      "agent_id": "sdk_momentum_agent",
-      "display_name": "SDK Momentum Agent",
-      "score": 0.0,
-      "score_label": "0.0000",
-      "final_equity": 10000.0,
-      "final_equity_label": "$10000.00",
-      "net_pnl_pct": 0.0,
-      "fill_count": 0,
-      "trade_count": 0,
-      "status": "ACTIVE"
-    },
-    {
-      "rank": 4,
-      "agent_id": "sdk_no_trade_agent",
-      "display_name": "SDK No Trade Agent",
-      "score": 0.0,
-      "score_label": "0.0000",
-      "final_equity": 10000.0,
-      "final_equity_label": "$10000.00",
-      "net_pnl_pct": 0.0,
-      "fill_count": 0,
-      "trade_count": 0,
-      "status": "ACTIVE"
-    },
-    {
-      "rank": 5,
       "agent_id": "sample_agent_short",
       "display_name": "Sample Agent Short",
       "score": -0.013200440044012232,
       "score_label": "-0.0132",
+      "activity_adjusted_score": 0.33679955995598776,
+      "activity_adjusted_score_label": "0.3368",
       "final_equity": 9999.339977997799,
       "final_equity_label": "$9999.34",
       "net_pnl_pct": -0.006600220022010034,
+      "decision_count": 1,
       "fill_count": 1,
       "trade_count": 1,
+      "trade_activity_rate": 1.0,
+      "no_trade_rate": 0.0,
+      "minimum_activity_warning": "",
+      "activity_labels": [],
+      "is_trading_activity_eligible": true,
+      "strategy_label": "short_bias",
       "status": "ACTIVE"
     },
     {
-      "rank": 6,
+      "rank": 2,
       "agent_id": "sample_agent_long",
       "display_name": "Sample Agent Long",
       "score": -0.01499950004999673,
       "score_label": "-0.0150",
+      "activity_adjusted_score": 0.33500049995000325,
+      "activity_adjusted_score_label": "0.3350",
       "final_equity": 9999.2500249975,
       "final_equity_label": "$9999.25",
       "net_pnl_pct": -0.00749975002499923,
+      "decision_count": 1,
       "fill_count": 1,
       "trade_count": 1,
+      "trade_activity_rate": 1.0,
+      "no_trade_rate": 0.0,
+      "minimum_activity_warning": "",
+      "activity_labels": [],
+      "is_trading_activity_eligible": true,
+      "strategy_label": "long_bias",
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 3,
+      "agent_id": "sample_agent_no_trade",
+      "display_name": "Sample Agent No Trade",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "activity_adjusted_score": 0.0,
+      "activity_adjusted_score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "decision_count": 1,
+      "fill_count": 0,
+      "trade_count": 0,
+      "trade_activity_rate": 0.0,
+      "no_trade_rate": 1.0,
+      "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+      "activity_labels": [
+        "CAPITAL_PRESERVATION",
+        "INSUFFICIENT_ACTIVITY",
+        "NOT_A_TRADING_WINNER"
+      ],
+      "is_trading_activity_eligible": false,
+      "strategy_label": "abstain",
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 4,
+      "agent_id": "sdk_contrarian_agent",
+      "display_name": "SDK Contrarian Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "activity_adjusted_score": 0.0,
+      "activity_adjusted_score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "decision_count": 116,
+      "fill_count": 0,
+      "trade_count": 0,
+      "trade_activity_rate": 0.0,
+      "no_trade_rate": 0.0,
+      "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+      "activity_labels": [
+        "CAPITAL_PRESERVATION",
+        "INSUFFICIENT_ACTIVITY",
+        "NOT_A_TRADING_WINNER"
+      ],
+      "is_trading_activity_eligible": false,
+      "strategy_label": "sdk_contrarian_example",
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 5,
+      "agent_id": "sdk_momentum_agent",
+      "display_name": "SDK Momentum Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "activity_adjusted_score": 0.0,
+      "activity_adjusted_score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "decision_count": 116,
+      "fill_count": 0,
+      "trade_count": 0,
+      "trade_activity_rate": 0.0,
+      "no_trade_rate": 0.0,
+      "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+      "activity_labels": [
+        "CAPITAL_PRESERVATION",
+        "INSUFFICIENT_ACTIVITY",
+        "NOT_A_TRADING_WINNER"
+      ],
+      "is_trading_activity_eligible": false,
+      "strategy_label": "sdk_momentum_example",
+      "status": "ACTIVE"
+    },
+    {
+      "rank": 6,
+      "agent_id": "sdk_no_trade_agent",
+      "display_name": "SDK No Trade Agent",
+      "score": 0.0,
+      "score_label": "0.0000",
+      "activity_adjusted_score": 0.0,
+      "activity_adjusted_score_label": "0.0000",
+      "final_equity": 10000.0,
+      "final_equity_label": "$10000.00",
+      "net_pnl_pct": 0.0,
+      "decision_count": 145,
+      "fill_count": 0,
+      "trade_count": 0,
+      "trade_activity_rate": 0.0,
+      "no_trade_rate": 1.0,
+      "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+      "activity_labels": [
+        "CAPITAL_PRESERVATION",
+        "INSUFFICIENT_ACTIVITY",
+        "NOT_A_TRADING_WINNER"
+      ],
+      "is_trading_activity_eligible": false,
+      "strategy_label": "sdk_no_trade_example",
       "status": "ACTIVE"
     }
   ],
   "latest_decisions": [
-    {
-      "agent_id": "sdk_no_trade_agent",
-      "context_id": "ctx_f23868d5f71132fb377a50fd",
-      "action": "NO_TRADE",
-      "confidence": 0.9,
-      "target_exposure": 0.0,
-      "payload_hash": "sha256:ef8aec089589e4aa2807c8bb0525d869981ca418e2eabbb0a60a67cbd9fce271",
-      "payload_hash_short": "sha256:ef8aec089589e...",
-      "created_at": "2026-05-07T15:11:35Z",
-      "ingested_at": "2026-05-07T15:11:35Z"
-    },
     {
       "agent_id": "sdk_contrarian_agent",
       "context_id": "ctx_f23868d5f71132fb377a50fd",
       "action": "SHORT",
       "confidence": 0.57,
       "target_exposure": -0.18,
-      "payload_hash": "sha256:668c99abe4ef1b99b8b191c41d2e844468c4578651e358c629adec9f6f7b016b",
-      "payload_hash_short": "sha256:668c99abe4ef1...",
-      "created_at": "2026-05-07T15:11:33Z",
-      "ingested_at": "2026-05-07T15:11:33Z"
+      "payload_hash": "sha256:ae87db4ff037b95031a357b97c221cf7017a82d782ba4d3ad9d510ddab86c2b1",
+      "payload_hash_short": "sha256:ae87db4ff037b...",
+      "created_at": "2026-05-18T09:06:38Z",
+      "ingested_at": "2026-05-18T09:06:38Z",
+      "agent_decision_context": {
+        "allowed_actions": [
+          "NO_TRADE",
+          "LONG",
+          "SHORT",
+          "CLOSE"
+        ],
+        "confidence": {
+          "note": null,
+          "source_field": "decision.confidence",
+          "status": "available",
+          "value": 0.57
+        },
+        "confidence_band": "moderate",
+        "context_id": "ctx_f23868d5f71132fb377a50fd",
+        "market_context": {
+          "observed_data": {
+            "candle_timestamp": "2026-01-29T11:45:00Z",
+            "close": "87701.7",
+            "data_quality_status": "INSUFFICIENT_HISTORY",
+            "high": "87758.0",
+            "low": "87690.6",
+            "missing_fields": [
+              "atr_pct_14",
+              "distance_from_ma_72_pct",
+              "ma_slope_72",
+              "rolling_range_pct_72",
+              "rolling_realized_vol_72"
+            ],
+            "open": "87751.8",
+            "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+            "source_project": "trading_core",
+            "source_row_index": 4,
+            "symbol": "BTCUSDT",
+            "timeframe": "5m",
+            "volume": "142.595"
+          }
+        },
+        "no_lookahead_boundary": {
+          "boundary_note": "Decision context is bounded to the latest visible candle and metadata available at decision time.",
+          "context_boundary_hash": "sha256:cab4a65533fbd8ad17bc2a78bd810a48278830e95f7a4c2b3582a248560f7786",
+          "forbidden_future_access": true,
+          "latest_visible_candle_timestamp": "2026-01-29T11:45:00Z",
+          "replay_cutoff": "2026-01-29T11:45:00Z",
+          "replay_window_id": "market_context_fixture_v1.jsonl",
+          "round_id": "ctx_f23868d5f71132fb377a50fd",
+          "timestamp_boundary": "2026-01-29T11:45:00Z"
+        },
+        "operator_metadata": {
+          "context_fixture_path": "/Users/mapco/ai-lab/agent_arena/tests/fixtures/market_context_fixture_v1.jsonl",
+          "context_schema": "agent_arena.agent_decision_context.v1",
+          "decision_payload_hash": "sha256:ae87db4ff037b95031a357b97c221cf7017a82d782ba4d3ad9d510ddab86c2b1",
+          "operator_layer": "agent_decision_context",
+          "runtime_surface": "decision_intake",
+          "source_context_schema": "agent_arena.market_context.v1"
+        },
+        "regime": {
+          "breakout_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_breakout_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "compression_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_compression_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "primary_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_primary_regime",
+            "status": "unavailable",
+            "value": null
+          },
+          "range_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_range_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "regime_confidence": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_regime_confidence",
+            "status": "unavailable",
+            "value": null
+          },
+          "trend_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_trend_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "reviewer_note": "Evidence/transparency context only. It is not a profitability, alpha, production, or execution claim.",
+        "risk_flags": [
+          "missing_source_fields:atr_pct_14,distance_from_ma_72_pct,ma_slope_72,rolling_range_pct_72,rolling_realized_vol_72",
+          "rsi14_unavailable",
+          "macd_unavailable",
+          "ema20_ema50_unavailable",
+          "source_quality:INSUFFICIENT_HISTORY"
+        ],
+        "schema_version": "agent_arena.agent_decision_context.v1",
+        "technical_indicators": {
+          "atr14": {
+            "note": "ATR14 is exposed as source ATR percentage when available.",
+            "source_field": "atr_pct_14",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema20": {
+            "note": "EMA20 was not present in MarketContextV1 source rows.",
+            "source_field": "ema20",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema50": {
+            "note": "EMA50 was not present in MarketContextV1 source rows.",
+            "source_field": "ema50",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_histogram": {
+            "note": "MACD histogram was not present in MarketContextV1 source rows.",
+            "source_field": "macd_histogram",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_line": {
+            "note": "MACD line was not present in MarketContextV1 source rows.",
+            "source_field": "macd_line",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_signal": {
+            "note": "MACD signal was not present in MarketContextV1 source rows.",
+            "source_field": "macd_signal",
+            "status": "unavailable",
+            "value": null
+          },
+          "momentum_bias": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "htf_15_trend_direction",
+            "status": "unavailable",
+            "value": null
+          },
+          "rsi14": {
+            "note": "RSI14 was not present in MarketContextV1 source rows.",
+            "source_field": "rsi14",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volume_regime": {
+            "note": "No rolling volume baseline was available in this source context.",
+            "source_field": "volume_regime",
+            "status": "unavailable",
+            "value": null
+          }
+        }
+      }
     },
     {
       "agent_id": "sdk_momentum_agent",
@@ -186,10 +478,182 @@
       "action": "LONG",
       "confidence": 0.62,
       "target_exposure": 0.2,
-      "payload_hash": "sha256:9d12a6810673c34746ba71c6ea369ee0760bf0c0153336ff2a8a5a457d63e791",
-      "payload_hash_short": "sha256:9d12a6810673c...",
-      "created_at": "2026-05-07T15:11:33Z",
-      "ingested_at": "2026-05-07T15:11:33Z"
+      "payload_hash": "sha256:db7448a3710d448dd9ad2969062aafb91df19adebf4793b54fb1c56c43b44fa0",
+      "payload_hash_short": "sha256:db7448a3710d4...",
+      "created_at": "2026-05-18T09:06:38Z",
+      "ingested_at": "2026-05-18T09:06:38Z",
+      "agent_decision_context": {
+        "allowed_actions": [
+          "NO_TRADE",
+          "LONG",
+          "SHORT",
+          "CLOSE"
+        ],
+        "confidence": {
+          "note": null,
+          "source_field": "decision.confidence",
+          "status": "available",
+          "value": 0.62
+        },
+        "confidence_band": "moderate",
+        "context_id": "ctx_f23868d5f71132fb377a50fd",
+        "market_context": {
+          "observed_data": {
+            "candle_timestamp": "2026-01-29T11:45:00Z",
+            "close": "87701.7",
+            "data_quality_status": "INSUFFICIENT_HISTORY",
+            "high": "87758.0",
+            "low": "87690.6",
+            "missing_fields": [
+              "atr_pct_14",
+              "distance_from_ma_72_pct",
+              "ma_slope_72",
+              "rolling_range_pct_72",
+              "rolling_realized_vol_72"
+            ],
+            "open": "87751.8",
+            "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+            "source_project": "trading_core",
+            "source_row_index": 4,
+            "symbol": "BTCUSDT",
+            "timeframe": "5m",
+            "volume": "142.595"
+          }
+        },
+        "no_lookahead_boundary": {
+          "boundary_note": "Decision context is bounded to the latest visible candle and metadata available at decision time.",
+          "context_boundary_hash": "sha256:cab4a65533fbd8ad17bc2a78bd810a48278830e95f7a4c2b3582a248560f7786",
+          "forbidden_future_access": true,
+          "latest_visible_candle_timestamp": "2026-01-29T11:45:00Z",
+          "replay_cutoff": "2026-01-29T11:45:00Z",
+          "replay_window_id": "market_context_fixture_v1.jsonl",
+          "round_id": "ctx_f23868d5f71132fb377a50fd",
+          "timestamp_boundary": "2026-01-29T11:45:00Z"
+        },
+        "operator_metadata": {
+          "context_fixture_path": "/Users/mapco/ai-lab/agent_arena/tests/fixtures/market_context_fixture_v1.jsonl",
+          "context_schema": "agent_arena.agent_decision_context.v1",
+          "decision_payload_hash": "sha256:db7448a3710d448dd9ad2969062aafb91df19adebf4793b54fb1c56c43b44fa0",
+          "operator_layer": "agent_decision_context",
+          "runtime_surface": "decision_intake",
+          "source_context_schema": "agent_arena.market_context.v1"
+        },
+        "regime": {
+          "breakout_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_breakout_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "compression_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_compression_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "primary_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_primary_regime",
+            "status": "unavailable",
+            "value": null
+          },
+          "range_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_range_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "regime_confidence": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_regime_confidence",
+            "status": "unavailable",
+            "value": null
+          },
+          "trend_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_trend_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "reviewer_note": "Evidence/transparency context only. It is not a profitability, alpha, production, or execution claim.",
+        "risk_flags": [
+          "missing_source_fields:atr_pct_14,distance_from_ma_72_pct,ma_slope_72,rolling_range_pct_72,rolling_realized_vol_72",
+          "rsi14_unavailable",
+          "macd_unavailable",
+          "ema20_ema50_unavailable",
+          "source_quality:INSUFFICIENT_HISTORY"
+        ],
+        "schema_version": "agent_arena.agent_decision_context.v1",
+        "technical_indicators": {
+          "atr14": {
+            "note": "ATR14 is exposed as source ATR percentage when available.",
+            "source_field": "atr_pct_14",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema20": {
+            "note": "EMA20 was not present in MarketContextV1 source rows.",
+            "source_field": "ema20",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema50": {
+            "note": "EMA50 was not present in MarketContextV1 source rows.",
+            "source_field": "ema50",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_histogram": {
+            "note": "MACD histogram was not present in MarketContextV1 source rows.",
+            "source_field": "macd_histogram",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_line": {
+            "note": "MACD line was not present in MarketContextV1 source rows.",
+            "source_field": "macd_line",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_signal": {
+            "note": "MACD signal was not present in MarketContextV1 source rows.",
+            "source_field": "macd_signal",
+            "status": "unavailable",
+            "value": null
+          },
+          "momentum_bias": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "htf_15_trend_direction",
+            "status": "unavailable",
+            "value": null
+          },
+          "rsi14": {
+            "note": "RSI14 was not present in MarketContextV1 source rows.",
+            "source_field": "rsi14",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volume_regime": {
+            "note": "No rolling volume baseline was available in this source context.",
+            "source_field": "volume_regime",
+            "status": "unavailable",
+            "value": null
+          }
+        }
+      }
     },
     {
       "agent_id": "sdk_no_trade_agent",
@@ -197,10 +661,182 @@
       "action": "NO_TRADE",
       "confidence": 0.9,
       "target_exposure": 0.0,
-      "payload_hash": "sha256:67cec6372cfb23d23b07cca7bbd00cd5002f320a7281be22dd55ec025695334e",
-      "payload_hash_short": "sha256:67cec6372cfb2...",
-      "created_at": "2026-05-07T15:11:33Z",
-      "ingested_at": "2026-05-07T15:11:33Z"
+      "payload_hash": "sha256:cbb8c0ba8972350e25da975c6576f4d4db08160288d90410b0ec61d370d314cc",
+      "payload_hash_short": "sha256:cbb8c0ba89723...",
+      "created_at": "2026-05-18T09:06:38Z",
+      "ingested_at": "2026-05-18T09:06:38Z",
+      "agent_decision_context": {
+        "allowed_actions": [
+          "NO_TRADE",
+          "LONG",
+          "SHORT",
+          "CLOSE"
+        ],
+        "confidence": {
+          "note": null,
+          "source_field": "decision.confidence",
+          "status": "available",
+          "value": 0.9
+        },
+        "confidence_band": "high",
+        "context_id": "ctx_f23868d5f71132fb377a50fd",
+        "market_context": {
+          "observed_data": {
+            "candle_timestamp": "2026-01-29T11:45:00Z",
+            "close": "87701.7",
+            "data_quality_status": "INSUFFICIENT_HISTORY",
+            "high": "87758.0",
+            "low": "87690.6",
+            "missing_fields": [
+              "atr_pct_14",
+              "distance_from_ma_72_pct",
+              "ma_slope_72",
+              "rolling_range_pct_72",
+              "rolling_realized_vol_72"
+            ],
+            "open": "87751.8",
+            "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+            "source_project": "trading_core",
+            "source_row_index": 4,
+            "symbol": "BTCUSDT",
+            "timeframe": "5m",
+            "volume": "142.595"
+          }
+        },
+        "no_lookahead_boundary": {
+          "boundary_note": "Decision context is bounded to the latest visible candle and metadata available at decision time.",
+          "context_boundary_hash": "sha256:cab4a65533fbd8ad17bc2a78bd810a48278830e95f7a4c2b3582a248560f7786",
+          "forbidden_future_access": true,
+          "latest_visible_candle_timestamp": "2026-01-29T11:45:00Z",
+          "replay_cutoff": "2026-01-29T11:45:00Z",
+          "replay_window_id": "market_context_fixture_v1.jsonl",
+          "round_id": "ctx_f23868d5f71132fb377a50fd",
+          "timestamp_boundary": "2026-01-29T11:45:00Z"
+        },
+        "operator_metadata": {
+          "context_fixture_path": "/Users/mapco/ai-lab/agent_arena/tests/fixtures/market_context_fixture_v1.jsonl",
+          "context_schema": "agent_arena.agent_decision_context.v1",
+          "decision_payload_hash": "sha256:cbb8c0ba8972350e25da975c6576f4d4db08160288d90410b0ec61d370d314cc",
+          "operator_layer": "agent_decision_context",
+          "runtime_surface": "decision_intake",
+          "source_context_schema": "agent_arena.market_context.v1"
+        },
+        "regime": {
+          "breakout_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_breakout_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "compression_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_compression_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "primary_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_primary_regime",
+            "status": "unavailable",
+            "value": null
+          },
+          "range_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_range_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "regime_confidence": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_regime_confidence",
+            "status": "unavailable",
+            "value": null
+          },
+          "trend_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_trend_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "reviewer_note": "Evidence/transparency context only. It is not a profitability, alpha, production, or execution claim.",
+        "risk_flags": [
+          "missing_source_fields:atr_pct_14,distance_from_ma_72_pct,ma_slope_72,rolling_range_pct_72,rolling_realized_vol_72",
+          "rsi14_unavailable",
+          "macd_unavailable",
+          "ema20_ema50_unavailable",
+          "source_quality:INSUFFICIENT_HISTORY"
+        ],
+        "schema_version": "agent_arena.agent_decision_context.v1",
+        "technical_indicators": {
+          "atr14": {
+            "note": "ATR14 is exposed as source ATR percentage when available.",
+            "source_field": "atr_pct_14",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema20": {
+            "note": "EMA20 was not present in MarketContextV1 source rows.",
+            "source_field": "ema20",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema50": {
+            "note": "EMA50 was not present in MarketContextV1 source rows.",
+            "source_field": "ema50",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_histogram": {
+            "note": "MACD histogram was not present in MarketContextV1 source rows.",
+            "source_field": "macd_histogram",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_line": {
+            "note": "MACD line was not present in MarketContextV1 source rows.",
+            "source_field": "macd_line",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_signal": {
+            "note": "MACD signal was not present in MarketContextV1 source rows.",
+            "source_field": "macd_signal",
+            "status": "unavailable",
+            "value": null
+          },
+          "momentum_bias": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "htf_15_trend_direction",
+            "status": "unavailable",
+            "value": null
+          },
+          "rsi14": {
+            "note": "RSI14 was not present in MarketContextV1 source rows.",
+            "source_field": "rsi14",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volume_regime": {
+            "note": "No rolling volume baseline was available in this source context.",
+            "source_field": "volume_regime",
+            "status": "unavailable",
+            "value": null
+          }
+        }
+      }
     },
     {
       "agent_id": "sdk_contrarian_agent",
@@ -208,19 +844,374 @@
       "action": "SHORT",
       "confidence": 0.57,
       "target_exposure": -0.18,
-      "payload_hash": "sha256:bdc896b4eb5c771d9daf0a0a1d2305d54e894c91a70133a150f423627873119d",
-      "payload_hash_short": "sha256:bdc896b4eb5c7...",
-      "created_at": "2026-05-07T15:11:08Z",
-      "ingested_at": "2026-05-07T15:11:08Z"
+      "payload_hash": "sha256:ccf8b3e7b9985b58119ebfa974f3ac8cc25327fbb95a0f51a00de093695b4b91",
+      "payload_hash_short": "sha256:ccf8b3e7b9985...",
+      "created_at": "2026-05-18T09:05:03Z",
+      "ingested_at": "2026-05-18T09:05:03Z",
+      "agent_decision_context": {
+        "allowed_actions": [
+          "NO_TRADE",
+          "LONG",
+          "SHORT",
+          "CLOSE"
+        ],
+        "confidence": {
+          "note": null,
+          "source_field": "decision.confidence",
+          "status": "available",
+          "value": 0.57
+        },
+        "confidence_band": "moderate",
+        "context_id": "ctx_f23868d5f71132fb377a50fd",
+        "market_context": {
+          "observed_data": {
+            "candle_timestamp": "2026-01-29T11:45:00Z",
+            "close": "87701.7",
+            "data_quality_status": "INSUFFICIENT_HISTORY",
+            "high": "87758.0",
+            "low": "87690.6",
+            "missing_fields": [
+              "atr_pct_14",
+              "distance_from_ma_72_pct",
+              "ma_slope_72",
+              "rolling_range_pct_72",
+              "rolling_realized_vol_72"
+            ],
+            "open": "87751.8",
+            "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+            "source_project": "trading_core",
+            "source_row_index": 4,
+            "symbol": "BTCUSDT",
+            "timeframe": "5m",
+            "volume": "142.595"
+          }
+        },
+        "no_lookahead_boundary": {
+          "boundary_note": "Decision context is bounded to the latest visible candle and metadata available at decision time.",
+          "context_boundary_hash": "sha256:cab4a65533fbd8ad17bc2a78bd810a48278830e95f7a4c2b3582a248560f7786",
+          "forbidden_future_access": true,
+          "latest_visible_candle_timestamp": "2026-01-29T11:45:00Z",
+          "replay_cutoff": "2026-01-29T11:45:00Z",
+          "replay_window_id": "market_context_fixture_v1.jsonl",
+          "round_id": "ctx_f23868d5f71132fb377a50fd",
+          "timestamp_boundary": "2026-01-29T11:45:00Z"
+        },
+        "operator_metadata": {
+          "context_fixture_path": "/Users/mapco/ai-lab/agent_arena/tests/fixtures/market_context_fixture_v1.jsonl",
+          "context_schema": "agent_arena.agent_decision_context.v1",
+          "decision_payload_hash": "sha256:ccf8b3e7b9985b58119ebfa974f3ac8cc25327fbb95a0f51a00de093695b4b91",
+          "operator_layer": "agent_decision_context",
+          "runtime_surface": "decision_intake",
+          "source_context_schema": "agent_arena.market_context.v1"
+        },
+        "regime": {
+          "breakout_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_breakout_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "compression_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_compression_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "primary_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_primary_regime",
+            "status": "unavailable",
+            "value": null
+          },
+          "range_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_range_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "regime_confidence": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_regime_confidence",
+            "status": "unavailable",
+            "value": null
+          },
+          "trend_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_trend_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "reviewer_note": "Evidence/transparency context only. It is not a profitability, alpha, production, or execution claim.",
+        "risk_flags": [
+          "missing_source_fields:atr_pct_14,distance_from_ma_72_pct,ma_slope_72,rolling_range_pct_72,rolling_realized_vol_72",
+          "rsi14_unavailable",
+          "macd_unavailable",
+          "ema20_ema50_unavailable",
+          "source_quality:INSUFFICIENT_HISTORY"
+        ],
+        "schema_version": "agent_arena.agent_decision_context.v1",
+        "technical_indicators": {
+          "atr14": {
+            "note": "ATR14 is exposed as source ATR percentage when available.",
+            "source_field": "atr_pct_14",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema20": {
+            "note": "EMA20 was not present in MarketContextV1 source rows.",
+            "source_field": "ema20",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema50": {
+            "note": "EMA50 was not present in MarketContextV1 source rows.",
+            "source_field": "ema50",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_histogram": {
+            "note": "MACD histogram was not present in MarketContextV1 source rows.",
+            "source_field": "macd_histogram",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_line": {
+            "note": "MACD line was not present in MarketContextV1 source rows.",
+            "source_field": "macd_line",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_signal": {
+            "note": "MACD signal was not present in MarketContextV1 source rows.",
+            "source_field": "macd_signal",
+            "status": "unavailable",
+            "value": null
+          },
+          "momentum_bias": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "htf_15_trend_direction",
+            "status": "unavailable",
+            "value": null
+          },
+          "rsi14": {
+            "note": "RSI14 was not present in MarketContextV1 source rows.",
+            "source_field": "rsi14",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volume_regime": {
+            "note": "No rolling volume baseline was available in this source context.",
+            "source_field": "volume_regime",
+            "status": "unavailable",
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "sdk_momentum_agent",
+      "context_id": "ctx_f23868d5f71132fb377a50fd",
+      "action": "LONG",
+      "confidence": 0.62,
+      "target_exposure": 0.2,
+      "payload_hash": "sha256:27916f1e1f53981ce642cc2e713b85df4367f01585d0fbf653edbe57cdbb21e6",
+      "payload_hash_short": "sha256:27916f1e1f539...",
+      "created_at": "2026-05-18T09:05:03Z",
+      "ingested_at": "2026-05-18T09:05:03Z",
+      "agent_decision_context": {
+        "allowed_actions": [
+          "NO_TRADE",
+          "LONG",
+          "SHORT",
+          "CLOSE"
+        ],
+        "confidence": {
+          "note": null,
+          "source_field": "decision.confidence",
+          "status": "available",
+          "value": 0.62
+        },
+        "confidence_band": "moderate",
+        "context_id": "ctx_f23868d5f71132fb377a50fd",
+        "market_context": {
+          "observed_data": {
+            "candle_timestamp": "2026-01-29T11:45:00Z",
+            "close": "87701.7",
+            "data_quality_status": "INSUFFICIENT_HISTORY",
+            "high": "87758.0",
+            "low": "87690.6",
+            "missing_fields": [
+              "atr_pct_14",
+              "distance_from_ma_72_pct",
+              "ma_slope_72",
+              "rolling_range_pct_72",
+              "rolling_realized_vol_72"
+            ],
+            "open": "87751.8",
+            "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
+            "source_project": "trading_core",
+            "source_row_index": 4,
+            "symbol": "BTCUSDT",
+            "timeframe": "5m",
+            "volume": "142.595"
+          }
+        },
+        "no_lookahead_boundary": {
+          "boundary_note": "Decision context is bounded to the latest visible candle and metadata available at decision time.",
+          "context_boundary_hash": "sha256:cab4a65533fbd8ad17bc2a78bd810a48278830e95f7a4c2b3582a248560f7786",
+          "forbidden_future_access": true,
+          "latest_visible_candle_timestamp": "2026-01-29T11:45:00Z",
+          "replay_cutoff": "2026-01-29T11:45:00Z",
+          "replay_window_id": "market_context_fixture_v1.jsonl",
+          "round_id": "ctx_f23868d5f71132fb377a50fd",
+          "timestamp_boundary": "2026-01-29T11:45:00Z"
+        },
+        "operator_metadata": {
+          "context_fixture_path": "/Users/mapco/ai-lab/agent_arena/tests/fixtures/market_context_fixture_v1.jsonl",
+          "context_schema": "agent_arena.agent_decision_context.v1",
+          "decision_payload_hash": "sha256:27916f1e1f53981ce642cc2e713b85df4367f01585d0fbf653edbe57cdbb21e6",
+          "operator_layer": "agent_decision_context",
+          "runtime_surface": "decision_intake",
+          "source_context_schema": "agent_arena.market_context.v1"
+        },
+        "regime": {
+          "breakout_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_breakout_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "compression_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_compression_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "primary_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_primary_regime",
+            "status": "unavailable",
+            "value": null
+          },
+          "range_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_range_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "regime_confidence": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_regime_confidence",
+            "status": "unavailable",
+            "value": null
+          },
+          "trend_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_trend_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_label": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          }
+        },
+        "reviewer_note": "Evidence/transparency context only. It is not a profitability, alpha, production, or execution claim.",
+        "risk_flags": [
+          "missing_source_fields:atr_pct_14,distance_from_ma_72_pct,ma_slope_72,rolling_range_pct_72,rolling_realized_vol_72",
+          "rsi14_unavailable",
+          "macd_unavailable",
+          "ema20_ema50_unavailable",
+          "source_quality:INSUFFICIENT_HISTORY"
+        ],
+        "schema_version": "agent_arena.agent_decision_context.v1",
+        "technical_indicators": {
+          "atr14": {
+            "note": "ATR14 is exposed as source ATR percentage when available.",
+            "source_field": "atr_pct_14",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema20": {
+            "note": "EMA20 was not present in MarketContextV1 source rows.",
+            "source_field": "ema20",
+            "status": "unavailable",
+            "value": null
+          },
+          "ema50": {
+            "note": "EMA50 was not present in MarketContextV1 source rows.",
+            "source_field": "ema50",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_histogram": {
+            "note": "MACD histogram was not present in MarketContextV1 source rows.",
+            "source_field": "macd_histogram",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_line": {
+            "note": "MACD line was not present in MarketContextV1 source rows.",
+            "source_field": "macd_line",
+            "status": "unavailable",
+            "value": null
+          },
+          "macd_signal": {
+            "note": "MACD signal was not present in MarketContextV1 source rows.",
+            "source_field": "macd_signal",
+            "status": "unavailable",
+            "value": null
+          },
+          "momentum_bias": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "htf_15_trend_direction",
+            "status": "unavailable",
+            "value": null
+          },
+          "rsi14": {
+            "note": "RSI14 was not present in MarketContextV1 source rows.",
+            "source_field": "rsi14",
+            "status": "unavailable",
+            "value": null
+          },
+          "volatility_regime": {
+            "note": "Source did not contain a usable value.",
+            "source_field": "canonical_volatility_label",
+            "status": "unavailable",
+            "value": null
+          },
+          "volume_regime": {
+            "note": "No rolling volume baseline was available in this source context.",
+            "source_field": "volume_regime",
+            "status": "unavailable",
+            "value": null
+          }
+        }
+      }
     }
   ],
   "latest_round": {
-    "round_id": "round_cd92e836b91cf968",
-    "decision_count": 175,
-    "order_count": 175,
+    "round_id": "round_9bd19d17b4a4ed8d",
+    "decision_count": 380,
+    "order_count": 380,
     "fill_count": 2,
-    "pending_count": 104,
-    "generated_at": "2026-05-07T15:11:33Z"
+    "pending_count": 232,
+    "generated_at": "2026-05-18T09:06:38Z"
   },
   "replay_window": {
     "status": "READY",
@@ -231,40 +1222,42 @@
     "end_index": 24,
     "data_source_label": "Trading Core canonical market context",
     "source_path": "/Users/mapco/ai-lab/trading_core/runtime/features/canonical_research_features_with_macro_context_latest.jsonl",
-    "replay_decisions": 60,
-    "replay_fills": 2818,
-    "replay_leaderboard_rows": 3,
-    "replay_round_id": "round_573abdfeee67f547"
+    "replay_decisions": 140,
+    "replay_fills": 10338,
+    "replay_leaderboard_rows": 7,
+    "replay_round_id": "round_602e0b2c0fe0884c",
+    "decision_context_schema_version": null,
+    "latest_decision_context": null
   },
   "proof_layer": {
-    "round_id": "round_573abdfeee67f547",
-    "manifest_hash_full": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
-    "manifest_hash_short": "sha256:4f333b75ecd13...",
-    "previous_manifest_hash_full": "sha256:a8f8d691d17ed030d8b6e9a56734a53a6c80fd07ed4c8ecb84de1a056af96b91",
-    "previous_manifest_hash_short": "sha256:a8f8d691d17ed...",
+    "round_id": "round_602e0b2c0fe0884c",
+    "manifest_hash_full": "sha256:7337db185b6905978a387aef8024ce7c054419f5d384df5c51d81e6257f2440d",
+    "manifest_hash_short": "sha256:7337db185b690...",
+    "previous_manifest_hash_full": "sha256:6d09938d7180139b253019da14dadd929266bb3dfa134af4c771ba03da2ee3e3",
+    "previous_manifest_hash_short": "sha256:6d09938d71801...",
     "artifact_hashes": {
       "context_fixture_sha256": "sha256:9b863b82b84b4b57a70dc1197b2b566e986a84a105dfe7d1b0413119ebae1f54",
-      "decisions_sha256": "sha256:2c950b5f727005def45682beeca712d75847df9a71741508a69dd57a93157d27",
-      "orders_sha256": "sha256:ad04e74296455e6db9622e50b9544325e403dedda443baca45fcf3cb32f8bbd8",
-      "fills_sha256": "sha256:7dd751973d7250ab6f5f47fe3f9096953fa0e06b9e1f157b0ef476c20e928253",
-      "account_snapshots_sha256": "sha256:493bf6a542d95ebc09fcef8fd2a1f5b0a9dd0f9b4ad6fd1f2063d58f1b8432ba",
-      "agent_registry_sha256": "sha256:24449fd85e186596346e70f937d5023b2c70326c7ec9b6abca77508f8cf76577",
-      "leaderboard_sha256": "sha256:01cad87883e55cdbdfa05fd9c46e0e2a3d2a73ade0f73e02d0048dc0540de31d",
+      "decisions_sha256": "sha256:01bb0ef8278bfc7b5abeea45f789c9652ad5713da2015f23f3a4eab3b3987a79",
+      "orders_sha256": "sha256:ee75eb1f22c52234938e27d718c9eee041fe3ab272871b4f13905a894ec66534",
+      "fills_sha256": "sha256:6bcb93f5b63c0feb845d2ebcf35fc3b34ec19058df8c237a1e8ea8ee88a01336",
+      "account_snapshots_sha256": "sha256:9935e9d52348a92ef60cb12ca422b33a29ad93d4b4dbd760104cdadd5c1f8494",
+      "agent_registry_sha256": "sha256:22addd693558d5fef8a7692c003279ccf1356ed49dcafc81810d27756e9ecd6f",
+      "leaderboard_sha256": "sha256:3327f9a5a67602b7158618100f909a3520dda2c6ec57a266898f334b2a19c5a2",
       "config_sha256": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     }
   },
   "manifest_chain": {
     "status": "PASS",
-    "entry_count": 64,
-    "latest_round_manifest_hash": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
-    "latest_round_manifest_hash_short": "sha256:4f333b75ecd13...",
+    "entry_count": 166,
+    "latest_round_manifest_hash": "sha256:7337db185b6905978a387aef8024ce7c054419f5d384df5c51d81e6257f2440d",
+    "latest_round_manifest_hash_short": "sha256:7337db185b690...",
     "errors": []
   },
   "sdk_status": {
     "status": "READY",
     "demo_result_present": true,
     "last_demo_status": "OK",
-    "last_demo_round_id": "round_cd92e836b91cf968"
+    "last_demo_round_id": "round_da92dc56dbc675d0"
   },
   "api_status": {
     "status": "LOCAL_BOUNDARY_READY",
@@ -274,13 +1267,17 @@
   },
   "keeta_anchor_preview": {
     "keeta_anchor_status": "READY",
-    "latest_anchor_payload_hash": "sha256:fcad9bb1e4010d134e10482b4be6da070547a376e24bf017cfe22161fef89c4e",
+    "latest_anchor_payload_hash": "sha256:23b852e03230448fa79f8e7290d2964b6e513f5c904713cd82aa4e73c2b1e646",
     "tx_status": "NOT_SUBMITTED",
     "bridge_status": "READY",
-    "bridge_payload_hash": "sha256:cc65a66358bb07e563da709aaa1d3b049b737327675fc2db878b8b9060f56b8e",
+    "bridge_payload_hash": "sha256:4490b4b900a6da2e5d2a553be4070abda640b594e8a625c85c7e78e496f170fe",
     "dry_run_status": "DRY_RUN_OK",
     "submit_status": "SUBMISSION_DISABLED_BY_DEFAULT",
-    "note": "SDK bridge present, submission disabled by default"
+    "sdk_introspection_status": "INTROSPECTION_PARTIAL",
+    "testnet_submit_status": "TESTNET_SUBMIT_OK",
+    "tx_hash": null,
+    "submit_mode": "metadata_set_info",
+    "note": "SDK bridge present; submission disabled by default unless guarded submit is explicitly enabled. Last guarded submit status: TESTNET_SUBMIT_OK."
   },
   "token_economy_preview": {
     "schema_version": "agent_arena.token_utility.v1",
@@ -368,7 +1365,7 @@
       "This is local simulation metadata/spec only.",
       "Copytrading eligibility is future-only and requires verified history, low violations, stable drawdown, minimum stake, and reputation."
     ],
-    "generated_at": "2026-05-07T15:11:46Z",
+    "generated_at": "2026-05-18T09:08:09Z",
     "sample_stakes": [
       {
         "agent_id": "sdk_no_trade_agent",
@@ -388,6 +1385,34 @@
         "agent_id": "sdk_contrarian_agent",
         "simulated_anvi_stake": 40.0,
         "stake_tier": "RANKED",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_risk_monk_agent",
+        "simulated_anvi_stake": 30.0,
+        "stake_tier": "BEGINNER",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_trend_rider_agent",
+        "simulated_anvi_stake": 45.0,
+        "stake_tier": "RANKED",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_volatility_guard_agent",
+        "simulated_anvi_stake": 35.0,
+        "stake_tier": "BEGINNER",
+        "stake_status": "SIMULATED_ONLY",
+        "not_real_token": true
+      },
+      {
+        "agent_id": "sdk_range_fade_agent",
+        "simulated_anvi_stake": 35.0,
+        "stake_tier": "BEGINNER",
         "stake_status": "SIMULATED_ONLY",
         "not_real_token": true
       }
@@ -446,6 +1471,66 @@
           "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
         ],
         "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_risk_monk_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_trend_rider_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_volatility_guard_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
+      },
+      {
+        "agent_id": "sdk_range_fade_agent",
+        "eligible_tournaments": [
+          "BEGINNER",
+          "RANKED",
+          "ELITE"
+        ],
+        "reasons": [
+          "eligible BEGINNER: simulated stake >= small entry concept",
+          "eligible RANKED: active + simulated stake + replay leaderboard presence",
+          "eligible ELITE: low drawdown discipline in replay preview",
+          "CHAMPIONSHIP unavailable in prototype (qualification/invite only)."
+        ],
+        "simulated_only": true
       }
     ],
     "simulated_reward_categories": [
@@ -462,9 +1547,9 @@
     "top_profiles": [
       {
         "rank": 1,
-        "agent_id": "sdk_no_trade_agent",
-        "display_name": "SDK No Trade Agent",
-        "reputation_score": 61.55,
+        "agent_id": "sdk_trend_rider_agent",
+        "display_name": "SDK Trend Rider Agent",
+        "reputation_score": 64.455029,
         "reputation_tier": "CONSISTENT",
         "badges": [
           "Registered Agent",
@@ -479,6 +1564,7 @@
           "reputation is v0/local only",
           "simulated stake only",
           "no_trade behavior dominates",
+          "negative PnL",
           "not enough completed rounds"
         ]
       },
@@ -486,7 +1572,7 @@
         "rank": 2,
         "agent_id": "sdk_momentum_agent",
         "display_name": "SDK Momentum Agent",
-        "reputation_score": 59.366792,
+        "reputation_score": 60.345671,
         "reputation_tier": "CONSISTENT",
         "badges": [
           "Registered Agent",
@@ -508,7 +1594,7 @@
         "rank": 3,
         "agent_id": "sdk_contrarian_agent",
         "display_name": "SDK Contrarian Agent",
-        "reputation_score": 53.434403,
+        "reputation_score": 54.738411,
         "reputation_tier": "VERIFIED",
         "badges": [
           "Registered Agent",
@@ -527,37 +1613,151 @@
       },
       {
         "rank": 4,
-        "agent_id": "sample_agent_long",
-        "display_name": "Sample Agent Long",
-        "reputation_score": 0.0,
-        "reputation_tier": "UNRANKED",
+        "agent_id": "sdk_no_trade_agent",
+        "display_name": "SDK No Trade Agent",
+        "reputation_score": 52.0,
+        "reputation_tier": "VERIFIED",
         "badges": [
           "Registered Agent",
+          "Replay Participant",
+          "SDK Connected",
+          "Staked Agent",
+          "Capital Preservation",
+          "Low Drawdown",
+          "Tournament Eligible",
           "Needs More Data"
         ],
         "warnings": [
-          "not enough completed rounds",
-          "reputation is v0/local only"
+          "reputation is v0/local only",
+          "simulated stake only",
+          "no_trade behavior dominates",
+          "insufficient trading activity",
+          "not enough completed rounds"
         ]
       },
       {
         "rank": 5,
-        "agent_id": "sample_agent_no_trade",
-        "display_name": "Sample Agent No Trade",
-        "reputation_score": 0.0,
-        "reputation_tier": "UNRANKED",
+        "agent_id": "sdk_range_fade_agent",
+        "display_name": "SDK Range Fade Agent",
+        "reputation_score": 52.0,
+        "reputation_tier": "VERIFIED",
         "badges": [
           "Registered Agent",
+          "Replay Participant",
+          "SDK Connected",
+          "Staked Agent",
+          "Capital Preservation",
+          "Low Drawdown",
+          "Tournament Eligible",
           "Needs More Data"
         ],
         "warnings": [
-          "not enough completed rounds",
-          "reputation is v0/local only"
+          "reputation is v0/local only",
+          "simulated stake only",
+          "no_trade behavior dominates",
+          "insufficient trading activity",
+          "not enough completed rounds"
         ]
       }
     ],
     "note": "Local deterministic reputation v0 only."
   },
+  "activity_aware_leaderboard": {
+    "ranking_key": "activity_adjusted_score",
+    "minimum_fill_count": 1,
+    "minimum_trade_activity_rate": 0.05,
+    "top_trading_agents": [
+      {
+        "rank": 1,
+        "agent_id": "sample_agent_short",
+        "display_name": "Sample Agent Short",
+        "score": -0.013200440044012232,
+        "score_label": "-0.0132",
+        "activity_adjusted_score": 0.33679955995598776,
+        "activity_adjusted_score_label": "0.3368",
+        "final_equity": 9999.339977997799,
+        "final_equity_label": "$9999.34",
+        "net_pnl_pct": -0.006600220022010034,
+        "decision_count": 1,
+        "fill_count": 1,
+        "trade_count": 1,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "minimum_activity_warning": "",
+        "activity_labels": [],
+        "is_trading_activity_eligible": true,
+        "strategy_label": "short_bias",
+        "status": "ACTIVE"
+      },
+      {
+        "rank": 2,
+        "agent_id": "sample_agent_long",
+        "display_name": "Sample Agent Long",
+        "score": -0.01499950004999673,
+        "score_label": "-0.0150",
+        "activity_adjusted_score": 0.33500049995000325,
+        "activity_adjusted_score_label": "0.3350",
+        "final_equity": 9999.2500249975,
+        "final_equity_label": "$9999.25",
+        "net_pnl_pct": -0.00749975002499923,
+        "decision_count": 1,
+        "fill_count": 1,
+        "trade_count": 1,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "minimum_activity_warning": "",
+        "activity_labels": [],
+        "is_trading_activity_eligible": true,
+        "strategy_label": "long_bias",
+        "status": "ACTIVE"
+      }
+    ],
+    "note": "No-trade behavior can indicate capital preservation but is not considered a trading winner without activity."
+  },
+  "demo_agent_strategies": [
+    {
+      "agent_id": "sdk_no_trade_agent",
+      "display_name": "SDK No Trade Agent",
+      "strategy_label": "sdk_no_trade_example",
+      "strategy_description": ""
+    },
+    {
+      "agent_id": "sdk_momentum_agent",
+      "display_name": "SDK Momentum Agent",
+      "strategy_label": "sdk_momentum_example",
+      "strategy_description": ""
+    },
+    {
+      "agent_id": "sdk_contrarian_agent",
+      "display_name": "SDK Contrarian Agent",
+      "strategy_label": "sdk_contrarian_example",
+      "strategy_description": ""
+    },
+    {
+      "agent_id": "sdk_risk_monk_agent",
+      "display_name": "SDK Risk Monk Agent",
+      "strategy_label": "Risk Monk",
+      "strategy_description": "Rare trader that prioritizes cleaner and lower-volatility contexts."
+    },
+    {
+      "agent_id": "sdk_trend_rider_agent",
+      "display_name": "SDK Trend Rider Agent",
+      "strategy_label": "Trend Rider",
+      "strategy_description": "Trend-follow demo agent with directional bias under alignment."
+    },
+    {
+      "agent_id": "sdk_volatility_guard_agent",
+      "display_name": "SDK Volatility Guard Agent",
+      "strategy_label": "Volatility Guard",
+      "strategy_description": "Volatility-aware trend participant that abstains in high-volatility regimes."
+    },
+    {
+      "agent_id": "sdk_range_fade_agent",
+      "display_name": "SDK Range Fade Agent",
+      "strategy_label": "Range Fade",
+      "strategy_description": "Range context mean-reversion demo agent with abstain fallback."
+    }
+  ],
   "roadmap_status": {
     "done": [
       "MarketContextV1",
@@ -584,70 +1784,101 @@
     "No production auth in API boundary."
   ],
   "hero_metrics": {
-    "agents_active": 6,
-    "latest_round_id": "round_cd92e836b91cf968",
+    "agents_active": 10,
+    "latest_round_id": "round_9bd19d17b4a4ed8d",
     "manifest_chain_status": "PASS",
     "leaderboard_rows": 6
   },
   "arena_preview": {
     "mode_label": "Signal Arena v1",
-    "round_label": "Round round_cd92e836b91cf968",
-    "decisions_logged_label": "176",
+    "round_label": "Round round_9bd19d17b4a4ed8d",
+    "decisions_logged_label": "380",
     "replay_window_label": "25 rows",
-    "replay_round_label": "round_573abdfeee67f547"
+    "replay_round_label": "round_602e0b2c0fe0884c"
   },
   "leaderboard_preview": {
     "top_3": [
       {
         "rank": 1,
-        "agent_id": "sample_agent_no_trade",
-        "display_name": "Sample Agent No Trade",
-        "score": 0.0,
-        "score_label": "0.0000",
-        "final_equity": 10000.0,
-        "final_equity_label": "$10000.00",
-        "net_pnl_pct": 0.0,
-        "fill_count": 0,
-        "trade_count": 0,
+        "agent_id": "sample_agent_short",
+        "display_name": "Sample Agent Short",
+        "score": -0.013200440044012232,
+        "score_label": "-0.0132",
+        "activity_adjusted_score": 0.33679955995598776,
+        "activity_adjusted_score_label": "0.3368",
+        "final_equity": 9999.339977997799,
+        "final_equity_label": "$9999.34",
+        "net_pnl_pct": -0.006600220022010034,
+        "decision_count": 1,
+        "fill_count": 1,
+        "trade_count": 1,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "minimum_activity_warning": "",
+        "activity_labels": [],
+        "is_trading_activity_eligible": true,
+        "strategy_label": "short_bias",
         "status": "ACTIVE"
       },
       {
         "rank": 2,
-        "agent_id": "sdk_contrarian_agent",
-        "display_name": "SDK Contrarian Agent",
-        "score": 0.0,
-        "score_label": "0.0000",
-        "final_equity": 10000.0,
-        "final_equity_label": "$10000.00",
-        "net_pnl_pct": 0.0,
-        "fill_count": 0,
-        "trade_count": 0,
+        "agent_id": "sample_agent_long",
+        "display_name": "Sample Agent Long",
+        "score": -0.01499950004999673,
+        "score_label": "-0.0150",
+        "activity_adjusted_score": 0.33500049995000325,
+        "activity_adjusted_score_label": "0.3350",
+        "final_equity": 9999.2500249975,
+        "final_equity_label": "$9999.25",
+        "net_pnl_pct": -0.00749975002499923,
+        "decision_count": 1,
+        "fill_count": 1,
+        "trade_count": 1,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "minimum_activity_warning": "",
+        "activity_labels": [],
+        "is_trading_activity_eligible": true,
+        "strategy_label": "long_bias",
         "status": "ACTIVE"
       },
       {
         "rank": 3,
-        "agent_id": "sdk_momentum_agent",
-        "display_name": "SDK Momentum Agent",
+        "agent_id": "sample_agent_no_trade",
+        "display_name": "Sample Agent No Trade",
         "score": 0.0,
         "score_label": "0.0000",
+        "activity_adjusted_score": 0.0,
+        "activity_adjusted_score_label": "0.0000",
         "final_equity": 10000.0,
         "final_equity_label": "$10000.00",
         "net_pnl_pct": 0.0,
+        "decision_count": 1,
         "fill_count": 0,
         "trade_count": 0,
+        "trade_activity_rate": 0.0,
+        "no_trade_rate": 1.0,
+        "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+        "activity_labels": [
+          "CAPITAL_PRESERVATION",
+          "INSUFFICIENT_ACTIVITY",
+          "NOT_A_TRADING_WINNER"
+        ],
+        "is_trading_activity_eligible": false,
+        "strategy_label": "abstain",
         "status": "ACTIVE"
       }
     ],
     "row_count": 6
   },
   "proof_preview": {
-    "manifest_hash_full": "sha256:4f333b75ecd13b60864441d5622cb273eaf4a0df4f88f7aafc199dacf6d69523",
-    "manifest_hash_short": "sha256:4f333b75ecd13...",
+    "manifest_hash_full": "sha256:7337db185b6905978a387aef8024ce7c054419f5d384df5c51d81e6257f2440d",
+    "manifest_hash_short": "sha256:7337db185b690...",
     "chain_status": "PASS"
   },
   "sdk_preview": {
     "status": "READY",
-    "last_demo_round_id": "round_cd92e836b91cf968",
+    "last_demo_round_id": "round_da92dc56dbc675d0",
     "bring_your_own_agent": true
   },
   "token_preview": {

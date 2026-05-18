@@ -40,6 +40,8 @@ def build_dashboard_state(
     replay_round_result_path: Path | None = None,
     keeta_anchor_event_path: Path | None = None,
     keeta_bridge_dry_run_path: Path | None = None,
+    keeta_sdk_introspection_path: Path | None = None,
+    keeta_testnet_submit_path: Path | None = None,
     token_utility_spec_path: Path | None = None,
     token_stakes_preview_path: Path | None = None,
     tournament_preview_path: Path | None = None,
@@ -63,6 +65,8 @@ def build_dashboard_state(
     replay_round = _load_json(replay_round_result_path) if replay_round_result_path and replay_round_result_path.exists() else {}
     keeta_anchor = _load_json(keeta_anchor_event_path) if keeta_anchor_event_path and keeta_anchor_event_path.exists() else {}
     keeta_bridge = _load_json(keeta_bridge_dry_run_path) if keeta_bridge_dry_run_path and keeta_bridge_dry_run_path.exists() else {}
+    keeta_sdk_introspection = _load_json(keeta_sdk_introspection_path) if keeta_sdk_introspection_path and keeta_sdk_introspection_path.exists() else {}
+    keeta_testnet_submit = _load_json(keeta_testnet_submit_path) if keeta_testnet_submit_path and keeta_testnet_submit_path.exists() else {}
     token_spec = _load_json(token_utility_spec_path) if token_utility_spec_path and token_utility_spec_path.exists() else {}
     token_stakes = _load_json(token_stakes_preview_path) if token_stakes_preview_path and token_stakes_preview_path.exists() else {}
     tournament_preview = _load_json(tournament_preview_path) if tournament_preview_path and tournament_preview_path.exists() else {}
@@ -77,6 +81,8 @@ def build_dashboard_state(
             "display_name": row["display_name"],
             "status": row["status"],
             "mode": row["mode"],
+            "strategy_label": str((row.get("metadata") or {}).get("strategy_label") or (row.get("metadata") or {}).get("strategy_hint") or "UNKNOWN"),
+            "strategy_description": str((row.get("metadata") or {}).get("strategy_description") or ""),
             "starting_equity": row["starting_equity"],
             "max_exposure": row["max_exposure"],
             "max_drawdown": row["max_drawdown"],
@@ -91,11 +97,20 @@ def build_dashboard_state(
             "display_name": row["display_name"],
             "score": row["score"],
             "score_label": f"{row['score']:.4f}",
+            "activity_adjusted_score": row.get("activity_adjusted_score", row["score"]),
+            "activity_adjusted_score_label": f"{float(row.get('activity_adjusted_score', row['score'])):.4f}",
             "final_equity": row["final_equity"],
             "final_equity_label": f"${row['final_equity']:.2f}",
             "net_pnl_pct": row["net_pnl_pct"],
+            "decision_count": row.get("decision_count"),
             "fill_count": row["fill_count"],
             "trade_count": row["trade_count"],
+            "trade_activity_rate": row.get("trade_activity_rate"),
+            "no_trade_rate": row.get("no_trade_rate"),
+            "minimum_activity_warning": row.get("minimum_activity_warning"),
+            "activity_labels": row.get("activity_labels", []),
+            "is_trading_activity_eligible": row.get("is_trading_activity_eligible", True),
+            "strategy_label": row.get("strategy_label"),
             "status": "ACTIVE",
         }
         for row in leaderboard_payload.get("rows", [])
@@ -114,6 +129,7 @@ def build_dashboard_state(
                 "payload_hash_short": _short_hash(d.get("payload_hash")),
                 "created_at": d.get("created_at"),
                 "ingested_at": row.get("ingested_at"),
+                "agent_decision_context": row.get("agent_decision_context"),
             }
         )
 
@@ -202,6 +218,7 @@ def build_dashboard_state(
             "replay_rows": replay_meta.get("row_count_written", 0),
             "replay_decisions": len(replay_decision_rows),
             "replay_fills": len(replay_fill_rows),
+            "activity_aware_scoring": True,
         },
         "agents": agents,
         "leaderboard": leaderboard,
@@ -227,6 +244,10 @@ def build_dashboard_state(
             "replay_fills": len(replay_fill_rows),
             "replay_leaderboard_rows": len(replay_lb.get("rows", [])) if replay_lb else 0,
             "replay_round_id": replay_round.get("round_id"),
+            "decision_context_schema_version": replay_round.get("decision_context_schema_version"),
+            "latest_decision_context": ((replay_round.get("decisions") or [{}])[-1]).get("agent_decision_context")
+            if replay_round.get("decisions")
+            else None,
         },
         "proof_layer": proof_layer,
         "manifest_chain": {
@@ -246,7 +267,18 @@ def build_dashboard_state(
             "bridge_payload_hash": keeta_bridge.get("bridge_payload_hash"),
             "dry_run_status": keeta_bridge.get("dry_run_status", "NOT_RUN"),
             "submit_status": keeta_bridge.get("submit_status", "SUBMISSION_DISABLED_BY_DEFAULT"),
-            "note": "SDK bridge present, submission disabled by default",
+            "sdk_introspection_status": keeta_sdk_introspection.get("status", "NOT_RUN"),
+            "testnet_submit_status": keeta_testnet_submit.get("submit_status", "NOT_RUN"),
+            "tx_hash": keeta_testnet_submit.get("tx_hash"),
+            "submit_mode": keeta_testnet_submit.get("mode", "pending"),
+            "note": (
+                "SDK bridge present; submission disabled by default unless guarded submit is explicitly enabled."
+                + (
+                    f" Last guarded submit status: {keeta_testnet_submit.get('submit_status')}."
+                    if keeta_testnet_submit
+                    else " No guarded submit artifact found yet."
+                )
+            ),
         },
         "token_economy_preview": token_economy_preview,
         "tournament_preview": {
@@ -272,6 +304,27 @@ def build_dashboard_state(
             ],
             "note": "Local deterministic reputation v0 only.",
         },
+        "activity_aware_leaderboard": {
+            "ranking_key": "activity_adjusted_score",
+            "minimum_fill_count": leaderboard_payload.get("minimum_fill_count"),
+            "minimum_trade_activity_rate": leaderboard_payload.get("minimum_trade_activity_rate"),
+            "top_trading_agents": [
+                row
+                for row in leaderboard[:5]
+                if row.get("is_trading_activity_eligible", False)
+            ],
+            "note": "No-trade behavior can indicate capital preservation but is not considered a trading winner without activity.",
+        },
+        "demo_agent_strategies": [
+            {
+                "agent_id": row["agent_id"],
+                "display_name": row["display_name"],
+                "strategy_label": row.get("strategy_label"),
+                "strategy_description": row.get("strategy_description"),
+            }
+            for row in agents
+            if str(row.get("agent_id", "")).startswith("sdk_")
+        ],
         "roadmap_status": roadmap_status,
         "disclaimers": [
             "Local-only prototype. No live trading.",

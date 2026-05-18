@@ -49,22 +49,61 @@ npm run build
 
 ## Testnet Submit Guardrails
 
-`npm run submit:testnet` is a guarded placeholder and requires all of:
+`npm run submit:testnet` is guarded and requires all of:
 
 - `ANVIANTA_KEETA_ENABLE_SUBMIT=true`
 - `ANVIANTA_KEETA_TESTNET_SEED_PLACEHOLDER`
 - `ANVIANTA_KEETA_NETWORK=test`
 
-If any are missing, it fails safely with a clear error.
+Optional:
 
-Current submit status intentionally returns:
+- `ANVIANTA_KEETA_ANCHOR_MODE`
+- `ANVIANTA_KEETA_RECIPIENT` (required when `ANVIANTA_KEETA_ANCHOR_MODE=test_send_reference`)
 
-- `SUBMIT_NOT_IMPLEMENTED_SDK_METHOD_PENDING`
+If guards are missing, submit fails safely with a clear error.
 
-Rationale:
+## SDK Introspection
 
-- exact anchor transaction method must be confirmed from official Keeta SDK docs/examples before any real submission path is enabled.
-- no fake or invented SDK submit method is used.
+Run:
+
+```bash
+cd /Users/mapco/ai-lab/agent_arena/keeta_bridge
+npm run introspect
+```
+
+Outputs:
+
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_sdk_introspection_v1.json`
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_sdk_introspection_report.md`
+
+## Submit Modes
+
+1. `metadata_set_info` (primary when available):
+   - Uses official `UserClient.setInfo(...)` metadata write with compact anchor reference payload.
+2. `test_send_reference` (explicit fallback only):
+   - Uses official `UserClient.send(...)` and is labeled reference-only, not true data anchoring.
+3. pending:
+   - Returns `SUBMIT_NOT_IMPLEMENTED_SDK_METHOD_PENDING` when no safe official path is confirmed for current mode/capabilities.
+
+Submit output (if attempted) is written to:
+
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_testnet_submit_result_v1.json`
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_testnet_submit_report.md`
+
+## API
+
+- `POST /keeta/bridge/dry-run`
+- `GET /keeta/bridge/dry-run/latest`
+- `GET /keeta/sdk/introspection/latest`
+
+Submit policy:
+
+- No API submit endpoint.
+- Manual CLI executor is the only submit boundary.
+
+## Discovery Notes
+
+- `/Users/mapco/ai-lab/agent_arena/docs/KEETA_TESTNET_SUBMIT_DISCOVERY.md`
 
 ## Security / Safety
 

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 -m scripts.run_full_demo "$@"
+if [[ -x ".venv/bin/python" ]]; then
+  exec .venv/bin/python -m scripts.run_full_demo "$@"
+fi
+exec python3 -m scripts.run_full_demo "$@"

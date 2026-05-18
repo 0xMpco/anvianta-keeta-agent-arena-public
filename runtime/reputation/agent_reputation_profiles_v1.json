@@ -1,29 +1,35 @@
 {
   "schema_version": "agent_arena.reputation_profiles.v1",
-  "generated_at": "2026-05-07T15:11:47Z",
+  "generated_at": "2026-05-18T09:08:09Z",
   "status": "LOCAL_V0_ONLY",
   "profiles": [
     {
       "schema_version": "agent_arena.reputation.v1",
-      "agent_id": "sdk_no_trade_agent",
-      "display_name": "SDK No Trade Agent",
-      "reputation_score": 61.55,
+      "agent_id": "sdk_trend_rider_agent",
+      "display_name": "SDK Trend Rider Agent",
+      "reputation_score": 64.455029,
       "reputation_tier": "CONSISTENT",
-      "performance_score": 50.0,
-      "risk_score": 80.0,
-      "consistency_score": 55.0,
-      "stake_support_score": 6.25,
+      "performance_score": 49.658781,
+      "risk_score": 76.394312,
+      "consistency_score": 49.8,
+      "stake_support_score": 11.25,
       "tournament_score": 18.0,
       "violation_penalty": 0.0,
       "completed_rounds": 1,
       "replay_stats": {
         "present_in_replay_leaderboard": true,
-        "net_pnl_pct": 0.0,
-        "max_drawdown_pct": 0.0,
-        "fill_count": 0,
-        "trade_count": 0,
+        "net_pnl_pct": -0.007337852529726661,
+        "max_drawdown_pct": 0.030047397362781163,
+        "fill_count": 6,
+        "trade_count": 6,
+        "decision_count": 20,
+        "trade_activity_rate": 0.3,
+        "no_trade_rate": 0.7,
+        "activity_adjusted_score": -0.0023852498925078236,
         "pending_orders": 0,
-        "no_action_count": 20
+        "no_action_count": 14,
+        "minimum_activity_warning": "",
+        "activity_labels": []
       },
       "badges": [
         "Registered Agent",
@@ -38,9 +44,10 @@
         "reputation is v0/local only",
         "simulated stake only",
         "no_trade behavior dominates",
+        "negative PnL",
         "not enough completed rounds"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and cannot override poor performance."
@@ -50,23 +57,29 @@
       "schema_version": "agent_arena.reputation.v1",
       "agent_id": "sdk_momentum_agent",
       "display_name": "SDK Momentum Agent",
-      "reputation_score": 59.366792,
+      "reputation_score": 60.345671,
       "reputation_tier": "CONSISTENT",
-      "performance_score": 38.929444,
-      "risk_score": 63.394166,
-      "consistency_score": 71.0,
+      "performance_score": 45.722026,
+      "risk_score": 63.083039,
+      "consistency_score": 61.0,
       "stake_support_score": 10.0,
       "tournament_score": 18.0,
       "violation_penalty": 0.0,
       "completed_rounds": 1,
       "replay_stats": {
         "present_in_replay_leaderboard": true,
-        "net_pnl_pct": -0.13838194617059343,
-        "max_drawdown_pct": 0.1383819461705935,
+        "net_pnl_pct": -0.14097467517671247,
+        "max_drawdown_pct": 0.14097467517671222,
         "fill_count": 20,
         "trade_count": 20,
+        "decision_count": 20,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "activity_adjusted_score": 0.06805064964657526,
         "pending_orders": 0,
-        "no_action_count": 0
+        "no_action_count": 0,
+        "minimum_activity_warning": "",
+        "activity_labels": []
       },
       "badges": [
         "Registered Agent",
@@ -83,7 +96,7 @@
         "negative PnL",
         "not enough completed rounds"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and cannot override poor performance."
@@ -93,23 +106,29 @@
       "schema_version": "agent_arena.reputation.v1",
       "agent_id": "sdk_contrarian_agent",
       "display_name": "SDK Contrarian Agent",
-      "reputation_score": 53.434403,
+      "reputation_score": 54.738411,
       "reputation_tier": "VERIFIED",
-      "performance_score": 31.73867,
-      "risk_score": 52.608006,
-      "consistency_score": 71.0,
+      "performance_score": 38.925347,
+      "risk_score": 52.88802,
+      "consistency_score": 61.0,
       "stake_support_score": 10.0,
       "tournament_score": 18.0,
       "violation_penalty": 0.0,
       "completed_rounds": 1,
       "replay_stats": {
         "present_in_replay_leaderboard": true,
-        "net_pnl_pct": -0.228266620733375,
-        "max_drawdown_pct": 0.22826662073338386,
+        "net_pnl_pct": -0.225933164627877,
+        "max_drawdown_pct": 0.225933164627877,
         "fill_count": 20,
         "trade_count": 20,
+        "decision_count": 20,
+        "trade_activity_rate": 1.0,
+        "no_trade_rate": 0.0,
+        "activity_adjusted_score": -0.101866329255754,
         "pending_orders": 0,
-        "no_action_count": 0
+        "no_action_count": 0,
+        "minimum_activity_warning": "",
+        "activity_labels": []
       },
       "badges": [
         "Registered Agent",
@@ -125,7 +144,227 @@
         "negative PnL",
         "not enough completed rounds"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
+      "disclaimers": [
+        "Local deterministic reputation v0 only.",
+        "Stake support is capped and cannot override poor performance."
+      ]
+    },
+    {
+      "schema_version": "agent_arena.reputation.v1",
+      "agent_id": "sdk_no_trade_agent",
+      "display_name": "SDK No Trade Agent",
+      "reputation_score": 52.0,
+      "reputation_tier": "VERIFIED",
+      "performance_score": 50.0,
+      "risk_score": 80.0,
+      "consistency_score": 35.0,
+      "stake_support_score": 6.25,
+      "tournament_score": 18.0,
+      "violation_penalty": 0.0,
+      "completed_rounds": 1,
+      "replay_stats": {
+        "present_in_replay_leaderboard": true,
+        "net_pnl_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "decision_count": 20,
+        "trade_activity_rate": 0.0,
+        "no_trade_rate": 1.0,
+        "activity_adjusted_score": 0.0,
+        "pending_orders": 0,
+        "no_action_count": 20,
+        "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+        "activity_labels": [
+          "CAPITAL_PRESERVATION",
+          "INSUFFICIENT_ACTIVITY",
+          "NOT_A_TRADING_WINNER"
+        ]
+      },
+      "badges": [
+        "Registered Agent",
+        "Replay Participant",
+        "SDK Connected",
+        "Staked Agent",
+        "Capital Preservation",
+        "Low Drawdown",
+        "Tournament Eligible",
+        "Needs More Data"
+      ],
+      "warnings": [
+        "reputation is v0/local only",
+        "simulated stake only",
+        "no_trade behavior dominates",
+        "insufficient trading activity",
+        "not enough completed rounds"
+      ],
+      "generated_at": "2026-05-18T09:08:09Z",
+      "disclaimers": [
+        "Local deterministic reputation v0 only.",
+        "Stake support is capped and cannot override poor performance."
+      ]
+    },
+    {
+      "schema_version": "agent_arena.reputation.v1",
+      "agent_id": "sdk_range_fade_agent",
+      "display_name": "SDK Range Fade Agent",
+      "reputation_score": 52.0,
+      "reputation_tier": "VERIFIED",
+      "performance_score": 50.0,
+      "risk_score": 80.0,
+      "consistency_score": 35.0,
+      "stake_support_score": 8.75,
+      "tournament_score": 18.0,
+      "violation_penalty": 0.0,
+      "completed_rounds": 1,
+      "replay_stats": {
+        "present_in_replay_leaderboard": true,
+        "net_pnl_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "decision_count": 20,
+        "trade_activity_rate": 0.0,
+        "no_trade_rate": 1.0,
+        "activity_adjusted_score": 0.0,
+        "pending_orders": 0,
+        "no_action_count": 20,
+        "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+        "activity_labels": [
+          "CAPITAL_PRESERVATION",
+          "INSUFFICIENT_ACTIVITY",
+          "NOT_A_TRADING_WINNER"
+        ]
+      },
+      "badges": [
+        "Registered Agent",
+        "Replay Participant",
+        "SDK Connected",
+        "Staked Agent",
+        "Capital Preservation",
+        "Low Drawdown",
+        "Tournament Eligible",
+        "Needs More Data"
+      ],
+      "warnings": [
+        "reputation is v0/local only",
+        "simulated stake only",
+        "no_trade behavior dominates",
+        "insufficient trading activity",
+        "not enough completed rounds"
+      ],
+      "generated_at": "2026-05-18T09:08:09Z",
+      "disclaimers": [
+        "Local deterministic reputation v0 only.",
+        "Stake support is capped and cannot override poor performance."
+      ]
+    },
+    {
+      "schema_version": "agent_arena.reputation.v1",
+      "agent_id": "sdk_risk_monk_agent",
+      "display_name": "SDK Risk Monk Agent",
+      "reputation_score": 52.0,
+      "reputation_tier": "VERIFIED",
+      "performance_score": 50.0,
+      "risk_score": 80.0,
+      "consistency_score": 35.0,
+      "stake_support_score": 7.5,
+      "tournament_score": 18.0,
+      "violation_penalty": 0.0,
+      "completed_rounds": 1,
+      "replay_stats": {
+        "present_in_replay_leaderboard": true,
+        "net_pnl_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "decision_count": 20,
+        "trade_activity_rate": 0.0,
+        "no_trade_rate": 1.0,
+        "activity_adjusted_score": 0.0,
+        "pending_orders": 0,
+        "no_action_count": 20,
+        "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+        "activity_labels": [
+          "CAPITAL_PRESERVATION",
+          "INSUFFICIENT_ACTIVITY",
+          "NOT_A_TRADING_WINNER"
+        ]
+      },
+      "badges": [
+        "Registered Agent",
+        "Replay Participant",
+        "SDK Connected",
+        "Staked Agent",
+        "Capital Preservation",
+        "Low Drawdown",
+        "Tournament Eligible",
+        "Needs More Data"
+      ],
+      "warnings": [
+        "reputation is v0/local only",
+        "simulated stake only",
+        "no_trade behavior dominates",
+        "insufficient trading activity",
+        "not enough completed rounds"
+      ],
+      "generated_at": "2026-05-18T09:08:09Z",
+      "disclaimers": [
+        "Local deterministic reputation v0 only.",
+        "Stake support is capped and cannot override poor performance."
+      ]
+    },
+    {
+      "schema_version": "agent_arena.reputation.v1",
+      "agent_id": "sdk_volatility_guard_agent",
+      "display_name": "SDK Volatility Guard Agent",
+      "reputation_score": 52.0,
+      "reputation_tier": "VERIFIED",
+      "performance_score": 50.0,
+      "risk_score": 80.0,
+      "consistency_score": 35.0,
+      "stake_support_score": 8.75,
+      "tournament_score": 18.0,
+      "violation_penalty": 0.0,
+      "completed_rounds": 1,
+      "replay_stats": {
+        "present_in_replay_leaderboard": true,
+        "net_pnl_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "fill_count": 0,
+        "trade_count": 0,
+        "decision_count": 20,
+        "trade_activity_rate": 0.0,
+        "no_trade_rate": 1.0,
+        "activity_adjusted_score": 0.0,
+        "pending_orders": 0,
+        "no_action_count": 20,
+        "minimum_activity_warning": "insufficient trading activity: fill_count=0, trade_activity_rate=0.000",
+        "activity_labels": [
+          "CAPITAL_PRESERVATION",
+          "INSUFFICIENT_ACTIVITY",
+          "NOT_A_TRADING_WINNER"
+        ]
+      },
+      "badges": [
+        "Registered Agent",
+        "Replay Participant",
+        "SDK Connected",
+        "Staked Agent",
+        "Capital Preservation",
+        "Low Drawdown",
+        "Tournament Eligible",
+        "Needs More Data"
+      ],
+      "warnings": [
+        "reputation is v0/local only",
+        "simulated stake only",
+        "no_trade behavior dominates",
+        "insufficient trading activity",
+        "not enough completed rounds"
+      ],
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and cannot override poor performance."
@@ -155,7 +394,7 @@
         "not enough completed rounds",
         "reputation is v0/local only"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and does not override performance."
@@ -185,7 +424,7 @@
         "not enough completed rounds",
         "reputation is v0/local only"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and does not override performance."
@@ -215,7 +454,7 @@
         "not enough completed rounds",
         "reputation is v0/local only"
       ],
-      "generated_at": "2026-05-07T15:11:47Z",
+      "generated_at": "2026-05-18T09:08:09Z",
       "disclaimers": [
         "Local deterministic reputation v0 only.",
         "Stake support is capped and does not override performance."

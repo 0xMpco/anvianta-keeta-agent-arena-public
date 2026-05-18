@@ -95,4 +95,7 @@ def test_registry_upsert_is_deterministic_no_duplicates(tmp_path: Path) -> None:
     assert ids.count("sdk_no_trade_agent") == 1
     assert ids.count("sdk_momentum_agent") == 1
     assert ids.count("sdk_contrarian_agent") == 1
-
+    assert ids.count("sdk_risk_monk_agent") == 1
+    assert ids.count("sdk_trend_rider_agent") == 1
+    assert ids.count("sdk_volatility_guard_agent") == 1
+    assert ids.count("sdk_range_fade_agent") == 1

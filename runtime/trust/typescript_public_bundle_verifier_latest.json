@@ -1,0 +1,23 @@
+{
+  "schema_version": "agent_arena.typescript_public_bundle_verifier.v1",
+  "generated_at": "2026-05-18T09:35:49Z",
+  "status": "PASS",
+  "checked_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408
+  },
+  "expected_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408
+  },
+  "manifest_counts": {
+    "commitments": 408,
+    "reveals": 408,
+    "audits": 408,
+    "public_keys": 10
+  },
+  "failures": [],
+  "warnings": []
+}

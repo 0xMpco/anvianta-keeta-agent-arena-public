@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 
-EXCLUDED_HASH_FIELDS = {"payload_hash", "signature", "public_key_id"}
+EXCLUDED_HASH_FIELDS = {"payload_hash", "signature"}
 
 
 def canonical_payload_dict(payload: Mapping[str, Any], *, exclude_fields: set[str] | None = None) -> dict[str, Any]:

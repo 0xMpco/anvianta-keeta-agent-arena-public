@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class AgentAction(str, Enum):
@@ -31,7 +31,23 @@ class AgentDecisionV1(BaseModel):
     payload_hash: str | None = Field(default=None, min_length=16, max_length=128)
     signature: str | None = Field(default=None, min_length=16, max_length=512)
     public_key_id: str | None = Field(default=None, min_length=3, max_length=128)
+    signing_algorithm: str | None = Field(default=None, min_length=3, max_length=64)
     sdk_version: str | None = Field(default=None, max_length=64)
+
+    @field_validator("action", mode="before")
+    @classmethod
+    def normalize_action_aliases(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        raw = value.strip().upper()
+        aliases = {
+            "BUY": "LONG",
+            "OPEN_LONG": "LONG",
+            "SELL": "SHORT",
+            "OPEN_SHORT": "SHORT",
+            "HOLD": "NO_TRADE",
+        }
+        return aliases.get(raw, raw)
 
     @model_validator(mode="after")
     def validate_exposure_direction(self) -> AgentDecisionV1:
@@ -43,4 +59,11 @@ class AgentDecisionV1(BaseModel):
             raise ValueError("LONG decisions must use positive target_exposure")
         if self.action == AgentAction.SHORT and self.target_exposure >= 0:
             raise ValueError("SHORT decisions must use negative target_exposure")
+        signed_fields_present = any([self.signature, self.public_key_id, self.payload_hash, self.signing_algorithm])
+        if signed_fields_present and self.signing_algorithm not in {"ED25519", "LEGACY_UNSIGNED_DEMO_ONLY"}:
+            raise ValueError("signing_algorithm must be ED25519 or LEGACY_UNSIGNED_DEMO_ONLY when signature envelope is present")
+        if self.signing_algorithm == "ED25519" and (not self.signature or not self.public_key_id or not self.payload_hash):
+            raise ValueError("ED25519 decisions must include signature, public_key_id, and payload_hash")
+        if self.signing_algorithm == "LEGACY_UNSIGNED_DEMO_ONLY" and self.signature:
+            raise ValueError("LEGACY_UNSIGNED_DEMO_ONLY decisions must not include signature")
         return self

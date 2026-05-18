@@ -2,31 +2,23 @@ from __future__ import annotations
 
 import json
 
+from agent_arena.kernel.demo_agent_policies import policy_for_agent
 from agent_arena.sdk.client import ArenaClient
-
-
-def _pick_action(context) -> tuple[str, float]:
-    stack = (context.trend_stack_15_60_240 or "").lower()
-    htf15 = (context.htf_15_trend_direction or "").lower()
-    trend = (context.canonical_trend_label or "").lower()
-    if any(tok in stack for tok in ("down", "bear")) or "down" in htf15 or "bear" in trend:
-        return ("LONG", 0.18)
-    return ("SHORT", -0.18)
 
 
 def run() -> dict:
     client = ArenaClient()
     client.validate_local_setup()
     context = client.get_latest_context()
-    action, exposure = _pick_action(context)
+    spec = policy_for_agent("sdk_contrarian_agent", context)
     decision = client.build_decision(
         agent_id="sdk_contrarian_agent",
         context_id=context.context_id,
-        action=action,
-        confidence=0.57,
-        target_exposure=exposure,
-        reasoning="SDK alpha contrarian example opposite to simple trend-stack momentum heuristic.",
-        feature_refs_used=["trend_stack_15_60_240", "htf_15_trend_direction", "canonical_trend_label"],
+        action=spec.action,
+        confidence=spec.confidence,
+        target_exposure=spec.target_exposure,
+        reasoning=spec.reasoning,
+        feature_refs_used=spec.feature_refs_used,
         stop_loss_pct=0.013,
         take_profit_pct=0.022,
     )
@@ -47,4 +39,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

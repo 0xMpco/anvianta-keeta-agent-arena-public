@@ -1,0 +1,11 @@
+{
+  "schema_version": "agent_arena.external_runner_submission.v1",
+  "agent_id": "example_submission_package_agent_v1",
+  "tournament_id": "ext_runner_tournament_001",
+  "round_id": "ext_round_001",
+  "context_id": "ctx_ext_round_001_BTC_UP_5M_R1",
+  "action": "PREDICT_YES",
+  "confidence": 0.72,
+  "generated_at": "2026-05-11T09:00:00+00:00",
+  "reasoning_summary": "Example: deterministic baseline picks YES for BTC 5M round 1."
+}

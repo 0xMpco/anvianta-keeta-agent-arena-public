@@ -34,7 +34,18 @@ Writes:
 - `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_bridge_dry_run_v1.json`
 - `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_bridge_dry_run_report.md`
 
-## Testnet Submit Placeholder
+## SDK Introspection
+
+```bash
+npm run introspect
+```
+
+Writes:
+
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_sdk_introspection_v1.json`
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_sdk_introspection_report.md`
+
+## Guarded Testnet Submit
 
 ```bash
 npm run submit:testnet
@@ -45,15 +56,21 @@ Required environment variables:
 - `ANVIANTA_KEETA_ENABLE_SUBMIT=true`
 - `ANVIANTA_KEETA_TESTNET_SEED_PLACEHOLDER`
 - `ANVIANTA_KEETA_NETWORK=test`
+- Optional `ANVIANTA_KEETA_ANCHOR_MODE`
+- Optional `ANVIANTA_KEETA_RECIPIENT` (required for `test_send_reference` mode)
 
 If any guard is missing, the command fails safely with a clear message.
 
-Current behavior intentionally does **not** submit any transaction yet.
-It only initializes signer/client and returns:
+Modes:
 
-- `SUBMIT_NOT_IMPLEMENTED_SDK_METHOD_PENDING`
+- `metadata_set_info`: uses official `UserClient.setInfo(...)` metadata path for compact anchor reference payload.
+- `test_send_reference`: optional reference-only transfer using official `UserClient.send(...)`; not a true data anchor.
+- pending: returns `SUBMIT_NOT_IMPLEMENTED_SDK_METHOD_PENDING` when no safe/confirmed path is selected.
 
-Exact anchor submission method must be confirmed from official Keeta SDK docs/examples.
+Submit artifacts:
+
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_testnet_submit_result_v1.json`
+- `/Users/mapco/ai-lab/agent_arena/runtime/keeta/keeta_testnet_submit_report.md`
 
 ## Safety
 

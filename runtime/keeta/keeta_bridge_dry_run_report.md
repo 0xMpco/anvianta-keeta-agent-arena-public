@@ -4,8 +4,8 @@
 - Proof type: `KEETA_PROOF_ANCHOR`
 - Network: `KEETA`
 - Environment: `local_spec`
-- Bridge payload hash: `sha256:cc65a66358bb07e563da709aaa1d3b049b737327675fc2db878b8b9060f56b8e`
-- Round manifest hash: `sha256:d042b270753e54e8a2f8bc314a2058d6f001c8f56949a3adbbbdc2ee1a63fb72`
+- Bridge payload hash: `sha256:4490b4b900a6da2e5d2a553be4070abda640b594e8a625c85c7e78e496f170fe`
+- Round manifest hash: `sha256:de49048d4036bbaa35f6e7ff0d9aa3a20526b014cbbb49cd2e69f9535b6ed840`
 - Dry-run status: `DRY_RUN_OK`
 - Submit status: `SUBMISSION_DISABLED_BY_DEFAULT`
 

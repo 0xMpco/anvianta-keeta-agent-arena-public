@@ -22,7 +22,18 @@ def test_leaderboard_ranks_by_score() -> None:
         fills_path=FILLS,
     )
     rows = payload["rows"]
-    assert rows == sorted(rows, key=lambda row: (-row["score"], -row["final_equity"], row["agent_id"]))
+    assert rows == sorted(
+        rows,
+        key=lambda row: (
+            not bool(row["is_trading_activity_eligible"]),
+            -row["activity_adjusted_score"],
+            -row["score"],
+            -row["final_equity"],
+            row["agent_id"],
+        ),
+    )
+    assert all("activity_adjusted_score" in row for row in rows)
+    assert all("trade_activity_rate" in row for row in rows)
 
 
 def test_no_trade_agent_equity_unchanged() -> None:
@@ -54,4 +65,3 @@ def test_repeated_build_is_deterministic() -> None:
     )
     assert payload_a["rows"] == payload_b["rows"]
     assert payload_a["round_id"] == payload_b["round_id"]
-

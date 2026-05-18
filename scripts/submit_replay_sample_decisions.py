@@ -12,6 +12,8 @@ if __package__ in (None, ""):
 
 from agent_arena.contracts.agent_decision import AgentDecisionV1
 from agent_arena.contracts.market_context import MarketContextV1
+from agent_arena.kernel.demo_agent_policies import policy_for_agent
+from agent_arena.sdk.client import ArenaClient
 from agent_arena.sdk.signing import decision_payload_hash
 from agent_arena.storage.jsonl_store import read_jsonl
 
@@ -22,20 +24,15 @@ DEFAULT_OUT = ROOT / "runtime" / "decisions" / "replay_decisions_v1.jsonl"
 DEFAULT_REPORT = ROOT / "runtime" / "decisions" / "replay_decision_report.md"
 
 
-def _momentum_action(ctx: MarketContextV1) -> tuple[str, float]:
-    stack = (ctx.trend_stack_15_60_240 or "").lower()
-    htf15 = (ctx.htf_15_trend_direction or "").lower()
-    trend = (ctx.canonical_trend_label or "").lower()
-    if any(tok in stack for tok in ("down", "bear")) or "down" in htf15 or "bear" in trend:
-        return "SHORT", -0.2
-    return "LONG", 0.2
-
-
-def _contrarian_action(ctx: MarketContextV1) -> tuple[str, float]:
-    act, exp = _momentum_action(ctx)
-    if act == "LONG":
-        return "SHORT", -0.18
-    return "LONG", 0.18
+DEMO_REPLAY_AGENT_IDS = [
+    "sdk_no_trade_agent",
+    "sdk_momentum_agent",
+    "sdk_contrarian_agent",
+    "sdk_risk_monk_agent",
+    "sdk_trend_rider_agent",
+    "sdk_volatility_guard_agent",
+    "sdk_range_fade_agent",
+]
 
 
 def _mk_decision(*, agent_id: str, ctx: MarketContextV1, action: str, exposure: float, confidence: float, reasoning: str, refs: list[str]) -> dict[str, Any]:
@@ -90,44 +87,24 @@ def main() -> int:
     contexts = [MarketContextV1.model_validate(row) for row in contexts_rows[:rows]]
     if not contexts:
         raise ValueError("Replay window is empty. Build replay window first.")
+    # Keep registry in sync so replay round accepts all demo agents.
+    ArenaClient().ensure_sdk_agents_registered()
 
     records: list[dict[str, Any]] = []
     for ctx in contexts:
-        records.append(
-            _mk_decision(
-                agent_id="sdk_no_trade_agent",
-                ctx=ctx,
-                action="NO_TRADE",
-                exposure=0.0,
-                confidence=0.9,
-                reasoning="Replay demo abstain.",
-                refs=["mtf_context_quality"],
+        for agent_id in DEMO_REPLAY_AGENT_IDS:
+            spec = policy_for_agent(agent_id, ctx)
+            records.append(
+                _mk_decision(
+                    agent_id=agent_id,
+                    ctx=ctx,
+                    action=spec.action,
+                    exposure=spec.target_exposure,
+                    confidence=spec.confidence,
+                    reasoning=spec.reasoning,
+                    refs=spec.feature_refs_used,
+                )
             )
-        )
-        m_act, m_exp = _momentum_action(ctx)
-        records.append(
-            _mk_decision(
-                agent_id="sdk_momentum_agent",
-                ctx=ctx,
-                action=m_act,
-                exposure=m_exp,
-                confidence=0.62,
-                reasoning="Replay demo momentum heuristic.",
-                refs=["trend_stack_15_60_240", "htf_15_trend_direction"],
-            )
-        )
-        c_act, c_exp = _contrarian_action(ctx)
-        records.append(
-            _mk_decision(
-                agent_id="sdk_contrarian_agent",
-                ctx=ctx,
-                action=c_act,
-                exposure=c_exp,
-                confidence=0.57,
-                reasoning="Replay demo contrarian heuristic.",
-                refs=["trend_stack_15_60_240", "htf_15_trend_direction"],
-            )
-        )
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -144,4 +121,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

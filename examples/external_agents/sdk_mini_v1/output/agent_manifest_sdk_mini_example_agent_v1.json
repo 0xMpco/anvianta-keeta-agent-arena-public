@@ -1,0 +1,12 @@
+{
+  "schema_version": "agent_arena.external_agent_manifest.v1",
+  "agent_id": "sdk_mini_example_agent_v1",
+  "agent_name": "SDK Mini Example",
+  "author_name": "ANVIANTA Demo",
+  "strategy_type": "baseline_yes",
+  "version": "1.0.0",
+  "description": "Always-yes baseline agent built with the SDK Mini.",
+  "website": null,
+  "github": "https://github.com/example/sdk-mini-agent",
+  "x_handle": null
+}

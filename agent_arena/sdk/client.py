@@ -10,6 +10,7 @@ from agent_arena.contracts.agent_decision import AgentAction, AgentDecisionV1
 from agent_arena.contracts.market_context import MarketContextV1
 from agent_arena.kernel.agent_registry import AgentRegistryEntryV1, AgentRegistryV1
 from agent_arena.kernel.decision_intake import DecisionIntake, DecisionIntakeError
+from agent_arena.security.agent_id import validate_agent_id
 from agent_arena.storage.jsonl_store import read_jsonl
 
 SDK_AGENT_ENTRIES: tuple[dict[str, Any], ...] = (
@@ -22,7 +23,12 @@ SDK_AGENT_ENTRIES: tuple[dict[str, Any], ...] = (
         "max_drawdown": 0.3,
         "status": "ACTIVE",
         "created_at": "2026-05-07T12:00:00Z",
-        "metadata": {"strategy_hint": "sdk_no_trade_example", "version": "sdk-alpha"},
+        "metadata": {
+            "strategy_hint": "sdk_no_trade_example",
+            "strategy_label": "Capital Preservation",
+            "strategy_description": "Benchmark abstain agent with no directional trading.",
+            "version": "sdk-alpha",
+        },
     },
     {
         "agent_id": "sdk_momentum_agent",
@@ -33,7 +39,12 @@ SDK_AGENT_ENTRIES: tuple[dict[str, Any], ...] = (
         "max_drawdown": 0.3,
         "status": "ACTIVE",
         "created_at": "2026-05-07T12:00:00Z",
-        "metadata": {"strategy_hint": "sdk_momentum_example", "version": "sdk-alpha"},
+        "metadata": {
+            "strategy_hint": "sdk_momentum_example",
+            "strategy_label": "Momentum",
+            "strategy_description": "Simple trend-follow example using higher-timeframe alignment.",
+            "version": "sdk-alpha",
+        },
     },
     {
         "agent_id": "sdk_contrarian_agent",
@@ -44,7 +55,76 @@ SDK_AGENT_ENTRIES: tuple[dict[str, Any], ...] = (
         "max_drawdown": 0.3,
         "status": "ACTIVE",
         "created_at": "2026-05-07T12:00:00Z",
-        "metadata": {"strategy_hint": "sdk_contrarian_example", "version": "sdk-alpha"},
+        "metadata": {
+            "strategy_hint": "sdk_contrarian_example",
+            "strategy_label": "Contrarian",
+            "strategy_description": "Simple opposite-of-momentum example.",
+            "version": "sdk-alpha",
+        },
+    },
+    {
+        "agent_id": "sdk_risk_monk_agent",
+        "display_name": "SDK Risk Monk Agent",
+        "mode": "SIGNAL_ARENA_V1",
+        "starting_equity": 10000.0,
+        "max_exposure": 0.5,
+        "max_drawdown": 0.3,
+        "status": "ACTIVE",
+        "created_at": "2026-05-07T12:00:00Z",
+        "metadata": {
+            "strategy_hint": "sdk_risk_monk_example",
+            "strategy_label": "Risk Monk",
+            "strategy_description": "Rare trader that prioritizes cleaner and lower-volatility contexts.",
+            "version": "sdk-alpha",
+        },
+    },
+    {
+        "agent_id": "sdk_trend_rider_agent",
+        "display_name": "SDK Trend Rider Agent",
+        "mode": "SIGNAL_ARENA_V1",
+        "starting_equity": 10000.0,
+        "max_exposure": 0.5,
+        "max_drawdown": 0.3,
+        "status": "ACTIVE",
+        "created_at": "2026-05-07T12:00:00Z",
+        "metadata": {
+            "strategy_hint": "sdk_trend_rider_example",
+            "strategy_label": "Trend Rider",
+            "strategy_description": "Trend-follow demo agent with directional bias under alignment.",
+            "version": "sdk-alpha",
+        },
+    },
+    {
+        "agent_id": "sdk_volatility_guard_agent",
+        "display_name": "SDK Volatility Guard Agent",
+        "mode": "SIGNAL_ARENA_V1",
+        "starting_equity": 10000.0,
+        "max_exposure": 0.5,
+        "max_drawdown": 0.3,
+        "status": "ACTIVE",
+        "created_at": "2026-05-07T12:00:00Z",
+        "metadata": {
+            "strategy_hint": "sdk_volatility_guard_example",
+            "strategy_label": "Volatility Guard",
+            "strategy_description": "Volatility-aware trend participant that abstains in high-volatility regimes.",
+            "version": "sdk-alpha",
+        },
+    },
+    {
+        "agent_id": "sdk_range_fade_agent",
+        "display_name": "SDK Range Fade Agent",
+        "mode": "SIGNAL_ARENA_V1",
+        "starting_equity": 10000.0,
+        "max_exposure": 0.5,
+        "max_drawdown": 0.3,
+        "status": "ACTIVE",
+        "created_at": "2026-05-07T12:00:00Z",
+        "metadata": {
+            "strategy_hint": "sdk_range_fade_example",
+            "strategy_label": "Range Fade",
+            "strategy_description": "Range context mean-reversion demo agent with abstain fallback.",
+            "version": "sdk-alpha",
+        },
     },
 )
 
@@ -118,6 +198,7 @@ class ArenaClient:
         take_profit_pct: float | None = None,
         sdk_version: str = "sdk-alpha",
     ) -> AgentDecisionV1:
+        validate_agent_id(agent_id, field_name="agent_id")
         self.get_context_by_id(context_id)
         return AgentDecisionV1(
             agent_id=agent_id,
@@ -130,13 +211,14 @@ class ArenaClient:
             reasoning=reasoning,
             feature_refs_used=feature_refs_used or [],
             created_at=_utc_now(),
+            signing_algorithm="LEGACY_UNSIGNED_DEMO_ONLY",
             sdk_version=sdk_version,
         )
 
-    def submit_decision(self, decision: AgentDecisionV1 | dict[str, Any]) -> dict[str, Any]:
+    def submit_decision(self, decision: AgentDecisionV1 | dict[str, Any], *, external_mode: bool = False) -> dict[str, Any]:
         payload = decision.model_dump(mode="json") if isinstance(decision, AgentDecisionV1) else dict(decision)
         try:
-            record = self._intake.submit(payload)
+            record = self._intake.submit(payload, external_mode=external_mode)
         except DecisionIntakeError as exc:
             return {"status": "REJECTED", "error": str(exc), "decision": payload}
         out = dict(record)

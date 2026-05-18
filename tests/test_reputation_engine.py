@@ -24,7 +24,8 @@ def test_reputation_engine_scoring_and_warnings() -> None:
     by_agent = {row["agent_id"]: row for row in profiles}
     assert by_agent["sdk_momentum_agent"]["stake_support_score"] <= 12.0
     assert "simulated stake only" in by_agent["sdk_momentum_agent"]["warnings"]
-    assert by_agent["sdk_momentum_agent"]["performance_score"] < by_agent["sdk_no_trade_agent"]["performance_score"]
+    assert "insufficient trading activity" in by_agent["sdk_no_trade_agent"]["warnings"]
+    assert "Capital Preservation" in by_agent["sdk_no_trade_agent"]["badges"]
     assert by_agent["sdk_momentum_agent"]["tournament_score"] > 0
     assert any("no_trade behavior dominates" in w for w in by_agent["sdk_no_trade_agent"]["warnings"])
 
@@ -51,3 +52,6 @@ def test_dashboard_includes_reputation_preview() -> None:
         reputation_profiles_path=ROOT / "runtime" / "reputation" / "agent_reputation_profiles_v1.json",
     )
     assert "reputation_preview" in state.model_dump(mode="json")
+    payload = state.model_dump(mode="json")
+    assert "activity_aware_leaderboard" in payload
+    assert "demo_agent_strategies" in payload

@@ -39,5 +39,5 @@
   "projection_schema_version": "agent_arena.market_context.v1",
   "no_lookahead_policy": "Project approved MarketContextV1 fields only, no future/outcome/live-account fields.",
   "symbol": "BTCUSDT",
-  "generated_at": "2026-05-07T15:11:53Z"
+  "generated_at": "2026-05-18T09:14:24Z"
 }

@@ -45,9 +45,10 @@ def _report(payload: dict) -> str:
         lines.append("- No ranked rows.")
     for row in rows:
         lines.append(
-            f"- #{row['rank']} `{row['agent_id']}` score=`{row['score']:.6f}` "
+            f"- #{row['rank']} `{row['agent_id']}` score=`{row['score']:.6f}` activity_adjusted_score=`{row.get('activity_adjusted_score', row['score']):.6f}` "
             f"net_pnl_pct=`{row['net_pnl_pct']:.6f}` max_dd_pct=`{row['max_drawdown_pct']:.6f}` "
-            f"equity=`{row['final_equity']:.6f}` fills=`{row['fill_count']}`"
+            f"equity=`{row['final_equity']:.6f}` fills=`{row['fill_count']}` no_trade_rate=`{row.get('no_trade_rate', 0.0):.3f}` "
+            f"labels=`{','.join(row.get('activity_labels', [])) or 'NONE'}`"
         )
     lines.extend(
         [

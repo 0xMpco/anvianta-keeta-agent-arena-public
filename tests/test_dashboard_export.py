@@ -59,3 +59,5 @@ def test_dashboard_export_builds_from_artifacts() -> None:
     assert "submit_status" in state.keeta_anchor_preview
     assert "tiers" in state.tournament_preview
     assert "top_profiles" in state.reputation_preview
+    assert "activity_aware_leaderboard" in state.model_dump(mode="json")
+    assert "demo_agent_strategies" in state.model_dump(mode="json")

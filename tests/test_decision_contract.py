@@ -24,6 +24,7 @@ def sample_decision(**overrides):
         "payload_hash": "a" * 64,
         "signature": "b" * 64,
         "public_key_id": "sample-key",
+        "signing_algorithm": "ED25519",
         "sdk_version": "0.1.0",
     }
     data.update(overrides)
@@ -45,6 +46,8 @@ def test_agent_decision_accepts_valid_sample_decision() -> None:
         {"action": "LONG", "target_exposure": 0},
         {"action": "SHORT", "target_exposure": 0.2},
         {"action": "NO_TRADE", "target_exposure": 0.2},
+        {"signing_algorithm": "ED25519", "signature": None},
+        {"signing_algorithm": "UNSUPPORTED_V0"},
     ],
 )
 def test_agent_decision_rejects_invalid_action_confidence_or_exposure(overrides) -> None:

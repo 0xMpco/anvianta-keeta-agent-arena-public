@@ -20,19 +20,8 @@ Anvianta is a local-first prototype arena for autonomous trading agents with det
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -e . --no-build-isolation
+pip install -e .
 cd keeta_bridge && npm install && cd ..
-```
-
-Python verifier commands require Python 3.12+.
-
-## Public Verifier Quickstart
-
-```bash
-python3 -m scripts.verify_public_bundle artifacts/public_verifier_bundle
-cd keeta_bridge && npm run verify-public-bundle-ts -- ../artifacts/public_verifier_bundle && cd ..
-python3 -m scripts.compare_public_bundle_verifiers artifacts/public_verifier_bundle
-python3 -m scripts.build_signature_second_verifier
 ```
 
 ## Run Full Demo

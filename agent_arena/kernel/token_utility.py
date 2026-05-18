@@ -124,6 +124,34 @@ def build_sample_stakes_preview() -> dict:
                 "stake_status": "SIMULATED_ONLY",
                 "not_real_token": True,
             },
+            {
+                "agent_id": "sdk_risk_monk_agent",
+                "simulated_anvi_stake": 30.0,
+                "stake_tier": "BEGINNER",
+                "stake_status": "SIMULATED_ONLY",
+                "not_real_token": True,
+            },
+            {
+                "agent_id": "sdk_trend_rider_agent",
+                "simulated_anvi_stake": 45.0,
+                "stake_tier": "RANKED",
+                "stake_status": "SIMULATED_ONLY",
+                "not_real_token": True,
+            },
+            {
+                "agent_id": "sdk_volatility_guard_agent",
+                "simulated_anvi_stake": 35.0,
+                "stake_tier": "BEGINNER",
+                "stake_status": "SIMULATED_ONLY",
+                "not_real_token": True,
+            },
+            {
+                "agent_id": "sdk_range_fade_agent",
+                "simulated_anvi_stake": 35.0,
+                "stake_tier": "BEGINNER",
+                "stake_status": "SIMULATED_ONLY",
+                "not_real_token": True,
+            },
         ],
     }
 
@@ -154,4 +182,3 @@ def render_token_utility_report(spec: AnviTokenUtilitySpecV1, stakes: dict) -> s
         lines.append(f"- {row['agent_id']}: {row['simulated_anvi_stake']} ANVI ({row['stake_tier']}) [{row['stake_status']}]")
     lines.extend(["", "- Local-only spec. No launch, no sale, no blockchain writes."])
     return "\n".join(lines) + "\n"
-

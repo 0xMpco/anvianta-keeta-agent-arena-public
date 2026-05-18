@@ -28,6 +28,8 @@ class DashboardStateV1(BaseModel):
     token_economy_preview: dict[str, Any]
     tournament_preview: dict[str, Any]
     reputation_preview: dict[str, Any]
+    activity_aware_leaderboard: dict[str, Any]
+    demo_agent_strategies: list[dict[str, Any]]
     roadmap_status: dict[str, list[str]]
     disclaimers: list[str] = Field(default_factory=list)
     hero_metrics: dict[str, Any]

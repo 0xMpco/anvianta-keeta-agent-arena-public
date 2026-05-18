@@ -19,6 +19,7 @@ def _payload() -> dict[str, object]:
         "payload_hash": "sha256:placeholder",
         "signature": "sig-placeholder",
         "public_key_id": "pk-test",
+        "signing_algorithm": "ED25519",
     }
 
 
@@ -40,5 +41,12 @@ def test_hash_excludes_signature_placeholders() -> None:
     payload_b = dict(payload_a)
     payload_b["signature"] = "different-signature"
     payload_b["payload_hash"] = "different-payload-hash"
-    payload_b["public_key_id"] = "another-key"
+    payload_b["signing_algorithm"] = "ED25519"
     assert decision_payload_hash(payload_a) == decision_payload_hash(payload_b)
+
+
+def test_hash_changes_when_public_key_id_changes() -> None:
+    payload_a = _payload()
+    payload_b = dict(payload_a)
+    payload_b["public_key_id"] = "another-key"
+    assert decision_payload_hash(payload_a) != decision_payload_hash(payload_b)

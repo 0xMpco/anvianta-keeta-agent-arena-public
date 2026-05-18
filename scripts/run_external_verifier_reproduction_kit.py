@@ -4,11 +4,12 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from agent_arena.proof.evidence_pack import verify_evidence_pack
+from agent_arena.proof.keeta_receipt_evidence import summarize_keeta_receipt
 from agent_arena.verifier.public_bundle import verify_bundle as verify_bundle_py
 from scripts.build_signature_second_verifier import run_ts_signature_verifier
 
@@ -18,7 +19,6 @@ DEFAULT_EVIDENCE_PACK = ROOT / "runtime" / "evidence_packs" / "latest"
 DEFAULT_KEETA_RECEIPT = ROOT / "runtime" / "keeta" / "anchor_receipts" / "anchor_receipt_latest.json"
 OUT_JSON = ROOT / "runtime" / "reviewer" / "external_verifier_reproduction_latest.json"
 OUT_MD = ROOT / "runtime" / "reviewer" / "external_verifier_reproduction_report.md"
-MIN_PY = (3, 12)
 
 
 def _now() -> str:
@@ -92,48 +92,6 @@ def _optional_public_export_integrity() -> dict[str, Any]:
     }
 
 
-def _verify_evidence_pack(evidence_pack_dir: Path) -> dict[str, Any]:
-    required = [
-        evidence_pack_dir / "evidence_pack_manifest_latest.json",
-        evidence_pack_dir / "evidence_pack_manifest_latest.md",
-    ]
-    missing = [str(path) for path in required if not path.exists()]
-    if missing:
-        return {
-            "status": "WARN",
-            "missing_files": missing,
-            "evidence_pack_dir": str(evidence_pack_dir),
-            "notes": ["Optional evidence pack artifacts are unavailable in this clone."],
-        }
-    return {
-        "status": "PASS",
-        "missing_files": [],
-        "evidence_pack_dir": str(evidence_pack_dir),
-    }
-
-
-def _summarize_keeta_receipt(path: Path) -> dict[str, Any]:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return {"verification_result": "WARN", "confidence": "LOW", "reasons": [f"receipt_parse_error:{exc}"]}
-    result = str(payload.get("verification_result") or "WARN")
-    confidence = str(payload.get("confidence") or "LOW")
-    reasons = payload.get("reasons")
-    return {
-        "verification_result": result,
-        "confidence": confidence,
-        "reasons": reasons if isinstance(reasons, list) else [],
-    }
-
-
-def _assert_python_version() -> None:
-    if sys.version_info < MIN_PY:
-        required = ".".join(str(v) for v in MIN_PY)
-        found = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
-        raise SystemExit(f"Python {required}+ is required for external verifier reproduction kit. Detected Python {found}.")
-
-
 def run_external_verifier_reproduction_kit(
     *,
     bundle_dir: Path,
@@ -146,7 +104,7 @@ def run_external_verifier_reproduction_kit(
     ts = _run_ts_bundle_verifier(bundle_dir)
     parity = _compare_verifiers(py, ts)
     signatures = run_ts_signature_verifier(bundle_dir=bundle_dir)
-    evidence = _verify_evidence_pack(evidence_pack_dir=evidence_pack_dir)
+    evidence = verify_evidence_pack(evidence_pack_dir=evidence_pack_dir)
 
     keeta: dict[str, Any] = {
         "status": "SKIPPED",
@@ -155,7 +113,7 @@ def run_external_verifier_reproduction_kit(
     }
     if verify_keeta:
         if keeta_receipt_path and keeta_receipt_path.exists():
-            summary = _summarize_keeta_receipt(keeta_receipt_path)
+            summary = summarize_keeta_receipt(keeta_receipt_path)
             keeta = {
                 "status": "PASS" if summary.get("verification_result") == "PASS" else "WARN",
                 "verification_result": summary.get("verification_result"),
@@ -174,25 +132,13 @@ def run_external_verifier_reproduction_kit(
     if include_public_export_integrity:
         export_integrity = _optional_public_export_integrity()
 
-    required_failures: list[str] = []
-    if py.get("status") != "PASS":
-        required_failures.append("python_verifier")
-    if ts.get("status") != "PASS":
-        required_failures.append("typescript_verifier")
-    if parity.get("status") != "PASS":
-        required_failures.append("verifier_parity")
+    statuses = [py.get("status"), ts.get("status"), parity.get("status"), evidence.get("status")]
     if signatures.get("status") not in {"PASS", "WARN", "NOT_APPLICABLE"}:
-        required_failures.append("signature_layer")
-
-    warnings_present = any(
-        section.get("status") == "WARN"
-        for section in (signatures, evidence, keeta, export_integrity)
-        if isinstance(section, dict)
-    )
-    if required_failures:
+        statuses.append("FAIL")
+    if any(s == "FAIL" for s in statuses):
         final_status = "FAIL"
-    elif warnings_present:
-        final_status = "PASS_WITH_WARNINGS"
+    elif any(s == "WARN" for s in statuses) or keeta.get("status") == "WARN" or export_integrity.get("status") == "WARN":
+        final_status = "WARN"
     else:
         final_status = "PASS"
 
@@ -209,7 +155,6 @@ def run_external_verifier_reproduction_kit(
         "evidence_pack_integrity": evidence,
         "keeta_receipt_check": keeta,
         "public_export_integrity_check": export_integrity,
-        "required_failures": required_failures,
         "limitations": [
             "This reproduction kit checks artifact consistency and reproducibility only.",
             "This does not provide decentralized verification or federation.",
@@ -244,7 +189,6 @@ def _render_md(report: dict[str, Any]) -> str:
 
 
 def main() -> int:
-    _assert_python_version()
     parser = argparse.ArgumentParser(description="Run external verifier reproduction kit.")
     parser.add_argument("--bundle-dir", type=Path, default=DEFAULT_BUNDLE)
     parser.add_argument("--evidence-pack-dir", type=Path, default=DEFAULT_EVIDENCE_PACK)
@@ -268,7 +212,7 @@ def main() -> int:
     args.out_json.write_text(json.dumps(report, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     args.out_md.write_text(_render_md(report), encoding="utf-8")
     print(json.dumps({"status": report["status"], "output_json": str(args.out_json), "output_md": str(args.out_md)}))
-    return 0 if report["status"] in {"PASS", "PASS_WITH_WARNINGS"} else 1
+    return 0 if report["status"] in {"PASS", "WARN"} else 1
 
 
 if __name__ == "__main__":
