@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <title>ANVIANTA Technical Reviewer Hub</title>
+    <title>ANVIANTA Reviewer Hub</title>
     <style>
       :root {
         --bg0: #0a0d13;
@@ -16,18 +16,15 @@
         --muted: rgba(255, 255, 255, 0.68);
         --faint: rgba(255, 255, 255, 0.52);
         --accent: #7aa2ff;
-        --accent2: #b48cff;
-        --goodBg: rgba(80, 210, 150, 0.14);
-        --goodFg: rgba(190, 255, 226, 0.92);
+        --good: #7ce5b5;
+        --warn: #c8a24a;
+        --fail: #ff7a8a;
         --radius: 18px;
         --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
           "Courier New", monospace;
-        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
-          Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
       }
-
       * { box-sizing: border-box; }
-      html, body { height: 100%; }
       body {
         margin: 0;
         color: var(--text);
@@ -37,244 +34,154 @@
           radial-gradient(900px 550px at 110% 20%, rgba(180, 140, 255, 0.12), transparent 55%),
           linear-gradient(180deg, var(--bg0), var(--bg1));
       }
-
       a { color: inherit; text-decoration: none; }
-      a:hover { color: rgba(255, 255, 255, 0.96); }
-      a:focus-visible {
-        outline: 2px solid rgba(122, 162, 255, 0.85);
-        outline-offset: 3px;
-        border-radius: 10px;
-      }
-
-      .wrap {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 44px 18px 54px;
-      }
-
-      .topline {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 18px;
-        color: var(--faint);
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .hero {
-        padding: 22px 0 10px;
-        text-align: center;
-      }
-      .hero h1 {
-        margin: 0;
-        font-size: clamp(30px, 4.4vw, 48px);
-        line-height: 1.07;
-        letter-spacing: -0.02em;
-      }
-      .hero p {
-        margin: 12px auto 0;
-        max-width: 720px;
-        color: var(--muted);
-        font-size: clamp(14px, 1.6vw, 18px);
-        line-height: 1.5;
-      }
-
-      .pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        margin: 18px auto 26px;
-        padding: 0;
-        list-style: none;
-      }
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 12px;
-        border-radius: 999px;
-        background: var(--card);
+      .wrap { max-width: 980px; margin: 0 auto; padding: 44px 18px 54px; }
+      .hero { text-align: center; margin-bottom: 20px; }
+      .hero h1 { margin: 0; font-size: clamp(30px, 4.4vw, 48px); letter-spacing: -0.02em; }
+      .hero p { margin: 10px auto 0; max-width: 760px; color: var(--muted); font-size: 17px; line-height: 1.5; }
+      .links { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 22px 0; }
+      .linkCard {
         border: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1;
-      }
-      .pill .k {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.02em;
-        color: rgba(255, 255, 255, 0.60);
-        text-transform: uppercase;
-      }
-      .pill.pass {
-        background: linear-gradient(180deg, var(--goodBg), rgba(255, 255, 255, 0.03));
-        border-color: rgba(80, 210, 150, 0.26);
-        color: var(--goodFg);
-      }
-
-      .grid {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(12, 1fr);
-        margin-top: 10px;
-      }
-      .card {
-        grid-column: span 12;
-        border-radius: var(--radius);
         background: linear-gradient(180deg, var(--card2), var(--card));
-        border: 1px solid var(--border);
-        padding: 16px 16px 14px;
-        transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
-        min-height: 92px;
-      }
-      .card:hover {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.06));
-        border-color: rgba(122, 162, 255, 0.24);
-        transform: translateY(-1px);
-      }
-      .cardTitle {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 0;
-        font-size: 16px;
-        letter-spacing: -0.01em;
-      }
-      .tag {
-        font-family: var(--mono);
-        color: rgba(255, 255, 255, 0.58);
-        font-size: 11px;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-      .desc {
-        margin: 8px 0 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.5;
-      }
-      .links {
-        margin-top: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        font-family: var(--mono);
-        font-size: 12px;
-      }
-      .links a {
-        color: rgba(255, 255, 255, 0.84);
-        border-bottom: 1px solid rgba(122, 162, 255, 0.22);
-        padding-bottom: 1px;
-      }
-      .links a:hover {
-        color: rgba(255, 255, 255, 0.96);
-        border-bottom-color: rgba(180, 140, 255, 0.38);
-      }
-
-      .footer {
-        margin-top: 26px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding-top: 18px;
-        color: var(--faint);
+        border-radius: 14px;
+        padding: 12px 14px;
         text-align: center;
+        font-size: 13px;
       }
-      .footer p {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.55;
+      .section {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, var(--card2), var(--card));
+        border-radius: var(--radius);
+        padding: 16px;
       }
-      .footer .mono {
-        display: block;
-        margin-top: 10px;
+      h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -0.01em; }
+      h3 { margin: 16px 0 8px; font-size: 15px; }
+      ul { margin: 0; padding-left: 18px; }
+      li { margin: 6px 0; color: var(--muted); line-height: 1.5; }
+      code { font-family: var(--mono); }
+      pre {
+        margin: 8px 0 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.28);
+        padding: 12px;
+        overflow-x: auto;
         font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.02em;
+        font-size: 12.5px;
+        line-height: 1.6;
       }
-
-      @media (min-width: 740px) {
-        .card.span6 { grid-column: span 6; }
-      }
+      .status li { list-style: none; padding-left: 0; }
+      .status .pass { color: var(--good); }
+      .status .warn { color: var(--warn); }
+      .status .fail { color: var(--fail); }
+      .status .net { color: #9bc2ff; }
+      @media (max-width: 780px) { .links { grid-template-columns: 1fr 1fr; } }
     </style>
   </head>
   <body>
     <main class="wrap">
-      <div class="topline">
-        <span>Public Artifact Hub</span>
-        <span style="color: rgba(255,255,255,0.42);">
-          Protocol-style reviewer landing (static)
-        </span>
-      </div>
-
-      <section class="hero" aria-label="Hero">
-        <h1>ANVIANTA Technical Reviewer Hub</h1>
-        <p>Reproducible AI agent evaluation and verifier infrastructure.</p>
+      <section class="hero">
+        <h1>ANVIANTA Reviewer Hub</h1>
+        <p>Run the public verifier bundle locally and confirm reproducible evidence.</p>
       </section>
 
-      <ul class="pills" aria-label="Status">
-        <li class="pill pass"><span class="k">Public verifiers</span>PASS</li>
-        <li class="pill"><span class="k">White Paper</span>v2.2</li>
-        <li class="pill"><span class="k">Scope</span>Local deterministic competition MVP</li>
-        <li class="pill"><span class="k">Boundary</span>Research-stage / no production trading</li>
-      </ul>
-
-      <section class="grid" aria-label="Actions">
-        <a
-          class="card span6"
-          href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public/blob/main/ANVIANTA_White_Paper_v2.2.pdf"
-        >
-          <h2 class="cardTitle">
-            <span>White Paper v2.2</span>
-            <span class="tag">PDF</span>
-          </h2>
-          <p class="desc">View the published v2.2 PDF (GitHub).</p>
-          <div class="links" aria-label="White Paper Links">
-            <span aria-hidden="true" style="color: rgba(255,255,255,0.35);">Also:</span>
-            <a href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public/raw/main/ANVIANTA_White_Paper_v2.2.pdf"
-              >Download (raw)</a
-            >
-          </div>
-        </a>
-
-        <a class="card span6" href="docs/reviewer.md">
-          <h2 class="cardTitle">
-            <span>Reviewer Quickstart</span>
-            <span class="tag">Markdown</span>
-          </h2>
-          <p class="desc">End-to-end external reviewer flow and expected outputs.</p>
-          <div class="links" aria-label="Reviewer Hub Links">
-            <span aria-hidden="true" style="color: rgba(255,255,255,0.35);">More:</span>
-            <a href="docs/index.html">Reviewer hub (docs)</a>
-          </div>
-        </a>
-
-        <a class="card span6" href="docs/verifier/EXTERNAL_VERIFIER_QUICKSTART_V1.md">
-          <h2 class="cardTitle">
-            <span>Public Verifiers</span>
-            <span class="tag">Quickstart</span>
-          </h2>
-          <p class="desc">Verifier quickstart instructions and limitations (public).</p>
-        </a>
-
-        <a class="card span6" href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public">
-          <h2 class="cardTitle">
-            <span>Public Repo</span>
-            <span class="tag">GitHub</span>
-          </h2>
-          <p class="desc">Cloneable artifacts and reproducible verification surface.</p>
-        </a>
+      <section class="links" aria-label="Main CTA links">
+        <a class="linkCard" href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public/blob/main/ANVIANTA_White_Paper_v2.2.pdf">White Paper v2.2</a>
+        <a class="linkCard" href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public">Public Repo</a>
+        <a class="linkCard" href="docs/reviewer.md">Reviewer Quickstart</a>
+        <a class="linkCard" href="https://github.com/0xMpco/anvianta-keeta-agent-arena-public/raw/main/ANVIANTA_White_Paper_v2.2.pdf">Download PDF</a>
       </section>
 
-      <footer class="footer" aria-label="Boundaries">
-        <p>Boundaries: local/demo only. No production trading. No mainnet claims. No hosted onboarding yet.</p>
-        <span class="mono">All links are static and point to published public artifacts.</span>
-      </footer>
+      <section class="section">
+        <h2>Canonical Command Sequence</h2>
+        <pre><code>git clone https://github.com/0xMpco/anvianta-keeta-agent-arena-public.git
+cd anvianta-keeta-agent-arena-public
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+python3 -m pip install -U pip setuptools wheel
+python3 -m pip install -e .
+
+python3 scripts/verify_public_bundle.py
+node scripts/verify_public_bundle.mjs
+python3 scripts/compare_public_bundle_verifiers.py</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>Step-by-Step Verifier Guide</h2>
+
+        <h3>Step 0 — Requirements</h3>
+        <ul>
+          <li>macOS/Linux shell</li>
+          <li>Python 3</li>
+          <li>Node.js</li>
+          <li>Git</li>
+        </ul>
+
+        <h3>Step 1 — Clone the public repo</h3>
+        <pre><code>git clone https://github.com/0xMpco/anvianta-keeta-agent-arena-public.git
+cd anvianta-keeta-agent-arena-public</code></pre>
+
+        <h3>Step 2 — Create isolated Python environment</h3>
+        <pre><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+
+        <h3>Step 3 — Install local verifier package</h3>
+        <pre><code>python3 -m pip install -U pip setuptools wheel
+python3 -m pip install -e .</code></pre>
+
+        <h3>Step 4 — Run Python verifier</h3>
+        <pre><code>python3 scripts/verify_public_bundle.py</code></pre>
+        <ul>
+          <li>Expected: <code>status PASS</code></li>
+          <li>Expected counts: commitments/reveals/audits <code>408/408/408</code></li>
+          <li><code>checked_counts</code> must match <code>expected_counts</code></li>
+        </ul>
+
+        <h3>Step 5 — Run TypeScript verifier</h3>
+        <pre><code>node scripts/verify_public_bundle.mjs</code></pre>
+
+        <h3>Step 6 — Compare Python and TypeScript outputs</h3>
+        <pre><code>python3 scripts/compare_public_bundle_verifiers.py</code></pre>
+        <ul>
+          <li>Expected: <code>status PASS</code></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li>If <code>setuptools.build_meta</code> appears, run <code>python3 -m pip install -U pip setuptools wheel</code> then rerun <code>python3 -m pip install -e .</code>.</li>
+          <li>If <code>cryptography</code> is missing, install did not complete; rerun <code>python3 -m pip install -e .</code>.</li>
+          <li>If <code>node</code> is missing, install Node.js or run Python verifier only and mark TS verifier not run.</li>
+          <li>If any verifier returns <code>FAIL</code>, treat as real failure and report exact output.</li>
+          <li>Zero-count result must be <code>FAIL</code>, never <code>PASS</code>.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Status Meaning</h2>
+        <ul class="status">
+          <li class="pass"><code>PASS</code> = bundle non-empty and verifier checks passed</li>
+          <li class="warn"><code>WARN</code> = verifier found a non-critical limitation or scope warning</li>
+          <li class="fail"><code>FAIL</code> = integrity/count/import/check failure</li>
+          <li class="net"><code>NETWORK_UNAVAILABLE</code> = online clone/network issue, not proof corruption</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Honest Scope</h2>
+        <ul>
+          <li>Public repo supports reviewer/verifier flow today.</li>
+          <li>External-agent local competition currently runs in private/dev repo.</li>
+          <li>Hosted public external-agent onboarding is future work.</li>
+          <li>No production trading.</li>
+          <li>No mainnet settlement.</li>
+          <li>No token/payout system.</li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>
