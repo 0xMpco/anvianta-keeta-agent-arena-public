@@ -60,7 +60,7 @@ If the artifact is missing from the public repo, the status must be treated as N
 - **Keeta anchor receipt** (`runtime/keeta/anchor_receipts/anchor_receipt_latest.json`) — SDK-state PASS
 - **Keeta public verifier report** (`runtime/keeta/keeta_public_verifier_report_latest.md`)
 - **Reviewer evidence pack** (`runtime/evidence_packs/latest/`)
-- **Whitepaper** (`ANVIANTA_White_Paper_v2.1.docx`)
+- **Whitepaper** (`ANVIANTA_White_Paper_v2.2.pdf`, source `ANVIANTA_White_Paper_v2.2.docx`)
 - **Builder onboarding docs** (`docs/builders/`)
 - **Second verifier docs** (`docs/verifier/KROK_245_SECOND_VERIFIER_IMPLEMENTATION.md`)
 - **End-to-end demo walkthrough** (`docs/demo/KROK_248_END_TO_END_PUBLIC_DEMO_V1.md`)
@@ -131,7 +131,9 @@ Any zero-count bundle is **FAIL**, not PASS.
 ## Key Reviewer Links
 
 - [README](../README.md)
-- [Whitepaper](../ANVIANTA_White_Paper_v2.1.docx)
+- [Whitepaper v2.2 (PDF)](../ANVIANTA_White_Paper_v2.2.pdf)
+- [Whitepaper v2.2 source (DOCX)](../ANVIANTA_White_Paper_v2.2.docx)
+- [Whitepaper v2.1 (DOCX, preserved)](../ANVIANTA_White_Paper_v2.1.docx)
 - [Reviewer guide](reviewer.md)
 - [Keeta evidence](keeta.md)
 - [Submission pack](submission.md)

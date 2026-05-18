@@ -118,7 +118,7 @@ explicitly. A missing-signature record is NOT treated as a PASS.
 ## Step 8 — Read the Whitepaper
 
 ```bash
-ls ANVIANTA_White_Paper_v2.1.docx
+ls ANVIANTA_White_Paper_v2.2.pdf
 ```
 
 ---

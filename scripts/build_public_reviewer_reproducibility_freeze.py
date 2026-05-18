@@ -297,7 +297,7 @@ def main() -> dict[str, Any]:
             "cat runtime/evidence_packs/latest/evidence_pack_manifest.json | python -m json.tool",
             "cat runtime/trust/signature_second_verifier_latest.json | python -m json.tool",
             "cat docs/index.md",
-            "cat ANVIANTA_White_Paper_v2.1.docx  # open in Word/LibreOffice",
+            "cat ANVIANTA_White_Paper_v2.2.pdf  # open in PDF viewer",
             "cat docs/verifier/KROK_254_INDEPENDENT_SIGNATURE_VERIFICATION_LAYER.md",
         ],
         "limitations": [

@@ -309,5 +309,6 @@
     "Public pages check is network-dependent; may fail in offline environments.",
     "Private repo push check assumes remote tracking branch is configured.",
     "Operator-run infrastructure: no independent data feed or verifier federation."
-  ]
+  ],
+  "commands": []
 }
